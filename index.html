@@ -67,7 +67,10 @@ html.mob #acts button{font-size:10px;padding:12px}
 .btns{position:relative;display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;justify-content:center}
 .btns button{font-size:15px;padding:16px 20px;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
 .btns button:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:8px 8px 0 var(--ink)}
-.play{background:var(--yel)}.bore{background:#fff;font-size:11px!important}
+.play{background:var(--yel)}
+.btns.info{margin-top:14px;gap:10px}.btns.info button{font-size:10px!important;padding:10px 14px;box-shadow:4px 4px 0 var(--ink)}
+.info-p{font-size:22px;line-height:1.15;margin-bottom:12px}
+.ct{display:grid;gap:10px}.ct a{font-family:"Press Start 2P";font-size:11px;color:var(--ink);text-decoration:none;background:#fff;border:3px solid var(--ink);padding:12px;box-shadow:4px 4px 0 var(--ink);display:block;word-break:break-all;-webkit-user-select:text;user-select:text}.ct a b{display:block;font-size:9px;color:var(--pink);margin-bottom:6px}.bore{background:#fff;font-size:11px!important}
 .ticker{position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--ink);color:var(--yel);font-family:"Press Start 2P";font-size:12px;padding:10px 0;white-space:nowrap;overflow:hidden}
 .ticker div{display:inline-block;animation:tick 40s linear infinite;padding-left:100%}
 @keyframes tick{to{transform:translateX(-100%)}}
@@ -171,6 +174,7 @@ html.mob .li .e{width:64px;height:64px;border-radius:12px}.li h3{font-size:17px;
     <button class="play" id="bPlay">SER A VACA</button>
     <button class="bore" id="bBore">só quero a lista</button>
   </div>
+  <div class="btns info"><button class="bore" data-info="sobre">SOBRE A ACOW</button><button class="bore" data-info="contato">CONTATO</button></div>
   <div class="ticker"><div id="tk2"></div></div>
 </div>
 
@@ -188,7 +192,7 @@ html.mob .li .e{width:64px;height:64px;border-radius:12px}.li h3{font-size:17px;
     <h1>Jogos da ACOW</h1>
     <p class="sub">Modo chato ativado. Tudo em lista, como um site normal. (Você perdeu o OVNI.)</p>
     <div class="grid" id="lGrid"></div>
-    <footer>ACOW · estúdio indie brasileiro · <a href="mailto:contact@acow.com">contact@acow.com</a></footer>
+    <footer>ACOW · estúdio indie brasileiro · <a href="#" data-info="sobre">Sobre a ACOW</a> · <a href="#" data-info="contato">Contato</a></footer>
   </div>
 </div>
 
@@ -209,6 +213,7 @@ html.mob .li .e{width:64px;height:64px;border-radius:12px}.li h3{font-size:17px;
    tester:true mostra o botão "QUERO TESTAR"; links: [[rótulo, url], ...]
    ========================================================= */
 const EMAIL = 'contact@acow.com';
+const INSTAGRAM = 'acow.games', SITE = 'acowgames.com';
 const GAMES = [
  {id:'orbit-hop',t:'Orbit Hop',shape:'arcade',c:['#2a1b5e','#ff3d7f','#2bd9fe'],cx:300,by:420,
   st:'Pronto',plat:'Android · Web',tags:['Arcade','Um toque','Espaço'],
@@ -282,15 +287,19 @@ const ABOUT = {id:'acow',t:'ACOW',c:['#f2c14e','#c8902a','#ff3d7f'],
   how:'Ande pela fazenda e entre nos prédios: a seta amarela aponta o próximo que falta. Junte as 20 garrafas de leite, jogue o Mini Tomba e fique até anoitecer. Tem um código secreto (dica: é antigo).'};
 
 /* arte: REAL = imagem real do jogo em assets/img/<id>.png · PIX = pixel art própria (16x16) · VIDEO = trailer em assets/video/<id>.mp4 */
-const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','pongzord','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov','acow'];
+const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','pongzord','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov'];
 const VIDEO={'neve-bruta':'','pongzord':'','acow':''};
 const PIX={
  'debate-na-porrada':['#ffd23f',{r:'#e2382f',d:'#a51e17',w:'#fff7e6',k:'#120a24'},['................','....kkkkkk......','...krrrrrrk.....','..krrrrrrrrkk...','.krrwrrrrrrrrk..','.krrwrrrrrrrrrk.','.krrrrrrrrrrrrk.','.krrrrrrrrrrrdk.','.krrrrrrrrrrddk.','..krrrrrrrrddk..','...krrrrrrddk...','...kwwwwwwwk....','...kwwwwwwwk....','...krrrrrrrk....','....kkkkkkk.....','................']],
 };
 const ART={};
+/* cara da vaca do logo (horns + rosto), em coordenadas 0..1024 */
+const COWH='M262 150C205 300 245 372 305 392L318 330C380 326 425 316 452 302C380 282 300 240 262 150ZM762 150C819 300 779 372 719 392L706 330C644 326 599 316 572 302C644 282 724 240 762 150Z',
+ COWF='M330 296H694Q736 296 740 340L762 700Q766 768 698 768H326Q258 768 262 700L285 340Q289 296 330 296ZM348 360L332 604H692L678 360ZM330 636L326 702H392L350 636ZM438 636L400 702H628L586 636ZM674 636L636 702H698L694 636ZM418 417H478V542H418ZM546 417H606V542H546Z';
 function loadArt(){
  for(const id in PIX){const [bg,pal,rows]=PIX[id],cv2=document.createElement('canvas');cv2.width=cv2.height=64;const x=cv2.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,64,64);
   rows.forEach((r,j)=>{for(let i=0;i<16;i++){const ch=r[i];if(ch&&pal[ch]){x.fillStyle=pal[ch];x.fillRect(i*4,j*4,4,4)}}});ART[id]={im:cv2,ok:true,pix:true,src:cv2.toDataURL()}}
+ {const t=document.createElement('canvas');t.width=t.height=192;const x=t.getContext('2d');x.fillStyle='#ffd23f';x.fillRect(0,0,192,192);x.translate(10,8);x.scale(.17,.17);x.fillStyle='#fff';x.fill(new Path2D('M330 296H694Q736 296 740 340L762 700Q766 768 698 768H326Q258 768 262 700L285 340Q289 296 330 296Z'));x.fillStyle='#140b1f';x.fill(new Path2D(COWH));x.fill(new Path2D(COWF),'evenodd');ART.acow={im:t,ok:true,src:t.toDataURL()}}
  {/* Tomba: o desenho do flyer oficial (blocos sobre o balanço) */
   const t=document.createElement('canvas');t.width=t.height=192;const x=t.getContext('2d'),ink='#1E2A3A';x.fillStyle='#fff';x.fillRect(0,0,192,192);
   x.fillStyle=ink;x.fillRect(84,150,25,12);x.fillRect(41,160,110,11);x.save();x.translate(96,150);x.rotate(-.087);x.lineWidth=3;x.strokeStyle=ink;x.lineJoin='round';
@@ -381,9 +390,7 @@ function buildBG(){
  for(let x=PLAZA.x-PLAZA.r;x<PLAZA.x+PLAZA.r;x+=24)for(let y=PLAZA.y-PLAZA.r;y<PLAZA.y+PLAZA.r;y+=24)if((Math.round((x+y)/24))%2===0)R(x,y,24,24,'#e3d4b0');
  C.restore();
  // cara da vaca em relevo no piso da praça, na frente da estátua (mesmo desenho do verniz da abertura)
- {const H='M262 150C205 300 245 372 305 392L318 330C380 326 425 316 452 302C380 282 300 240 262 150ZM762 150C819 300 779 372 719 392L706 330C644 326 599 316 572 302C644 282 724 240 762 150Z',
-  F='M330 296H694Q736 296 740 340L762 700Q766 768 698 768H326Q258 768 262 700L285 340Q289 296 330 296ZM348 360L332 604H692L678 360ZM330 636L326 702H392L350 636ZM438 636L400 702H628L586 636ZM674 636L636 702H698L694 636ZM418 417H478V542H418ZM546 417H606V542H546Z',
-  ph=new Path2D(H),pf=new Path2D(F),k=.16;
+ {const ph=new Path2D(COWH),pf=new Path2D(COWF),k=.16;
   [[3,3,'#c9b78f'],[-1.5,-1.5,'#fffaf0'],[0,0,'#e9d8ad']].forEach(([dx,dy,c])=>{C.save();C.translate(PLAZA.x-512*k+dx,975-444*k+dy);C.scale(k,k);C.fillStyle=c;C.fill(ph);C.fill(pf,'evenodd');C.restore()})}
  // lake
  C.fillStyle='#e9d8a6';C.beginPath();C.ellipse(LAKE.x,LAKE.y,LAKE.rx+22,LAKE.ry+22,0,0,7);C.fill();
@@ -544,6 +551,21 @@ function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.inde
  if(g.mini)$('#mgBtn').onclick=startMini;
  $('#mX').focus({preventScroll:true})}
 function step(d){const i=(curIdx+d+GAMES.length)%GAMES.length;openPlace(GAMES[i])}
+/* Sobre e Contato: mesma ficha dos jogos, com conteúdo próprio */
+function openInfo(kind){stopMini();curIdx=-1;
+ const done=GAMES.filter(g=>g.st==='Pronto').length;
+ $('#mIn').innerHTML=kind==='sobre'?`<div class="head"><div class="em"><img src="${ART.acow?ART.acow.src:''}" alt=""></div><div><h2 id="mTitle">Sobre a ACOW</h2><span class="st">Estúdio indie · Goiás, Brasil</span></div></div>
+ <p class="info-p">A ACOW é um estúdio independente que faz jogos para a família inteira, no celular e na mesa. Regras simples, arte autoral e tudo testado em partidas de verdade.</p>
+ <p class="info-p">Cada jogo de mesa ganha uma versão no celular, e vice-versa: quem joga o MatchUP! na sala baixa o app, e quem conhece o app leva a caixa pra casa.</p>
+ <dl class="meta"><dt>JOGOS</dt><dd>${GAMES.length} nesta fazenda, ${done} prontos</dd><dt>FÍSICOS</dt><dd>MatchUP!, Operação Fauna e Tomba</dd><dt>CRIADOR</dt><dd>Marco A. Sovernigo</dd></dl>`
+ :`<div class="head"><div class="em"><img src="${ART.acow?ART.acow.src:''}" alt=""></div><div><h2 id="mTitle">Contato</h2><span class="st">Fala com a gente</span></div></div>
+ <p class="info-p">Quer testar um jogo, levar um jogo de mesa pra sua escola ou loja, ou só dar um oi? Chama a gente.</p>
+ <div class="ct"><a href="mailto:${EMAIL}"><b>E-MAIL</b>${EMAIL}</a><a href="https://instagram.com/${INSTAGRAM}" target="_blank" rel="noopener"><b>INSTAGRAM</b>@${INSTAGRAM}</a><a href="https://${SITE}" target="_blank" rel="noopener"><b>SITE</b>${SITE}</a></div>`;
+ $('#card').style.setProperty('--c',kind==='sobre'?'#ffd23f':'#2bd9fe');
+ const card=$('#card');card.style.animation='none';void card.offsetWidth;card.style.animation='';
+ if($('#modal').classList.contains('hide')){lastFocus=document.activeElement;BEHIND.forEach(q=>$(q).inert=true)}
+ $('#modal').classList.remove('hide');paused=true;sfx.open();$('#mX').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(b){e.preventDefault();ac();openInfo(b.dataset.info)}});
 function closeModal(){stopMini();{const v=$('#mIn video');if(v)v.pause()}$('#modal').classList.add('hide');paused=!$('#list').classList.contains('hide')||!$('#intro').classList.contains('hide');
  BEHIND.forEach(q=>$(q).inert=false);if(lastFocus&&lastFocus.isConnected&&lastFocus!==document.body){try{lastFocus.focus({preventScroll:true})}catch(e){}}else if(document.activeElement)document.activeElement.blur();lastFocus=null}
 $('#mX').onclick=closeModal;$('#modal').addEventListener('pointerdown',e=>{if(e.target.id==='modal')closeModal()});
