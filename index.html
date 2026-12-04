@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#ff3d7f;--yel:#ffd23f;--cya:#2bd9fe;--pur:#9b5de5;--ink:#140b1f;--cream:#fff4e0}
+:root{--cow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='200 120 624 680'%3E%3Cg fill='%23000'%3E%3Cpath d='M262 150C205 300 245 372 305 392L318 330C380 326 425 316 452 302C380 282 300 240 262 150Z'/%3E%3Cpath d='M762 150C819 300 779 372 719 392L706 330C644 326 599 316 572 302C644 282 724 240 762 150Z'/%3E%3C/g%3E%3Cpath fill-rule='evenodd' d='M330 296H694Q736 296 740 340L762 700Q766 768 698 768H326Q258 768 262 700L285 340Q289 296 330 296ZM348 360L332 604H692L678 360ZM330 636L326 702H392L350 636ZM438 636L400 702H628L586 636ZM674 636L636 702H698L694 636Z M418 417H478V542H418Z M546 417H606V542H546Z'/%3E%3C/svg%3E");
+  --pink:#ff3d7f;--yel:#ffd23f;--cya:#2bd9fe;--pur:#9b5de5;--ink:#140b1f;--cream:#fff4e0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ink);font-family:VT323,monospace;font-size:22px;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -61,8 +62,6 @@ html.mob #acts button{font-size:10px;padding:12px}
 .big span{display:inline-block;animation:bob 1.2s ease-in-out infinite alternate}
 .big span:nth-child(2){animation-delay:.15s;color:#fff}.big span:nth-child(3){animation-delay:.3s}.big span:nth-child(4){animation-delay:.45s;color:var(--cya)}
 @keyframes bob{to{transform:translateY(-14px) rotate(4deg)}}
-.lg{position:relative;width:min(300px,62vw);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);transform:rotate(-4deg);margin-bottom:18px;background:#fff}
-@media (max-height:760px){.lg{display:none}}
 .tag{position:relative;margin-top:22px;background:var(--cream);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:14px 18px;max-width:640px;transform:rotate(1.5deg);font-size:24px;line-height:1.15}
 .tag b{font-family:"Press Start 2P";font-size:13px;display:block;margin-bottom:8px;color:var(--pink)}
 .btns{position:relative;display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;justify-content:center}
@@ -77,6 +76,16 @@ html.mob #acts button{font-size:10px;padding:12px}
 .tickTop{top:0;bottom:auto;background:var(--yel);color:var(--ink)}
 .tickTop div{animation-direction:reverse}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* cara da vaca em verniz localizado: mesma cor do fundo, relevo e um brilho que passa */
+.verniz{position:fixed;left:50%;top:50%;width:min(96vw,96vh,900px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-8deg);pointer-events:none;z-index:0;
+  filter:drop-shadow(-2px -2px 0 rgba(255,255,255,.6)) drop-shadow(4px 5px 3px rgba(20,11,31,.35))}
+.verniz i{position:absolute;inset:0;-webkit-mask:var(--cow) center/contain no-repeat;mask:var(--cow) center/contain no-repeat;
+  background:linear-gradient(115deg,rgba(255,255,255,.2) 0 42%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.2) 58% 100%) 0 0/300% 300%;animation:brilho 7s ease-in-out infinite}
+@keyframes brilho{0%,55%{background-position:100% 100%}100%{background-position:0 0}}
+#list .verniz{filter:drop-shadow(-2px -2px 0 #fff) drop-shadow(3px 4px 3px rgba(0,0,0,.12))}
+#list .verniz i{background:linear-gradient(115deg,rgba(0,0,0,.035) 0 42%,rgba(255,255,255,.9) 50%,rgba(0,0,0,.035) 58% 100%) 0 0/300% 300%}
+#list .wrap{position:relative}
 
 /* MODAL */
 #modal{position:fixed;inset:0;z-index:50;background:rgba(20,11,31,.72);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -156,8 +165,8 @@ html.mob .li .e{width:64px;height:64px;border-radius:12px}.li h3{font-size:17px;
 <div id="toast"></div>
 
 <div id="intro">
+  <div class="verniz" aria-hidden="true"><i></i></div>
   <div class="ticker tickTop"><div id="tk1"></div></div>
-  <img class="lg" src="assets/img/acow.png" alt="ACOW Game Studio" onerror="this.remove()">
   <div class="big" aria-label="ACOW"><span>A</span><span>C</span><span>O</span><span>W</span></div>
   <div class="tag"><b>ESTÚDIO INDIE · BRASIL</b>Isto não é um site. É uma fazenda. <u>Você é a vaca.</u> Cada prédio é um jogo nosso, de celular ou de mesa. Entre em todos, junte o leite e não conte pra ninguém o código secreto.</div>
   <div class="btns">
@@ -176,6 +185,7 @@ html.mob .li .e{width:64px;height:64px;border-radius:12px}.li h3{font-size:17px;
 </div>
 
 <div id="list" class="hide">
+  <div class="verniz" aria-hidden="true"><i></i></div>
   <div class="wrap">
     <button class="back" id="lBack">VOLTAR A SER VACA</button>
     <h1>Jogos da ACOW</h1>
