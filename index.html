@@ -555,7 +555,7 @@ function step(d){const i=(curIdx+d+GAMES.length)%GAMES.length;openPlace(GAMES[i]
 function openInfo(kind){stopMini();curIdx=-1;
  const done=GAMES.filter(g=>g.st==='Pronto').length;
  $('#mIn').innerHTML=kind==='sobre'?`<div class="head"><div class="em"><img src="${ART.acow?ART.acow.src:''}" alt=""></div><div><h2 id="mTitle">Sobre a ACOW</h2><span class="st">Estúdio indie · Goiás, Brasil</span></div></div>
- <p class="info-p">A ACOW é um estúdio independente que faz jogos para a família inteira, no celular e na mesa. Regras simples, arte autoral e tudo testado em partidas de verdade.</p>
+ <p class="info-p">A ACOW é um estúdio independente que faz jogos para a família inteira, em múltiplas plataformas. Regras simples, arte autoral e tudo testado em família.</p>
  <p class="info-p">Cada jogo de mesa ganha uma versão no celular, e vice-versa: quem joga o MatchUP! na sala baixa o app, e quem conhece o app leva a caixa pra casa.</p>
  <dl class="meta"><dt>JOGOS</dt><dd>${GAMES.length} nesta fazenda, ${done} prontos</dd><dt>FÍSICOS</dt><dd>MatchUP!, Operação Fauna e Tomba</dd><dt>CRIADOR</dt><dd>Marco A. Sovernigo</dd></dl>`
  :`<div class="head"><div class="em"><img src="${ART.acow?ART.acow.src:''}" alt=""></div><div><h2 id="mTitle">Contato</h2><span class="st">Fala com a gente</span></div></div>
