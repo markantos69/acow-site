@@ -214,15 +214,15 @@ html.mob .li .e{width:64px;height:64px;border-radius:12px}.li h3{font-size:17px;
 const EMAIL = 'contact@acow.com';
 const GAMES = [
  {id:'orbit-hop',t:'Orbit Hop',shape:'arcade',c:['#2a1b5e','#ff3d7f','#2bd9fe'],cx:300,by:420,
-  st:'Em desenvolvimento',plat:'Android · Web',tags:['Arcade','Um toque','Espaço'],
+  st:'Pronto',plat:'Android · Web',tags:['Arcade','Um toque','Espaço'],
   pitch:'O cometa gira em órbita e você toca pra soltar e pular pra próxima. Parece fácil até um buraco negro entortar sua rota e um alien resolver te abduzir.',
   how:'Um toque. Solte na hora certa, encadeie PERFEITOS e sobreviva aos setores do espaço.',tester:true},
  {id:'neon-drift',t:'Neon Drift',shape:'arcade',c:['#1a1033','#9b5de5','#ff2bd6'],cx:620,by:420,
-  st:'Em desenvolvimento',plat:'Android · Web',tags:['Arcade','Segure','Synthwave'],
+  st:'Pronto',plat:'Android · Web',tags:['Arcade','Segure','Synthwave'],
   pitch:'Uma estrada neon infinita e um carro que só sabe derrapar. Segure pra virar, solte pra endireitar e passe raspando.',
   how:'Segure e solte. 6 zonas, desafio diário, sequência diária e câmera lenta quando você quase bate.'},
  {id:'sky-stack',t:'Sky Stack',shape:'stack',c:['#ffd23f','#ff8c42','#3d5afe'],cx:940,by:420,
-  st:'Em desenvolvimento',plat:'Android · Web',tags:['Arcade','Física','Um toque'],
+  st:'Pronto',plat:'Android · Web',tags:['Arcade','Física','Um toque'],
   pitch:'O guindaste balança o bloco e você toca pra soltar. A física é de verdade: o bloco desliza, a torre balança, o vento empurra e o vidro não perdoa.',
   how:'Um toque. O PERFEITO é julgado onde o bloco para, não onde cai. Poderes, skins com efeito e um céu que vai até o espaço.',tester:true},
  {id:'galinha',t:'Galinha',shape:'barn',c:['#e63946','#6d1a1f','#ffd23f'],cx:1300,by:420,
@@ -383,6 +383,11 @@ function buildBG(){
  C.save();C.beginPath();C.arc(PLAZA.x,PLAZA.y,PLAZA.r,0,7);C.clip();
  for(let x=PLAZA.x-PLAZA.r;x<PLAZA.x+PLAZA.r;x+=24)for(let y=PLAZA.y-PLAZA.r;y<PLAZA.y+PLAZA.r;y+=24)if((Math.round((x+y)/24))%2===0)R(x,y,24,24,'#e3d4b0');
  C.restore();
+ // cara da vaca em relevo no piso da praça, na frente da estátua (mesmo desenho do verniz da abertura)
+ {const H='M262 150C205 300 245 372 305 392L318 330C380 326 425 316 452 302C380 282 300 240 262 150ZM762 150C819 300 779 372 719 392L706 330C644 326 599 316 572 302C644 282 724 240 762 150Z',
+  F='M330 296H694Q736 296 740 340L762 700Q766 768 698 768H326Q258 768 262 700L285 340Q289 296 330 296ZM348 360L332 604H692L678 360ZM330 636L326 702H392L350 636ZM438 636L400 702H628L586 636ZM674 636L636 702H698L694 636ZM418 417H478V542H418ZM546 417H606V542H546Z',
+  ph=new Path2D(H),pf=new Path2D(F),k=.16;
+  [[3,3,'#c9b78f'],[-1.5,-1.5,'#fffaf0'],[0,0,'#e9d8ad']].forEach(([dx,dy,c])=>{C.save();C.translate(PLAZA.x-512*k+dx,975-444*k+dy);C.scale(k,k);C.fillStyle=c;C.fill(ph);C.fill(pf,'evenodd');C.restore()})}
  // lake
  C.fillStyle='#e9d8a6';C.beginPath();C.ellipse(LAKE.x,LAKE.y,LAKE.rx+22,LAKE.ry+22,0,0,7);C.fill();
  C.fillStyle='#7fd3f0';C.beginPath();C.ellipse(LAKE.x,LAKE.y,LAKE.rx+6,LAKE.ry+6,0,0,7);C.fill();
