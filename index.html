@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ACOW — estúdio de jogos (você é a vaca)</title>
-<meta name="description" content="ACOW é um estúdio indie brasileiro de jogos. Este site é um jogo: você é a vaca e cada prédio é um jogo nosso. Orbit Hop, Sky Stack, Neon Drift, Galinha, Pombo, Neve Bruta, Tide Fire e mais.">
+<meta name="description" content="ACOW é um estúdio indie brasileiro de jogos. Este site é um jogo: você é a vaca e cada prédio é um jogo nosso. Orbit Hop, Neon Drift e Sky Stack já disponíveis, e mais 13 jogos a caminho: Galinha, Pombo, Neve Bruta, Demonigma, MatchUP!, Tomba e outros.">
 <meta name="theme-color" content="#ff3d7f">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ACOW Games">
+<meta property="og:title" content="ACOW — estúdio de jogos (você é a vaca)">
+<meta property="og:description" content="Um site que é um jogo: você é a vaca e cada prédio é um jogo nosso. Orbit Hop, Neon Drift e Sky Stack já disponíveis.">
+<meta property="og:image" content="https://markantos69.github.io/acow-site/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://markantos69.github.io/acow-site/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -43,6 +53,7 @@ html.mob #hint{display:none}
 html.mob .logo{font-size:12px;padding:6px 7px}
 html.mob .chip,html.mob .hb{font-size:8px;padding:6px 6px}
 html.mob .hl,html.mob .hr{gap:5px}
+html.mob .hr{flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:46vw}
 html.mob #cNext{max-width:62vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.mob #acts{left:calc(12px + env(safe-area-inset-left,0px));transform:none;bottom:calc(14px + env(safe-area-inset-bottom,0px));flex-direction:column-reverse;align-items:flex-start}
 html.mob #acts button{font-size:10px;padding:12px}
@@ -218,7 +229,7 @@ const INSTAGRAM = 'acow.games', SITE = 'acowgames.com';
 /* idioma: português pra quem está com o aparelho em português, inglês pro resto; o botão PT/EN salva a escolha */
 const LANG=(()=>{try{const l=localStorage.getItem('acow-lang');if(l==='pt'||l==='en')return l}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'en'})();
 document.documentElement.lang=LANG==='en'?'en':'pt-BR';
-const EN={'JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
+const EN={'JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','OFICINA':'WORKSHOP','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
@@ -492,7 +503,10 @@ function drawPlace(b,t,lit){
    .forEach(([bx,byy,bw,bh,col,k])=>{const o=k?wob*k:0;R(bx+o,byy,bw,bh,col);R(bx+o,byy+bh-4,bw,4,'rgba(0,0,0,.18)');R(bx+o+3,byy+3,bw-6,3,'rgba(255,255,255,.35)')});
   C.restore();if(lit)R(x+4,by-2,w-8,4,'#ffe27a');label(b.t,cx,by-15,w-30);break}
  }
- if(save.disc.includes(b.id)){const sy=top-(b.shape==='stack'?80:b.shape==='tomba'?-8:14)+(reduce?0:Math.sin(t*3+b.cx)*2);pxStar(cx,sy,'#ffd23f')}
+ const sy=top-(b.shape==='stack'?80:b.shape==='tomba'?-8:14)+(reduce?0:Math.sin(t*3+b.cx)*2);
+ if(save.disc.includes(b.id))pxStar(cx,sy,'#ffd23f');
+ if(b.st==='Pronto'){const tx=tr('JOGUE JÁ!'),yy=sy-(save.disc.includes(b.id)?34:20);C.font='9px '+FONT;const w=C.measureText(tx).width+14;
+  R(cx-w/2+3,yy+3,w,19,'#140b1f');R(cx-w/2,yy,w,19,'#ffd23f');R(cx-w/2,yy,w,2,'#fff4e0');C.fillStyle='#140b1f';C.textAlign='center';C.textBaseline='top';C.fillText(tx,Math.round(cx),Math.round(yy+5))}
 }
 function drawStatue(b,t){const {cx,by}=b;C.fillStyle='rgba(0,0,0,.18)';C.fillRect(cx-50,by-4,108,10);
  R(cx-46,by-38,92,38,'#9aa0a6');R(cx-46,by-38,92,4,'#c0c5ca');R(cx-50,by-44,100,8,'#c9ced3');label('ACOW',cx,by-28);
@@ -731,7 +745,7 @@ function update(dt){T+=dt;
   if(P.target){if(Math.hypot(P.x-ox,P.y-oy)<sp*.25){P.stuck+=dt;if(P.stuck>.45){P.target=null;P.pending=null;P.stuck=0}}else P.stuck=0}
   P.dust-=dt;if(P.dust<0){P.dust=.11;parts.push({x:P.x-P.dir*18,y:P.y-2,vx:-P.dir*20,vy:-10,life:.4,max:.4,c:inRect(P.x,P.y,SNOW)?'#fff':'#d9c08a'})}}
  near=null;let nd=66;for(const b of PLACES){const d=Math.hypot(b.door.x-P.x,b.door.y-P.y);if(d<nd){nd=d;near=b}}
- nextG=null;{let td=1e9;for(const g of GAMES){if(save.disc.includes(g.id))continue;const d=Math.hypot(g.door.x-P.x,g.door.y-P.y);if(d<td){td=d;nextG=g}}
+ nextG=null;{let td=1e9;for(const g of GAMES){if(save.disc.includes(g.id))continue;const d=Math.hypot(g.door.x-P.x,g.door.y-P.y)-(g.st==='Pronto'?1e5:0);if(d<td){td=d;nextG=g}}
   const cn=$('#cNext'),tx=nextG?tr('PRÓXIMO: ')+nextG.t:'';if(cn.textContent!==tx){cn.textContent=tx;cn.classList.toggle('hide',!nextG)}}
  const ba=$('#bAct');if(near){ba.classList.remove('hide');const nm=tr('ENTRAR: ')+(near.t.length>14?near.t.slice(0,13)+'…':near.t);if(ba.textContent!==nm)ba.textContent=nm}else ba.classList.add('hide');
  for(const b of BOTTLES){if(save.milk.includes(b.i))continue;if(Math.hypot(b.x-P.x,b.y-P.y)<26){save.milk.push(b.i);persist();hud();sfx.pick();
