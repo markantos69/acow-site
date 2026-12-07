@@ -122,6 +122,7 @@ html.mob #acts button{font-size:10px;padding:12px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{font-family:"Press Start 2P";font-size:10px;color:var(--ink);text-decoration:none;background:var(--yel);border:3px solid var(--ink);padding:10px 12px;box-shadow:4px 4px 0 var(--ink)}
 .links a.alt{background:#fff}
+.links a.play{flex-basis:100%;text-align:center;font-size:13px;padding:14px;background:var(--c,#ffd23f);color:#fff;text-shadow:2px 2px 0 var(--ink)}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:"Press Start 2P";font-size:10px;gap:6px}
 .nav button{font-size:10px;background:#fff;border:3px solid var(--ink);padding:10px 10px;box-shadow:3px 3px 0 var(--ink)}
 
@@ -240,21 +241,21 @@ const EN={'Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','OFICINA':'WORKSHOP','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
- 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','QUERO TESTAR':'I WANT TO TEST','FALAR SOBRE':'ASK ABOUT IT','ABRIR ':'OPEN ',
+ 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','QUERO TESTAR':'I WANT TO TEST','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','FALAR SOBRE':'ASK ABOUT IT','ABRIR ':'OPEN ',
  'Quero testar o ':'I want to test ','Sobre o ':'About ','&lt; ANTERIOR':'&lt; PREVIOUS','PRÓXIMO &gt;':'NEXT &gt;',
  'PILHA CHEIA!':'STACK FULL!','TORRE COMPLETA!':'TOWER COMPLETE!','TOMBOU!':'IT FELL!','BLOCOS ':'BLOCKS ','RECORDE ':'BEST ',' BLOCOS':' BLOCKS','TOQUE PRA JOGAR DE NOVO':'TAP TO PLAY AGAIN','TOQUE (OU ESPAÇO) PRA SOLTAR':'TAP (OR SPACE) TO DROP',
  'MUUU  +  VOCÊ É A VACA  +  ':'MOOO  +  YOU ARE THE COW  +  ','volta aqui, muuu':'come back, mooo','ACOW — estúdio de jogos (você é a vaca)':'ACOW — game studio (you are the cow)'};
 const tr=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;
 const GAMES = [
- {id:'orbit-hop',t:'Orbit Hop',shape:'arcade',c:['#2a1b5e','#ff3d7f','#2bd9fe'],cx:300,by:420,
+ {id:'orbit-hop',demo:true,t:'Orbit Hop',shape:'arcade',c:['#2a1b5e','#ff3d7f','#2bd9fe'],cx:300,by:420,
   st:'Pronto',plat:'Android · Web',tags:['Arcade','Um toque','Espaço'],
   pitch:'O cometa gira em órbita e você toca pra soltar e pular pra próxima. Parece fácil até um buraco negro entortar sua rota e um alien resolver te abduzir.',
   how:'Um toque. Solte na hora certa, encadeie PERFEITOS e sobreviva aos setores do espaço.',tester:true},
- {id:'neon-drift',t:'Neon Drift',shape:'arcade',c:['#1a1033','#9b5de5','#ff2bd6'],cx:620,by:420,
+ {id:'neon-drift',demo:true,t:'Neon Drift',shape:'arcade',c:['#1a1033','#9b5de5','#ff2bd6'],cx:620,by:420,
   st:'Pronto',plat:'Android · Web',tags:['Arcade','Segure','Synthwave'],
   pitch:'Uma estrada neon infinita e um carro que só sabe derrapar. Segure pra virar, solte pra endireitar e passe raspando.',
   how:'Segure e solte. 6 zonas, desafio diário, sequência diária e câmera lenta quando você quase bate.'},
- {id:'sky-stack',t:'Sky Stack',shape:'stack',c:['#ffd23f','#ff8c42','#3d5afe'],cx:940,by:420,
+ {id:'sky-stack',demo:true,t:'Sky Stack',shape:'stack',c:['#ffd23f','#ff8c42','#3d5afe'],cx:940,by:420,
   st:'Pronto',plat:'Android · Web',tags:['Arcade','Física','Um toque'],
   pitch:'O guindaste balança o bloco e você toca pra soltar. A física é de verdade: o bloco desliza, a torre balança, o vento empurra e o vidro não perdoa.',
   how:'Um toque. O PERFEITO é julgado onde o bloco para, não onde cai. Poderes, skins com efeito e um céu que vai até o espaço.',tester:true},
@@ -589,7 +590,7 @@ let curIdx=-1,lastFocus=null;const BEHIND=['#hud','#acts','#mini','#hint','#list
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.indexOf(b);P.target=null;P.pending=null;for(const k in keys)keys[k]=false;
  if(b.id==='acow')unlock('statue');else if(!save.disc.includes(b.id)){save.disc.push(b.id);persist();hud();const n=save.disc.length;if(n===1)unlock('first');if(n===5)unlock('five');if(n===GAMES.length)unlock('all')}
- const links=(g.links||[]).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tr('ABRIR ')}${esc(l)}</a>`).join('');
+ const links=(g.demo?`<a class="play" href="https://markantos69.github.io/acow-games/${g.id}/" target="_blank" rel="noopener">${tr('JOGAR NO NAVEGADOR')}</a>`:'')+(g.links||[]).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tr('ABRIR ')}${esc(l)}</a>`).join('');
  const mail=g.id==='acow'?`<a href="mailto:${EMAIL}">${EMAIL}</a>`:g.tester?`<a class="alt" href="mailto:${EMAIL}?subject=${encodeURIComponent(tr('Quero testar o ')+g.t)}">${tr('QUERO TESTAR')}</a>`:`<a class="alt" href="mailto:${EMAIL}?subject=${encodeURIComponent(tr('Sobre o ')+g.t)}">${tr('FALAR SOBRE')}</a>`;
  const meta=g.id==='acow'?`<dl class="meta"><dt>${tr('JOGOS')}</dt><dd>${GAMES.length} ${tr('prédios nesta fazenda')}</dd><dt>${tr('CONTATO')}</dt><dd>${EMAIL}</dd></dl>`:
   `<dl class="meta"><dt>${tr('PLATAFORMA')}</dt><dd>${esc(g.plat)}</dd>${g.box?`<dt>${tr('NA CAIXA')}</dt><dd>${esc(g.box)}</dd>`:''}</dl>`;
