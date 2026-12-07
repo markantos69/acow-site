@@ -167,7 +167,7 @@ html.mob .li .e{width:66px;height:66px}
 
 <div id="hud" class="hide">
   <div class="hl">
-    <span class="logo">A<i>COW</i></span>
+    <button class="logo" id="bHome" aria-label="Voltar para o início">A<i>COW</i></button>
     <span class="chip" id="cDisc" title="Jogos descobertos">JOGOS 0/0</span>
     <span class="chip" id="cMilk" title="Garrafas de leite">LEITE 0/0</span>
     <span class="chip hide" id="cNext" title="Próximo jogo pra visitar"></span>
@@ -236,7 +236,7 @@ const INSTAGRAM = 'acow.games', SITE = 'acowgames.com';
 /* idioma: português pra quem está com o aparelho em português, inglês pro resto; o botão PT/EN salva a escolha */
 const LANG=(()=>{try{const l=localStorage.getItem('acow-lang');if(l==='pt'||l==='en')return l}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'en'})();
 document.documentElement.lang=LANG==='en'?'en':'pt-BR';
-const EN={'A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
+const EN={'Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','OFICINA':'WORKSHOP','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
@@ -701,7 +701,7 @@ $('#tk1').textContent=tick+tick;$('#tk2').textContent=tr('MUUU  +  VOCÊ É A VA
 function startGame(){ac();$('#intro').classList.add('hide');UI.forEach(s=>$(s).classList.remove('hide'));paused=false;hud();
  if(!startGame.done){startGame.done=true;setTimeout(()=>{P.bub={txt:tr('MUUU! BORA?'),life:2.2};mooSnd()},350)}}
 $('#bPlay').onclick=startGame;
-$('#bHelp').onclick=()=>{stopWalk();paused=true;$('#intro').classList.remove('hide');UI.forEach(s=>$(s).classList.add('hide'))};
+$('#bHelp').onclick=$('#bHome').onclick=()=>{stopWalk();paused=true;$('#intro').classList.remove('hide');UI.forEach(s=>$(s).classList.add('hide'))};
 $('#bSound').onclick=()=>{muted=!muted;if(OUT)OUT.gain.value=muted?0:1;$('#bSound').textContent=tr(muted?'MUDO':'SOM')};
 $('#bMoo').onclick=()=>moo();
 $('#bAct').onclick=()=>{if(near)openPlace(near)};
