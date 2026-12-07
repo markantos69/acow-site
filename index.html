@@ -158,6 +158,7 @@ html.mob .li .e{width:66px;height:66px}
 .li .st{font-size:8px;margin-top:6px}
 .li .tags{margin:8px 0}.li .tags span{font-size:7px;padding:4px 5px}
 .li p{font-size:19px;line-height:1.15}
+.li .links{margin-top:10px}
 .boxp{display:block;width:100%;border:3px solid var(--ink);margin-top:6px}
 #list footer{margin-top:32px;color:#fff;font-family:"Press Start 2P";font-size:9px;line-height:2}
 #list footer a{color:var(--yel)}
@@ -587,10 +588,11 @@ function hud(){$('#cDisc').textContent=tr('JOGOS ')+save.disc.length+'/'+GAMES.l
 
 /* ===== modal ===== */
 let curIdx=-1,lastFocus=null;const BEHIND=['#hud','#acts','#mini','#hint','#list','#intro','#world'];
+function playBtn(g){return g.demo?`<a class="play" href="https://markantos69.github.io/acow-games/${g.id}/" target="_blank" rel="noopener">${tr('JOGAR NO NAVEGADOR')}</a>`:''}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.indexOf(b);P.target=null;P.pending=null;for(const k in keys)keys[k]=false;
  if(b.id==='acow')unlock('statue');else if(!save.disc.includes(b.id)){save.disc.push(b.id);persist();hud();const n=save.disc.length;if(n===1)unlock('first');if(n===5)unlock('five');if(n===GAMES.length)unlock('all')}
- const links=(g.demo?`<a class="play" href="https://markantos69.github.io/acow-games/${g.id}/" target="_blank" rel="noopener">${tr('JOGAR NO NAVEGADOR')}</a>`:'')+(g.links||[]).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tr('ABRIR ')}${esc(l)}</a>`).join('');
+ const links=playBtn(g)+(g.links||[]).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tr('ABRIR ')}${esc(l)}</a>`).join('');
  const mail=g.id==='acow'?`<a href="mailto:${EMAIL}">${EMAIL}</a>`:g.tester?`<a class="alt" href="mailto:${EMAIL}?subject=${encodeURIComponent(tr('Quero testar o ')+g.t)}">${tr('QUERO TESTAR')}</a>`:`<a class="alt" href="mailto:${EMAIL}?subject=${encodeURIComponent(tr('Sobre o ')+g.t)}">${tr('FALAR SOBRE')}</a>`;
  const meta=g.id==='acow'?`<dl class="meta"><dt>${tr('JOGOS')}</dt><dd>${GAMES.length} ${tr('prédios nesta fazenda')}</dd><dt>${tr('CONTATO')}</dt><dd>${EMAIL}</dd></dl>`:
   `<dl class="meta"><dt>${tr('PLATAFORMA')}</dt><dd>${esc(g.plat)}</dd>${g.box?`<dt>${tr('NA CAIXA')}</dt><dd>${esc(g.box)}</dd>`:''}</dl>`;
@@ -685,9 +687,9 @@ let nextG=null;
 
 /* ===== list mode ===== */
 loadArt();
-$('#lGrid').innerHTML=GAMES.map((g,i)=>`<div class="li" data-i="${i}" tabindex="0" role="button" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3>${esc(g.t)}</h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p></div></div>`).join('');
-$('#lGrid').addEventListener('click',e=>{const el=e.target.closest('.li');if(el)openPlace(GAMES[+el.dataset.i])});
-$('#lGrid').addEventListener('keydown',e=>{const el=e.target.closest('.li');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPlace(GAMES[+el.dataset.i])}});
+$('#lGrid').innerHTML=GAMES.map((g,i)=>`<div class="li" data-i="${i}" tabindex="0" role="button" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3>${esc(g.t)}</h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${g.demo?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
+$('#lGrid').addEventListener('click',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el)openPlace(GAMES[+el.dataset.i])});
+$('#lGrid').addEventListener('keydown',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPlace(GAMES[+el.dataset.i])}});
 const UI=['#hud','#mini','#hint','#acts'];
 function stopWalk(){for(const k in keys)keys[k]=false;P.target=null;P.pending=null;P.stuck=0;P.moving=false}
 function showList(){stopWalk();$('#intro').classList.add('hide');UI.forEach(s=>$(s).classList.add('hide'));$('#list').classList.remove('hide');paused=true;unlock('chato')}
