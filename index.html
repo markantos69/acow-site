@@ -149,6 +149,7 @@ html.mob .nav button{padding:9px 8px;font-size:9px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;clear:both}
 .li{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;cursor:pointer;transition:box-shadow .2s}
 .li:hover{box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.li .pics{display:flex;gap:8px}.li .e.box{width:auto;aspect-ratio:4/3}.boxp{display:block;width:100%;border:3px solid var(--ink);margin-top:6px}
 .li .e{width:88px;height:88px;object-fit:cover;border-radius:16px;display:block;border:1px solid #ddd;background:#fff}
 html.mob .li .e{width:64px;height:64px;border-radius:12px}.li h3{font-size:17px;margin:6px 0 2px;color:#222}.li .s{font-size:12px;color:#888;margin-bottom:6px}.li p{font-size:14px;color:#555;line-height:1.35}
 #list footer{margin-top:28px;color:#777;font-size:14px}
@@ -229,7 +230,7 @@ const INSTAGRAM = 'acow.games', SITE = 'acowgames.com';
 /* idioma: português pra quem está com o aparelho em português, inglês pro resto; o botão PT/EN salva a escolha */
 const LANG=(()=>{try{const l=localStorage.getItem('acow-lang');if(l==='pt'||l==='en')return l}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'en'})();
 document.documentElement.lang=LANG==='en'?'en':'pt-BR';
-const EN={'JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
+const EN={'A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','OFICINA':'WORKSHOP','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
@@ -333,6 +334,7 @@ if(LANG==='en'){[...GAMES,ABOUT].forEach(g=>{if(g.st==='Em desenvolvimento')g.st
  for(const g of GAMES){if(g.plat==='Celular')g.plat='Mobile'}}
 
 /* arte: REAL = imagem real do jogo em assets/img/<id>.png · PIX = pixel art própria (16x16) · VIDEO = trailer em assets/video/<id>.mp4 */
+const BOX={matchup:'assets/img/matchup-caixa.jpg'};
 const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','pongzord','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov'];
 const VIDEO={'neve-bruta':'','pongzord':'','acow':''};
 const PIX={
@@ -589,7 +591,7 @@ function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.inde
  const vid=g.id in VIDEO?`<div class="tr"><b>${g.id==='acow'?tr('VINHETA'):'TRAILER'}</b><video controls playsinline preload="metadata" src="assets/video/${g.id==='acow'?'acow-intro':g.id}.mp4"${VIDEO[g.id]?` poster="${VIDEO[g.id]}"`:''}></video></div>`:'';
  $('#card').style.setProperty('--c',g.c[2]);
  $('#mIn').innerHTML=`<div class="head"><div class="em">${pic}</div><div><h2 id="mTitle">${esc(g.t)}</h2><span class="st">${esc(g.st)}</span></div></div>
- <div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${vid}<p class="pitch">${esc(g.pitch)}</p>
+ <div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${BOX[g.id]?`<div class="tr"><b>${tr('A CAIXA')}</b><img class="boxp" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}"></div>`:''}${vid}<p class="pitch">${esc(g.pitch)}</p>
  <div class="how"><b>${tr(g.id==='acow'?'COMO FUNCIONA ESTE SITE':'COMO SE JOGA')}</b>${esc(g.how)}</div>${g.mini?`<button class="mgb" id="mgBtn">${tr('JOGAR MINI TOMBA')}</button><canvas id="mg" class="hide" width="360" height="300" tabindex="0" aria-label="${tr('Mini Tomba: toque ou aperte espaço para soltar o bloco')}"></canvas>`:''}${meta}<div class="links">${links}${mail}</div>
  ${curIdx>=0?`<div class="nav"><button id="mPrev">${tr('&lt; ANTERIOR')}</button><span>${curIdx+1}/${GAMES.length}</span><button id="mNext">${tr('PRÓXIMO &gt;')}</button></div>`:''}`;
  const card=$('#card');card.style.animation='none';void card.offsetWidth;card.style.animation='';
@@ -676,7 +678,7 @@ let nextG=null;
 
 /* ===== list mode ===== */
 loadArt();
-$('#lGrid').innerHTML=GAMES.map((g,i)=>`<div class="li" data-i="${i}" tabindex="0" role="button"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy"><h3>${esc(g.t)}</h3><div class="s">${esc(g.st)} · ${esc(g.tags.join(', '))}</div><p>${esc(g.pitch)}</p></div>`).join('');
+$('#lGrid').innerHTML=GAMES.map((g,i)=>`<div class="li" data-i="${i}" tabindex="0" role="button"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3>${esc(g.t)}</h3><div class="s">${esc(g.st)} · ${esc(g.tags.join(', '))}</div><p>${esc(g.pitch)}</p></div>`).join('');
 $('#lGrid').addEventListener('click',e=>{const el=e.target.closest('.li');if(el)openPlace(GAMES[+el.dataset.i])});
 $('#lGrid').addEventListener('keydown',e=>{const el=e.target.closest('.li');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPlace(GAMES[+el.dataset.i])}});
 const UI=['#hud','#mini','#hint','#acts'];
