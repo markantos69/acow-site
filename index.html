@@ -334,7 +334,7 @@ if(LANG==='en'){[...GAMES,ABOUT].forEach(g=>{if(g.st==='Em desenvolvimento')g.st
  for(const g of GAMES){if(g.plat==='Celular')g.plat='Mobile'}}
 
 /* arte: REAL = imagem real do jogo em assets/img/<id>.png · PIX = pixel art própria (16x16) · VIDEO = trailer em assets/video/<id>.mp4 */
-const BOX={matchup:'assets/img/matchup-caixa.jpg'};
+const BOX={matchup:'assets/img/matchup-caixa.jpg'},BOXIM={};
 const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','pongzord','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov'];
 const VIDEO={'neve-bruta':'','pongzord':'','acow':''};
 const PIX={
@@ -354,6 +354,7 @@ function loadArt(){
   [[-35,-113,35,25,'#F2A93B'],[-50,-89,75,23,'#3FA34D'],[-60,-67,46,25,'#1F6FD1'],[-15,-67,60,25,'#F5D02E']].forEach(([a,b,w,h,c])=>{x.fillStyle=c;x.fillRect(a,b,w,h);x.strokeRect(a,b,w,h)});
   x.fillStyle='#fff';x.beginPath();x.moveTo(-80,-43);x.lineTo(80,-43);x.ellipse(0,-43,80,43,0,0,Math.PI);x.closePath();x.fill();x.stroke();x.restore();
   ART.tomba={im:t,ok:true,src:t.toDataURL()}}
+ for(const id in BOX){const im=new Image();im.onload=()=>{BOXIM[id]=im};im.src=BOX[id]}
  REAL.forEach(id=>{const a=ART[id]={ok:false,src:'assets/img/'+id+'.png'},im=new Image();im.onload=()=>{const t=document.createElement('canvas');t.width=t.height=96;const x=t.getContext('2d'),m=Math.min(im.width,im.height);x.imageSmoothingQuality='high';x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,96,96);a.im=t;a.ok=true};im.src=a.src})}
 function art(b,x,y,s){const a=ART[b.id];if(!a||!a.ok)return;x=Math.round(x-s/2);y=Math.round(y-s/2);R(x-2,y-2,s+4,s+4,'#140b1f');C.imageSmoothingEnabled=!a.pix;C.drawImage(a.im,x,y,s,s);C.imageSmoothingEnabled=false}
 function pxStar(x,y,c){x=Math.round(x);y=Math.round(y);R(x-3,y-9,6,18,'#140b1f');R(x-9,y-3,18,6,'#140b1f');R(x-6,y-6,12,12,'#140b1f');R(x-1,y-7,2,14,c);R(x-7,y-1,14,2,c);R(x-4,y-4,8,8,c);R(x-1,y-1,2,2,'#fff')}
@@ -467,6 +468,7 @@ function buildBG(){
 /* ===== sprites ===== */
 function label(txt,x,y,max){C.font='8px '+FONT;let w=C.measureText(txt).width,f=8;if(max&&w>max){f=Math.max(6,Math.floor(8*max/w));C.font=f+'px '+FONT;w=C.measureText(txt).width}
  R(x-w/2-5,y,w+10,f+7,'#1b1020');R(x-w/2-5,y+f+7,w+10,2,'rgba(0,0,0,.3)');C.fillStyle='#fff';C.textAlign='center';C.textBaseline='top';C.fillText(txt,Math.round(x),Math.round(y+4))}
+function gameBox(im,x,by){const w=60,h=45,d=8,y=by-h-2;R(x+4,by-3,w+d,5,'rgba(0,0,0,.25)');R(x+w,y-d+2,d,h,'#1d3f8f');R(x+d-2,y-d,w,d,'#5b8fe0');R(x-2,y-2,w+4,h+4,'#140b1f');C.imageSmoothingEnabled=true;C.drawImage(im,x,y,w,h);C.imageSmoothingEnabled=false}
 function door(x,y,w,h,c,lit){R(x-w/2,y-h,w,h,c);R(x-w/2+3,y-h+3,w-6,h-3,lit?'#ffe27a':'#2a1608');R(x+w/2-9,y-h/2,3,3,'#ffd23f')}
 function win(x,y,w,h,c){R(x,y,w,h,'#2a1608');R(x+3,y+3,w-6,h-6,c);R(x+w/2-1,y,2,h,'#2a1608');R(x,y+h/2-1,w,2,'#2a1608')}
 function stepRoof(cx,top,bot,w,c){const n=6,rh=(bot-top)/n;for(let i=0;i<n;i++){const rw=w*(i+1)/n;R(cx-rw/2,top+i*rh,rw,rh+1,i%2?c:shade(c,14))}R(cx-w/2,bot-3,w,3,shade(c,-30))}
@@ -477,7 +479,7 @@ function drawPlace(b,t,lit){
  C.fillStyle='rgba(0,0,0,.16)';C.fillRect(x+8,by-4,w,10);
  switch(b.shape){
  case 'house':{const wh=Math.round(h*.6),wy=by-wh;R(x,wy,w,wh,wall);for(let yy=wy+8;yy<by;yy+=12)R(x,yy,w,1,shade(wall,-14));R(x,by-6,w,6,shade(wall,-40));
-  stepRoof(cx,top,wy+2,w+22,roof);label(b.t,cx,wy+6,w-12);win(x+12,wy+28,26,22,acc);win(x+w-38,wy+28,26,22,acc);art(b,cx,wy+38,24);door(cx,by,26,30,shade(wall,-50),lit);break}
+  stepRoof(cx,top,wy+2,w+22,roof);label(b.t,cx,wy+6,w-12);win(x+12,wy+28,26,22,acc);win(x+w-38,wy+28,26,22,acc);art(b,cx,wy+38,24);door(cx,by,26,30,shade(wall,-50),lit);if(BOXIM[b.id])gameBox(BOXIM[b.id],cx+22,by);break}
  case 'barn':{const wh=Math.round(h*.62),wy=by-wh;R(x,wy,w,wh,wall);for(let xx=x+8;xx<x+w;xx+=10)R(xx,wy,1,wh,shade(wall,-18));
   stepRoof(cx,top,wy+2,w+24,roof);const ly=top+(wy-top)*.55;R(cx-17,ly-15,34,30,'#fff4e0');R(cx-14,ly-12,28,24,'#2a1608');art(b,cx,ly,22);
   label(b.t,cx,wy+5,w-14);R(cx-32,by-54,64,54,'#fff4e0');R(cx-29,by-51,58,51,lit?'#ffe27a':shade(wall,-30));
