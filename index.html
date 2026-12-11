@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ACOW — estúdio de jogos (você é a vaca)</title>
-<meta name="description" content="ACOW é um estúdio indie brasileiro de jogos. Este site é um jogo: você é a vaca e cada prédio é um jogo nosso. Orbit Hop, Neon Drift e Sky Stack já disponíveis, e mais 13 jogos a caminho: Galinha, Pombo, Neve Bruta, Demonigma, MatchUP!, Tomba e outros.">
+<meta name="description" content="ACOW é um estúdio indie brasileiro de jogos. Este site é um jogo: você é a vaca e cada prédio é um jogo nosso. Orbit Hop, Neon Drift e Sky Stack já disponíveis, e mais 14 jogos a caminho: Galinha, Pombo, Neve Bruta, Demonigma, MatchUP!, Tomba e outros.">
 <meta name="theme-color" content="#ff3d7f">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -221,7 +221,7 @@ html.mob .li .e{width:66px;height:66px}
 <noscript>
   <div style="background:#fff;padding:20px;font-family:Arial">
     <h1>ACOW — jogos</h1>
-    <p>Orbit Hop · Neon Drift · Sky Stack · Galinha · Pombo: Caos na Cidade · Neve Bruta · PONGZORD · Brain Bug · Zombie Cat Gravity · Demonigma · MatchUP! · Tomba · Operação Fauna · Debate na Porrada · Lumi: Livros Animados · FecalBov</p>
+    <p>Orbit Hop · Neon Drift · Sky Stack · Galinha · Pombo: Caos na Cidade · Neve Bruta · PONGZORD · Brain Bug · Zombie Cat Gravity · Demonigma · MatchUP! · Tomba · Operação Fauna · Debate na Porrada · Relógio do Mundo · Lumi: Livros Animados · FecalBov</p>
     <p>Contato: contact@acowgames.com</p>
   </div>
 </noscript>
@@ -305,6 +305,10 @@ const GAMES = [
   st:'Em desenvolvimento',plat:'Web · celular na horizontal',tags:['Luta','Paródia','Humor'],
   pitch:'Paródia de luta com personagens fictícios: escolha seu lado e vença a CPU numa melhor de 3 rounds.',
   how:'Ande, pule, soque e use 4 poderes e um ultimato. Funciona no teclado e no toque.'},
+ {id:'relogio-do-mundo',t:'Relógio do Mundo',shape:'house',c:['#ffd23f','#1d2b53','#ff8c42'],cx:2250,by:1140,
+  st:'Em desenvolvimento',plat:'PC e Mac',tags:['Plataforma','Puzzle','PC e Mac'],
+  pitch:'Plataforma e quebra-cabeça num mundo que muda com as horas.',
+  how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'lumi',t:'Lumi: Livros Animados',shape:'house',c:['#ffe5ec','#ffb703','#8338ec'],cx:1700,by:1680,
   st:'Em desenvolvimento',plat:'Android',tags:['Infantil','Histórias','Offline'],
   pitch:'20 histórias de domínio público (Grimm, Andersen, Perrault, Esopo) recontadas em português e inglês, com cenas animadas.',
@@ -335,6 +339,7 @@ const GAMES_EN={
  tomba:{plat:'Physical game · Giant (floor) and Tabletop',tags:['Physical','Balance','2 to 4 players','6+'],pitch:'Stack without knocking it over. A colorful tower that sways and lots of family laughs.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'operacao-fauna':{plat:'Board game · 2 to 4 players, 4+',tags:['Physical','Co-op','Cerrado'],pitch:'A co-op board game: the family teams up to save the animals of the Brazilian Cerrado.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'debate-na-porrada':{plat:'Web · phone in landscape',tags:['Fighting','Parody','Humor'],pitch:'A fighting-game parody with fictional characters: pick your side and beat the CPU in a best of 3 rounds.',how:'Move, jump, punch and use 4 powers and an ultimate. Works with keyboard and touch.'},
+ 'relogio-do-mundo':{plat:'PC and Mac',tags:['Platformer','Puzzle','PC and Mac'],pitch:'A puzzle platformer in a world that changes with the hours.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  lumi:{tags:['Kids','Stories','Offline'],pitch:'20 public-domain stories (Grimm, Andersen, Perrault, Aesop) retold in Portuguese and English, with animated scenes.',how:'Open a book, tap the scenes and turn the page. Works offline.'},
  fecalbov:{tags:['AgriTech','AI','Not a game'],pitch:'Not a game. It is AI that checks cattle health from fecal samples, for ranchers and vets. Yes: ACOW has a real cow in its portfolio.',how:'Log the sample, the AI analyzes it, the rancher decides.'},
  acow:{st:'Indie studio · Brazil',tags:['Games','One tap','Weird puzzles','Cows'],pitch:'ACOW makes fun for the whole family, on phones and on the table: one-tap games, weird puzzles, board game boxes, cards, a tower that topples and even a real cow app. This site is a game because a normal site would be a waste of a cow.',how:'Walk around the farm and enter the buildings: the yellow arrow points to the next one you have not visited. Collect the 20 milk bottles, play Mini Tomba and stay until nightfall. There is a secret code (hint: it is old).'}};
@@ -347,6 +352,7 @@ const BOX={matchup:'assets/img/matchup-caixa.jpg'},BOXIM={};
 const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','pongzord','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov'];
 const VIDEO={'neve-bruta':'','pongzord':'','acow':''};
 const PIX={
+ 'relogio-do-mundo':['#fff4e0',{k:'#140b1f',y:'#ffd23f',n:'#3d5afe'},['................', '.....kkkkkk.....', '...kkyyynnnkk...', '..kyyyyynnnnnk..', '..kyyyyknnnnnk..', '.kyyyyyknnnnnnk.', '.kyyyyyknnnnnnk.', '.kyyyyykkkknnnk.', '.kyyyyyynnnnnnk.', '.kyyyyyynnnnnnk.', '.kyyyyyynnnnnnk.', '..kyyyyynnnnnk..', '..kyyyyynnnnnk..', '...kkyyynnnkk...', '.....kkkkkk.....', '................']],
  'debate-na-porrada':['#ffd23f',{r:'#e2382f',d:'#a51e17',w:'#fff7e6',k:'#120a24'},['................','....kkkkkk......','...krrrrrrk.....','..krrrrrrrrkk...','.krrwrrrrrrrrk..','.krrwrrrrrrrrrk.','.krrrrrrrrrrrrk.','.krrrrrrrrrrrdk.','.krrrrrrrrrrddk.','..krrrrrrrrddk..','...krrrrrrddk...','...kwwwwwwwk....','...kwwwwwwwk....','...krrrrrrrk....','....kkkkkkk.....','................']],
 };
 const ART={};
