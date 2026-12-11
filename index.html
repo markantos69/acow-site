@@ -42,11 +42,11 @@ button{font-family:"Press Start 2P",monospace;cursor:pointer;color:var(--ink);to
 #bList{background:var(--cya)}
 #mini{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:180px;height:128px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);image-rendering:pixelated;z-index:5;background:#000}
 #hint{position:fixed;left:12px;bottom:12px;font-family:"Press Start 2P";font-size:9px;line-height:1.7;color:#fff;background:rgba(20,11,31,.75);padding:8px 10px;border:2px solid #fff;z-index:5;max-width:52vw}
-#acts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:10px;z-index:6}
+#acts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;max-width:96vw;gap:10px;z-index:6}
 #acts button,#acts a{font-size:12px;padding:14px 16px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
 #bAct{background:var(--yel);animation:pulse .8s infinite alternate}
 #bMoo{background:var(--pink);color:#fff}
-#bDemo{font-family:"Press Start 2P",monospace;text-decoration:none;color:#fff;background:#3d5afe;text-shadow:2px 2px 0 var(--ink)}
+#bDemo{font-family:"Press Start 2P",monospace;text-decoration:none;color:#fff;background:#3d5afe;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
 @keyframes pulse{to{transform:scale(1.06) rotate(-1deg)}}
 html.mob #mini{width:120px;height:86px}
 html.mob #hint{display:none}
@@ -123,7 +123,7 @@ html.mob #acts button,html.mob #acts a{font-size:10px;padding:12px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{font-family:"Press Start 2P";font-size:10px;color:var(--ink);text-decoration:none;background:var(--yel);border:3px solid var(--ink);padding:10px 12px;box-shadow:4px 4px 0 var(--ink)}
 .links a.alt{background:#fff}
-.links a.play{flex-basis:100%;text-align:center;font-size:13px;padding:14px;background:var(--c,#ffd23f);color:#fff;text-shadow:2px 2px 0 var(--ink)}
+.links a.play{flex-basis:100%;text-align:center;font-size:13px;padding:14px;background:var(--c,#ffd23f);color:#fff;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:"Press Start 2P";font-size:10px;gap:6px}
 .nav button{font-size:10px;background:#fff;border:3px solid var(--ink);padding:10px 10px;box-shadow:3px 3px 0 var(--ink)}
 
@@ -257,8 +257,8 @@ const GAMES = [
   st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773',tags:['Arcade','Segure','Synthwave'],
   pitch:'Derrape por uma estrada neon infinita. Arcade de reflexo com clima synthwave.',
   how:'Segure e solte.'},
- {id:'sky-stack',demo:true,t:'Sky Stack',shape:'stack',c:['#ffd23f','#ff8c42','#3d5afe'],cx:940,by:420,
-  st:'Pronto',plat:'Android · Web',tags:['Arcade','Física','Um toque'],
+ {id:'sky-stack',t:'Sky Stack',shape:'stack',c:['#ffd23f','#ff8c42','#3d5afe'],cx:940,by:420,
+  st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/sky-stack/id6836867023',tags:['Arcade','Física','Um toque'],
   pitch:'Empilhe blocos até o céu. Arcade de um toque com física de verdade.',
   how:'Um toque.',tester:true},
  {id:'galinha',t:'Galinha',shape:'barn',c:['#e63946','#6d1a1f','#ffd23f'],cx:1300,by:420,
@@ -720,7 +720,7 @@ $('#bAct').onclick=()=>{if(near)openPlace(near)};
 /* ===== actions ===== */
 function moo(){if(paused||ufo)return;mooSnd(.95+Math.random()*.15);P.bub={txt:(LANG==='en'?['MOOO!','MOOOOO!','MOO.','MOO?']:['MUUU!','MUUUUU!','MU.','MOOO!'])[save.moo%4],life:1.4};save.moo++;persist();if(save.moo>=10)unlock('moo10');
  COWS.forEach((c,i)=>{const d=Math.hypot(c.x-P.x,c.y-P.y);if(d<420)setTimeout(()=>{if(paused)return;c.bub={txt:tr(Math.random()<.6?'muu?':'MUU!'),life:1.3};mooSnd(1.25+Math.random()*.3,.08)},400+i*180+d)})}
-function startUfo(){if(ufo||paused)return;P.target=null;P.pending=null;ufo={ph:0,t:0,x:P.x-300,y:P.y-420};sfx.ufo()}
+function startUfo(){if(ufo||paused)return;$('#bDemo').classList.add('hide');P.target=null;P.pending=null;ufo={ph:0,t:0,x:P.x-300,y:P.y-420};sfx.ufo()}
 const KON=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];let kpos=0;
 
 addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),ctl=e.target&&e.target.closest?e.target.closest('button,a,video,input,select,textarea,[role=button]'):null,act=k===' '||k==='enter';
