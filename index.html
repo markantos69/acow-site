@@ -301,7 +301,7 @@ const GAMES = [
   st:'Em desenvolvimento',plat:'Tabuleiro · 2 a 4 jogadores, 4+',tags:['Físico','Cooperativo','Cerrado'],
   pitch:'Um jogo de tabuleiro cooperativo: a família se une pra salvar os animais do Cerrado.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
- {id:'debate-na-porrada',t:'Debate na Porrada',shape:'arcade',c:['#3a2f63','#e2382f','#1f9d55'],cx:960,by:900,
+ {id:'debate-na-porrada',demo:'https://amazing-travesseiro-f30efc.netlify.app',t:'Debate na Porrada',shape:'arcade',c:['#3a2f63','#e2382f','#1f9d55'],cx:960,by:900,
   st:'Em desenvolvimento',plat:'Web · celular na horizontal',tags:['Luta','Paródia','Humor'],
   pitch:'Paródia de luta com personagens fictícios: escolha seu lado e vença a CPU numa melhor de 3 rounds.',
   how:'Ande, pule, soque e use 4 poderes e um ultimato. Funciona no teclado e no toque.'},
@@ -595,7 +595,7 @@ function hud(){$('#cDisc').textContent=tr('JOGOS ')+save.disc.length+'/'+GAMES.l
 
 /* ===== modal ===== */
 let curIdx=-1,lastFocus=null;const BEHIND=['#hud','#acts','#mini','#hint','#list','#intro','#world'];
-const demoUrl=g=>`https://markantos69.github.io/acow-games/${g.id}/`;
+const demoUrl=g=>typeof g.demo==='string'?g.demo:`https://markantos69.github.io/acow-games/${g.id}/`;
 /* botão principal do jogo: demo no navegador ou a loja; [rótulo longo, url, rótulo curto do mapa] */
 const mainLink=g=>g.demo?[tr('JOGAR NO NAVEGADOR'),demoUrl(g),tr('JOGAR AGORA')]:g.store?[tr('BAIXAR NA APP STORE'),g.store,'APP STORE']:null;
 function playBtn(g){const m=mainLink(g);return m?`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`:''}
