@@ -243,18 +243,18 @@ const EN={'Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','OFICINA':'WORKSHOP','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
- 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','QUERO TESTAR':'I WANT TO TEST','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','FALAR SOBRE':'ASK ABOUT IT','ABRIR ':'OPEN ',
+ 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','QUERO TESTAR':'I WANT TO TEST','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','BAIXAR NA APP STORE':'GET IT ON THE APP STORE','JOGAR AGORA':'PLAY NOW','FALAR SOBRE':'ASK ABOUT IT','ABRIR ':'OPEN ',
  'Quero testar o ':'I want to test ','Sobre o ':'About ','&lt; ANTERIOR':'&lt; PREVIOUS','PRÓXIMO &gt;':'NEXT &gt;',
  'PILHA CHEIA!':'STACK FULL!','TORRE COMPLETA!':'TOWER COMPLETE!','TOMBOU!':'IT FELL!','BLOCOS ':'BLOCKS ','RECORDE ':'BEST ',' BLOCOS':' BLOCKS','TOQUE PRA JOGAR DE NOVO':'TAP TO PLAY AGAIN','TOQUE (OU ESPAÇO) PRA SOLTAR':'TAP (OR SPACE) TO DROP',
  'MUUU  +  VOCÊ É A VACA  +  ':'MOOO  +  YOU ARE THE COW  +  ','volta aqui, muuu':'come back, mooo','ACOW — estúdio de jogos (você é a vaca)':'ACOW — game studio (you are the cow)'};
 const tr=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;
 const GAMES = [
- {id:'orbit-hop',demo:true,t:'Orbit Hop',shape:'arcade',c:['#2a1b5e','#ff3d7f','#2bd9fe'],cx:300,by:420,
-  st:'Pronto',plat:'iPhone · Android · Web',links:[['App Store','https://apps.apple.com/br/app/orbit-hop/id6836866732']],tags:['Arcade','Um toque','Espaço'],
+ {id:'orbit-hop',t:'Orbit Hop',shape:'arcade',c:['#2a1b5e','#ff3d7f','#2bd9fe'],cx:300,by:420,
+  st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/orbit-hop/id6836866732',tags:['Arcade','Um toque','Espaço'],
   pitch:'Salte de planeta em planeta girando em órbita. Arcade de um toque no espaço.',
   how:'Um toque.',tester:true},
- {id:'neon-drift',demo:true,t:'Neon Drift',shape:'arcade',c:['#1a1033','#9b5de5','#ff2bd6'],cx:620,by:420,
-  st:'Pronto',plat:'iPhone · Android · Web',links:[['App Store','https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773']],tags:['Arcade','Segure','Synthwave'],
+ {id:'neon-drift',t:'Neon Drift',shape:'arcade',c:['#1a1033','#9b5de5','#ff2bd6'],cx:620,by:420,
+  st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773',tags:['Arcade','Segure','Synthwave'],
   pitch:'Derrape por uma estrada neon infinita. Arcade de reflexo com clima synthwave.',
   how:'Segure e solte.'},
  {id:'sky-stack',demo:true,t:'Sky Stack',shape:'stack',c:['#ffd23f','#ff8c42','#3d5afe'],cx:940,by:420,
@@ -596,7 +596,9 @@ function hud(){$('#cDisc').textContent=tr('JOGOS ')+save.disc.length+'/'+GAMES.l
 /* ===== modal ===== */
 let curIdx=-1,lastFocus=null;const BEHIND=['#hud','#acts','#mini','#hint','#list','#intro','#world'];
 const demoUrl=g=>`https://markantos69.github.io/acow-games/${g.id}/`;
-function playBtn(g){return g.demo?`<a class="play" href="${demoUrl(g)}" target="_blank" rel="noopener">${tr('JOGAR NO NAVEGADOR')}</a>`:''}
+/* botão principal do jogo: demo no navegador ou a loja; [rótulo longo, url, rótulo curto do mapa] */
+const mainLink=g=>g.demo?[tr('JOGAR NO NAVEGADOR'),demoUrl(g),tr('JOGAR AGORA')]:g.store?[tr('BAIXAR NA APP STORE'),g.store,'APP STORE']:null;
+function playBtn(g){const m=mainLink(g);return m?`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`:''}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.indexOf(b);P.target=null;P.pending=null;for(const k in keys)keys[k]=false;
  if(b.id==='acow')unlock('statue');else if(!save.disc.includes(b.id)){save.disc.push(b.id);persist();hud();const n=save.disc.length;if(n===1)unlock('first');if(n===5)unlock('five');if(n===GAMES.length)unlock('all')}
@@ -621,7 +623,7 @@ function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.inde
 function step(d){const i=(curIdx+d+GAMES.length)%GAMES.length;openPlace(GAMES[i])}
 /* HTML fixo em inglês e botões de idioma */
 if(LANG==='en'){document.title=tr('ACOW — estúdio de jogos (você é a vaca)');
- [['#cDisc','GAMES 0/0'],['#cMilk','MILK 0/0'],['#bSound','SOUND'],['#bList','BORING MODE'],['#hint','ARROWS/WASD move · <b>E</b> enter<br><b>M</b> moo · click the ground to walk'],['#bAct','ENTER'],['#bMoo','MOO!'],['#bDemo','PLAY NOW'],
+ [['#cDisc','GAMES 0/0'],['#cMilk','MILK 0/0'],['#bSound','SOUND'],['#bList','BORING MODE'],['#hint','ARROWS/WASD move · <b>E</b> enter<br><b>M</b> moo · click the ground to walk'],['#bAct','ENTER'],['#bMoo','MOO!'],
   ['#intro .tag','<b>INDIE STUDIO · BRAZIL</b>Play on our farm. <u>You are the cow.</u> Every building is one of our games: visit them all, collect the milk and try to find the secret code.'],
   ['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
   ['#lBack','BACK TO BEING A COW'],['#list h1','ACOW Games'],['#list .sub','Boring mode on. Everything in a list, like a normal website. (You missed the UFO.)'],
@@ -695,7 +697,7 @@ let nextG=null;
 
 /* ===== list mode ===== */
 loadArt();
-$('#lGrid').innerHTML=GAMES.map((g,i)=>`<div class="li" data-i="${i}" tabindex="0" role="button" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3>${esc(g.t)}</h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${g.demo?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
+$('#lGrid').innerHTML=GAMES.map((g,i)=>`<div class="li" data-i="${i}" tabindex="0" role="button" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3>${esc(g.t)}</h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
 $('#lGrid').addEventListener('click',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el)openPlace(GAMES[+el.dataset.i])});
 $('#lGrid').addEventListener('keydown',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPlace(GAMES[+el.dataset.i])}});
 const UI=['#hud','#mini','#hint','#acts'];
@@ -767,7 +769,7 @@ function update(dt){T+=dt;
  nextG=null;{let td=1e9;for(const g of GAMES){if(save.disc.includes(g.id))continue;const d=Math.hypot(g.door.x-P.x,g.door.y-P.y)-(g.st==='Pronto'?1e5:0);if(d<td){td=d;nextG=g}}
   const cn=$('#cNext'),tx=nextG?tr('PRÓXIMO: ')+nextG.t:'';if(cn.textContent!==tx){cn.textContent=tx;cn.classList.toggle('hide',!nextG)}}
  const ba=$('#bAct');if(near){ba.classList.remove('hide');const nm=tr('ENTRAR: ')+(near.t.length>14?near.t.slice(0,13)+'…':near.t);if(ba.textContent!==nm)ba.textContent=nm}else ba.classList.add('hide');
- const bp=$('#bDemo');bp.classList.toggle('hide',!(near&&near.demo));if(near&&near.demo&&bp.dataset.id!==near.id){bp.dataset.id=near.id;bp.href=demoUrl(near);bp.style.background=near.c[2]}
+ const bp=$('#bDemo'),ml=near&&mainLink(near);bp.classList.toggle('hide',!ml);if(ml&&bp.dataset.id!==near.id){bp.dataset.id=near.id;bp.href=ml[1];bp.textContent=ml[2];bp.style.background=near.c[2]}
  for(const b of BOTTLES){if(save.milk.includes(b.i))continue;if(Math.hypot(b.x-P.x,b.y-P.y)<26){save.milk.push(b.i);persist();hud();sfx.pick();
   parts.push({x:b.x,y:b.y-20,vx:0,vy:-60,life:1,max:1,txt:tr('+1 LEITE'),c:'#fff',big:1});if(save.milk.length===1)unlock('milk1');if(save.milk.length===BOTTLES.length)unlock('milkall')}}
  for(const c of COWS){c.t+=dt;if(c.bub){c.bub.life-=dt;if(c.bub.life<=0)c.bub=null}
