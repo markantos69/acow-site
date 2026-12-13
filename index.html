@@ -243,7 +243,7 @@ const EN={'Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','OFICINA':'WORKSHOP','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
- 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','QUERO TESTAR':'I WANT TO TEST','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','BAIXAR NA APP STORE':'GET IT ON THE APP STORE','JOGAR AGORA':'PLAY NOW','FALAR SOBRE':'ASK ABOUT IT','ABRIR ':'OPEN ',
+ 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','QUERO TESTAR':'I WANT TO TEST','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','BAIXAR NA APP STORE':'GET IT ON THE APP STORE','JOGAR AGORA':'PLAY NOW','FALAR SOBRE':'ASK ABOUT IT','E-MAIL COPIADO':'E-MAIL COPIED','ABRIR ':'OPEN ',
  'Quero testar o ':'I want to test ','Sobre o ':'About ','&lt; ANTERIOR':'&lt; PREVIOUS','PRÓXIMO &gt;':'NEXT &gt;',
  'PILHA CHEIA!':'STACK FULL!','TORRE COMPLETA!':'TOWER COMPLETE!','TOMBOU!':'IT FELL!','BLOCOS ':'BLOCKS ','RECORDE ':'BEST ',' BLOCOS':' BLOCKS','TOQUE PRA JOGAR DE NOVO':'TAP TO PLAY AGAIN','TOQUE (OU ESPAÇO) PRA SOLTAR':'TAP (OR SPACE) TO DROP',
  'MUUU  +  VOCÊ É A VACA  +  ':'MOOO  +  YOU ARE THE COW  +  ','volta aqui, muuu':'come back, mooo','ACOW — estúdio de jogos (você é a vaca)':'ACOW — game studio (you are the cow)'};
@@ -585,6 +585,8 @@ const ACH=LANG==='en'?{first:['FIRST GAME!','You entered your first building.'],
  ufo:['ABDUZIDA!','O código funcionou. Ganhou uma antena.'],lake:['VACA NÃO NADA','Tente o cais.'],statue:['A VACA DOURADA','Você conheceu a ACOW.'],chato:['MODO CHATO','Sério? Tá bom...'],tomba10:['EQUILIBRISTA','10 blocos no Mini Tomba sem tombar.']};
 const tq=[];let tOn=false;
 function toast(a,b){tq.push([a,b]);if(!tOn)nextToast()}
+/* mailto não abre nada pra quem não tem app de e-mail: copia o endereço e avisa */
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="mailto:"]')){navigator.clipboard?.writeText(EMAIL).catch(()=>{});toast(tr('E-MAIL COPIADO'),EMAIL)}});
 function nextToast(){const el=$('#toast');if(!tq.length){tOn=false;return}tOn=true;const [a,b]=tq.shift();el.innerHTML=esc(a)+(b?'<small>'+esc(b)+'</small>':'');el.classList.add('on','going');setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{el.classList.remove('going');nextToast()},400)},2600)}
 function unlock(id){if(save.ach.includes(id))return;save.ach.push(id);persist();toast(ACH[id][0],ACH[id][1]);sfx.ach()}
 function cleanSave(){const arr=a=>Array.isArray(a)?[...new Set(a)]:[];
