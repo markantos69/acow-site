@@ -146,6 +146,9 @@ html.mob .nav button{padding:9px 8px;font-size:9px}
 #list h1{font-family:"Press Start 2P";font-size:clamp(18px,4vw,28px);color:#fff;text-shadow:4px 4px 0 var(--pink);line-height:1.3}
 #list .sub{display:inline-block;background:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--pink);padding:6px 10px;margin:12px 0 22px;transform:rotate(-1deg)}
 #list .back{position:sticky;top:0;float:right;font-family:"Press Start 2P";font-size:11px;background:var(--yel);color:var(--ink);border:3px solid var(--ink);padding:10px 12px;box-shadow:4px 4px 0 var(--pink);z-index:2}
+#lTabs{display:flex;gap:10px;flex-wrap:wrap;clear:both;margin-bottom:22px}
+#lTabs button{font-family:"Press Start 2P";font-size:11px;padding:12px 14px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 #3a2a52;cursor:pointer}
+#lTabs button[aria-pressed=true]{background:var(--yel);box-shadow:4px 4px 0 var(--pink);text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;clear:both}
 .li{background:var(--c,#fff);border:4px solid var(--ink);box-shadow:8px 8px 0 #3a2a52;padding:9px;cursor:pointer;transform:rotate(-1deg);transition:transform .15s,box-shadow .15s}
 .li:nth-child(even){transform:rotate(1deg)}
@@ -213,6 +216,7 @@ html.mob .li .e{width:66px;height:66px}
     <button class="back" id="lBack">VOLTAR A SER VACA</button>
     <h1>Jogos da ACOW</h1>
     <p class="sub">MODO LISTA: ATIVADO!!!</p>
+    <div id="lTabs"><button data-cat="celular">CELULAR</button><button data-cat="pc">PC</button><button data-cat="fisico">FÍSICO</button></div>
     <div class="grid" id="lGrid"></div>
     <footer>ACOW · estúdio indie brasileiro · <a href="#" data-info="sobre">Sobre a ACOW</a> · <a href="#" data-info="contato">Contato</a> · <a href="#" data-lang>English</a></footer>
   </div>
@@ -628,7 +632,7 @@ if(LANG==='en'){document.title=tr('ACOW — estúdio de jogos (você é a vaca)'
  [['#cDisc','GAMES 0/0'],['#cMilk','MILK 0/0'],['#bSound','SOUND'],['#bList','BORING MODE'],['#hint','ARROWS/WASD move · <b>E</b> enter<br><b>M</b> moo · click the ground to walk'],['#bAct','ENTER'],['#bMoo','MOO!'],
   ['#intro .tag','<b>INDIE STUDIO · BRAZIL</b>Play on our farm. <u>You are the cow.</u> Every building is one of our games: visit them all, collect the milk and try to find the secret code.'],
   ['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
-  ['#lBack','BACK TO BEING A COW'],['#list h1','ACOW Games'],['#list .sub','LIST MODE: ON!!!'],
+  ['#lBack','BACK TO BEING A COW'],['#list h1','ACOW Games'],['#lTabs [data-cat=celular]','MOBILE'],['#lTabs [data-cat=fisico]','PHYSICAL'],['#list .sub','LIST MODE: ON!!!'],
   ['#list footer','ACOW · Brazilian indie studio · <a href="#" data-info="sobre">About ACOW</a> · <a href="#" data-info="contato">Contact</a> · <a href="#" data-lang>Português</a>']].forEach(([q,h])=>{const e=$(q);if(e)e.innerHTML=h})}
 document.querySelectorAll('[data-lang]').forEach(b=>{if(b.closest('#hud'))b.textContent=LANG==='en'?'PT':'EN';else if(b.closest('#intro'))b.textContent=LANG==='en'?'PORTUGUÊS':'ENGLISH'});
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){e.preventDefault();try{localStorage.setItem('acow-lang',LANG==='en'?'pt':'en')}catch(x){}location.reload()}});
@@ -699,9 +703,15 @@ let nextG=null;
 
 /* ===== list mode ===== */
 loadArt();
-$('#lGrid').innerHTML=GAMES.map((g,i)=>`<div class="li" data-i="${i}" tabindex="0" role="button" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3>${esc(g.t)}</h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
+/* abas da lista: jogo de navegador aparece em Celular e em PC */
+const CAT_PC=['pombo','neve-bruta','pongzord','brain-bug','debate-na-porrada','relogio-do-mundo'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_NOCEL=['brain-bug','relogio-do-mundo','tomba','operacao-fauna'];
+const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico'].filter(Boolean);
+function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
+$('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
+$('#lGrid').innerHTML=GAMES.map((g,i)=>`<div class="li" data-i="${i}" data-cat="${catOf(g).join(' ')}" tabindex="0" role="button" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3>${esc(g.t)}</h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
 $('#lGrid').addEventListener('click',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el)openPlace(GAMES[+el.dataset.i])});
 $('#lGrid').addEventListener('keydown',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPlace(GAMES[+el.dataset.i])}});
+setTab('celular');console.assert(GAMES.every(g=>catOf(g).length),'jogo sem aba');
 const UI=['#hud','#mini','#hint','#acts'];
 function stopWalk(){for(const k in keys)keys[k]=false;P.target=null;P.pending=null;P.stuck=0;P.moving=false}
 function showList(){stopWalk();$('#intro').classList.add('hide');UI.forEach(s=>$(s).classList.add('hide'));$('#list').classList.remove('hide');paused=true;unlock('chato')}
