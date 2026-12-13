@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ACOW — estúdio de jogos (você é a vaca)</title>
-<meta name="description" content="ACOW é um estúdio indie brasileiro de jogos. Este site é um jogo: você é a vaca e cada prédio é um jogo nosso. Orbit Hop, Neon Drift, Sky Stack e Debate na Porrada já disponíveis, e mais 13 jogos a caminho: Galinha, Pombo, Neve Bruta, Demonigma, MatchUP!, Tomba e outros.">
+<meta name="description" content="ACOW é um estúdio indie brasileiro de jogos. Este site é um jogo: você é a vaca e cada prédio é um jogo nosso. Orbit Hop, Neon Drift, Sky Stack, Debate na Porrada e Lumi já disponíveis, e mais 11 jogos a caminho: Galinha, Pombo, Neve Bruta, Demonigma, MatchUP!, Tomba e outros.">
 <meta name="theme-color" content="#ff3d7f">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -221,7 +221,7 @@ html.mob .li .e{width:66px;height:66px}
 <noscript>
   <div style="background:#fff;padding:20px;font-family:Arial">
     <h1>ACOW — jogos</h1>
-    <p>Orbit Hop · Neon Drift · Sky Stack · Galinha · Pombo: Caos na Cidade · Neve Bruta · PONGZORD · Brain Bug · Zombie Cat Gravity · Demonigma · MatchUP! · Tomba · Operação Fauna · Debate na Porrada · Relógio do Mundo · Lumi: Livros Animados · FecalBov</p>
+    <p>Orbit Hop · Neon Drift · Sky Stack · Galinha · Pombo: Caos na Cidade · Neve Bruta · PONGZORD · Brain Bug · Zombie Cat Gravity · Demonigma · MatchUP! · Tomba · Operação Fauna · Debate na Porrada · Relógio do Mundo · Lumi: Livros Animados + Jogos · FecalBov</p>
     <p>Contato: contact@acowgames.com</p>
   </div>
 </noscript>
@@ -309,15 +309,15 @@ const GAMES = [
   st:'Em breve',plat:'PC e Mac',tags:['Plataforma','Puzzle','PC e Mac'],
   pitch:'Plataforma e quebra-cabeça num mundo que muda com as horas.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
- {id:'lumi',t:'Lumi: Livros Animados',shape:'house',c:['#ffe5ec','#ffb703','#8338ec'],cx:1700,by:1680,
-  st:'Em desenvolvimento',plat:'Android',tags:['Infantil','Histórias','Offline'],
-  pitch:'20 histórias de domínio público (Grimm, Andersen, Perrault, Esopo) recontadas em português e inglês, com cenas animadas.',
-  how:'Abra um livro, toque nas cenas e vire a página. Funciona sem internet.'},
+ {id:'lumi',t:'Lumi: Livros Animados + Jogos',shape:'house',c:['#ffe5ec','#ffb703','#8338ec'],cx:1700,by:1680,
+  st:'Pronto',plat:'Android',tags:['Infantil','Histórias','Jogos'],
+  pitch:'Livros animados e jogos pra crianças, em português e inglês.',
+  how:'Toque e vire a página.'},
  {id:'fecalbov',t:'FecalBov',shape:'barn',c:['#d62828','#3d0c0c','#fff4e0'],cx:2250,by:1700,
-  st:'Em desenvolvimento',plat:'iPhone · PWA',tags:['AgriTech','IA','Não é jogo'],
+  st:'Pronto',plat:'iPhone · PWA',tags:['AgriTech','IA','Não é jogo'],
   pitch:'Não é jogo. É inteligência artificial que analisa a saúde do gado por amostras fecais, pra pecuaristas e veterinários. Sim: a ACOW tem uma vaca de verdade no portfólio.',
   how:'Registre a amostra, a IA analisa, o pecuarista decide.',
-  links:[['App Store','https://apps.apple.com/br/app/fecalbov/id6758352871']]},
+  store:'https://apps.apple.com/br/app/fecalbov/id6758352871'},
 ];
 const ABOUT = {id:'acow',t:'ACOW',c:['#f2c14e','#c8902a','#ff3d7f'],
   st:'Estúdio indie · Brasil',tags:['Jogos','Um toque','Puzzles esquisitos','Vacas'],
@@ -340,8 +340,8 @@ const GAMES_EN={
  'operacao-fauna':{plat:'Board game · 2 to 4 players, 4+',tags:['Physical','Co-op','Cerrado'],pitch:'A co-op board game: the family teams up to save the animals of the Brazilian Cerrado.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'debate-na-porrada':{st:'Ready',plat:'Web · phone in landscape',tags:['Fighting','Parody','Humor'],pitch:'A fighting-game parody with fictional characters. Pick your side and throw down.',how:'Keyboard or touch.'},
  'relogio-do-mundo':{st:'Coming soon',plat:'PC and Mac',tags:['Platformer','Puzzle','PC and Mac'],pitch:'A puzzle platformer in a world that changes with the hours.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
- lumi:{tags:['Kids','Stories','Offline'],pitch:'20 public-domain stories (Grimm, Andersen, Perrault, Aesop) retold in Portuguese and English, with animated scenes.',how:'Open a book, tap the scenes and turn the page. Works offline.'},
- fecalbov:{tags:['AgriTech','AI','Not a game'],pitch:'Not a game. It is AI that checks cattle health from fecal samples, for ranchers and vets. Yes: ACOW has a real cow in its portfolio.',how:'Log the sample, the AI analyzes it, the rancher decides.'},
+ lumi:{st:'Ready',tags:['Kids','Stories','Games'],pitch:'Animated books and games for kids, in Portuguese and English.',how:'Tap and turn the page.'},
+ fecalbov:{st:'Ready',tags:['AgriTech','AI','Not a game'],pitch:'Not a game. It is AI that checks cattle health from fecal samples, for ranchers and vets. Yes: ACOW has a real cow in its portfolio.',how:'Log the sample, the AI analyzes it, the rancher decides.'},
  acow:{st:'Indie studio · Brazil',tags:['Games','One tap','Weird puzzles','Cows'],pitch:'ACOW makes fun for the whole family, on phones and on the table: one-tap games, weird puzzles, board game boxes, cards, a tower that topples and even a real cow app. This site is a game because a normal site would be a waste of a cow.',how:'Walk around the farm and enter the buildings: the yellow arrow points to the next one you have not visited. Collect the 20 milk bottles, play Mini Tomba and stay until nightfall. There is a secret code (hint: it is old).'}};
 const READY=GAMES.filter(g=>g.st==='Pronto').length;
 if(LANG==='en'){[...GAMES,ABOUT].forEach(g=>{if(g.st==='Em desenvolvimento')g.st='In development';Object.assign(g,GAMES_EN[g.id])});
