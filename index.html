@@ -189,10 +189,16 @@ button:focus-visible,a:focus-visible,.li:focus-visible{outline:3px solid var(--c
 .star{position:fixed;pointer-events:none}
 .kick{position:relative;font-weight:700;font-size:clamp(14px,2.4vw,20px);letter-spacing:.35em!important;color:var(--yel)}
 .hello{position:relative;font-size:clamp(28px,5.5vw,52px);line-height:1;margin-top:6px}.lg{display:block;height:auto}.hello .lg{width:min(80vw,520px);margin:8px auto 0}
-.masc{position:relative;height:min(30vh,300px);margin-top:10px;animation:bob 1.6s ease-in-out infinite alternate}
+.masc{position:relative;height:min(30vh,300px);margin-top:10px;overflow:visible;animation:vq-flutua 4.6s ease-in-out infinite alternate}
+/* a vaquinha mexe como no Lumi: flutua, acena e balança as pernas */
+svg.masc.voa{position:fixed;left:0;top:0;margin:0;z-index:3;animation:none;cursor:pointer;touch-action:none}
+.brilho{position:fixed;width:12px;height:12px;margin:-6px;pointer-events:none;z-index:2;background:var(--yel);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+@keyframes vq-flutua{from{transform:translateY(3px) rotate(-4deg)}to{transform:translateY(-7px) rotate(5deg)}}
+.vq-braco{animation:vq-acena .4s ease-in-out infinite alternate}@keyframes vq-acena{to{transform:rotate(-16deg)}}
+.vq-perna{animation:vq-corre .9s ease-in-out infinite alternate}.vq-perna + .vq-perna{animation-direction:alternate-reverse}@keyframes vq-corre{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 .tag{background:none;border:0;box-shadow:none;transform:none;color:var(--cream);font-size:clamp(18px,2.6vw,22px);line-height:1.3;margin-top:8px;padding:0 8px}
 .tag b{font-size:13px;letter-spacing:.3em!important;color:var(--yel)}.tag u{text-decoration:none;color:var(--cya)}
-.btns{z-index:1}
+.btns{z-index:4}
 .btns button{font-size:20px;padding:14px 26px;border-radius:12px;border:4px solid var(--ink);outline:3px solid var(--cream);box-shadow:none;letter-spacing:.04em!important}
 .btns button:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--pink)}
 .bore{background:var(--ink)!important;color:var(--cream)!important;font-size:17px!important}
@@ -262,10 +268,10 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
   <div class="verniz" aria-hidden="true"><i></i></div>
   <div class="ticker tickTop"><div id="tk1"></div></div>
   <svg class="star" style="left:12%;top:30%;width:26px;height:26px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f6c744"/></svg><svg class="star" style="left:86%;top:44%;width:18px;height:18px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f3ead7"/></svg><svg class="star" style="left:92%;top:72%;width:24px;height:24px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f6c744"/></svg><svg class="star" style="left:5%;top:58%;width:16px;height:16px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f3ead7"/></svg><div class="kick">ACOW GAMES</div><h1 class="hello">Prazer, somos a<img class="lg" src="assets/img/acow-logo.png" alt="ACOW" width="900" height="388"></h1><svg class="masc" viewBox="-175 -140 350 420" aria-hidden="true">
-<rect x="-58" y="170" width="46" height="96" rx="23" fill="#e8364f" transform="rotate(14 -35 180)"/><rect x="14" y="170" width="46" height="96" rx="23" fill="#e8364f" transform="rotate(-22 37 180)"/>
-<rect x="-66" y="236" width="56" height="34" rx="17" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(14 -35 180)"/><rect x="8" y="236" width="56" height="34" rx="17" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(-22 37 180)"/>
-<rect x="-138" y="62" width="100" height="40" rx="20" fill="#e8364f" transform="rotate(38 -60 82)"/><rect x="40" y="76" width="100" height="40" rx="20" fill="#e8364f" transform="rotate(28 60 96)"/>
-<circle cx="-128" cy="18" r="25" fill="#f6c744"/><circle cx="140" cy="140" r="25" fill="#f6c744"/>
+<g class="vq-perna" style="transform-origin:-35px 180px"><rect x="-58" y="170" width="46" height="96" rx="23" fill="#e8364f" transform="rotate(14 -35 180)"/><rect x="-66" y="236" width="56" height="34" rx="17" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(14 -35 180)"/></g>
+<g class="vq-perna" style="transform-origin:37px 180px"><rect x="14" y="170" width="46" height="96" rx="23" fill="#e8364f" transform="rotate(-22 37 180)"/><rect x="8" y="236" width="56" height="34" rx="17" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(-22 37 180)"/></g>
+<g class="vq-braco" style="transform-origin:-60px 82px"><rect x="-138" y="62" width="100" height="40" rx="20" fill="#e8364f" transform="rotate(38 -60 82)"/><circle cx="-128" cy="18" r="25" fill="#f6c744"/></g><rect x="40" y="76" width="100" height="40" rx="20" fill="#e8364f" transform="rotate(28 60 96)"/>
+<circle cx="140" cy="140" r="25" fill="#f6c744"/>
 <rect x="-74" y="56" width="148" height="150" rx="56" fill="#e8364f"/><rect x="-34" y="104" width="68" height="46" rx="10" fill="#f3ead7"/>
 <circle cx="-16" cy="127" r="8" fill="#2bb5a8"/><circle cx="14" cy="127" r="8" fill="#f6c744"/>
 <path d="M-62,-62 Q-100,-112 -64,-128 Q-66,-92 -34,-80Z" fill="#f6c744"/><path d="M62,-62 Q100,-112 64,-128 Q66,-92 34,-80Z" fill="#f6c744"/>
@@ -801,6 +807,40 @@ $('#lBack').onclick=()=>{$('#list').classList.add('hide');startGame()};
 
 /* ===== intro ===== */
 const tick=GAMES.map(g=>g.t.toUpperCase()).join('  +  ')+'  +  ';
+/* a vaquinha da entrada age como o vagalume do Lumi: decola quando dá vontade, passeia pela tela soltando brilhos, às vezes para no ar,
+   volta e pousa com uma chuva de brilhos; tocar nela no voo faz mugir e voltar. Sem animação (reduced-motion) ela fica sentada */
+(function(){const m=$('.masc'),intro=$('#intro');if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const voa=m.cloneNode(true);voa.classList.add('voa');voa.style.display='none';intro.appendChild(voa);
+ let x=0,y=0,pego=false,timer=0;const rnd=(a,b)=>a+Math.random()*(b-a);
+ const livre=()=>!intro.classList.contains('hide')&&!document.hidden&&$('#modal').classList.contains('hide');
+ const brilho=(bx,by,dx,dy,ms)=>{const b=document.createElement('i');b.className='brilho';b.style.left=bx+'px';b.style.top=by+'px';intro.appendChild(b);
+  b.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.2)`,opacity:0}],{duration:ms,easing:'ease-out'}).onfinish=()=>b.remove()};
+ const agenda=ms=>{clearTimeout(timer);timer=setTimeout(decola,ms)};
+ const guardar=()=>{voa.style.display='none';m.style.visibility=''};
+ voa.addEventListener('pointerdown',e=>{e.preventDefault();if(!pego){pego=true;try{mooSnd(1.3)}catch(x){}}});
+ function decola(){const r=m.getBoundingClientRect();
+  if(!livre()||!r.width||r.bottom<0||r.top>innerHeight)return agenda(2500);
+  const L=r.width,A=r.height;x=r.left;y=r.top;pego=false;
+  voa.style.width=L+'px';voa.style.height=A+'px';voa.style.display='block';m.style.visibility='hidden';
+  const ponto=()=>[rnd(0,Math.max(1,innerWidth-L)),rnd(0,Math.max(1,innerHeight-A))];
+  let vx=rnd(-1,1)*L*2,vy=-L*2,alvo=ponto(),ritmo=rnd(.7,1.5),parada=0,volta=0,ultimo=0,antes=performance.now();const fim=antes+rnd(7000,15000);
+  (function quadro(agora){
+   if(!livre()){guardar();return agenda(3000)}
+   const dt=Math.min(.05,(agora-antes)/1000);antes=agora;const casa=m.getBoundingClientRect();
+   if(!volta&&(agora>fim||pego))volta=agora;
+   const [tx,ty]=volta?[casa.left,casa.top]:alvo,dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy);
+   /* chegou num ponto: escolhe outro, muda o ritmo e, uma vez em três, fica um instante parada no ar */
+   if(!volta&&d<L*.5){alvo=ponto();ritmo=rnd(.6,1.7);if(Math.random()<.33)parada=agora+rnd(400,1400)}
+   const para=!volta&&agora<parada,vel=para?0:volta?Math.max(innerWidth,innerHeight)*.42*Math.min(1,d/(L*1.5)):Math.min(innerWidth,innerHeight)*.42*ritmo,k=Math.min(1,dt*2.4);
+   vx+=((d?dx/d:0)*vel-vx)*k;vy+=((d?dy/d:0)*vel-vy)*k;x+=vx*dt;y+=vy*dt;
+   if(volta&&(d<2.5||agora-volta>9000)){guardar();
+    for(let i=0;i<14;i++){const a=Math.PI*(1+(i+.5)/14),q=L*rnd(.5,1);brilho(casa.left+casa.width/2,casa.bottom-casa.height*.15,Math.cos(a)*q*1.2,Math.sin(a)*q,rnd(800,1200))}
+    return agenda(rnd(3500,11000))}
+   const bob=volta?0:Math.sin(agora/140)*L*.05;
+   voa.style.transform=`translate(${x.toFixed(1)}px,${(y+bob).toFixed(1)}px) rotate(${Math.max(-15,Math.min(15,vx/L*4)).toFixed(1)}deg)`;
+   if(agora-ultimo>70){ultimo=agora;brilho(x+L*rnd(.3,.7),y+bob+A*rnd(.7,.9),-vx*.15+rnd(-10,10),rnd(15,45),rnd(600,1100))}
+   requestAnimationFrame(quadro)})(antes)}
+ agenda(rnd(1800,4500))})();
 $('#tk1').textContent=tick+tick;$('#tk2').textContent=tr('MUUU  +  VOCÊ É A VACA  +  ')+tick;
 function startGame(){ac();$('#intro').classList.add('hide');UI.forEach(s=>$(s).classList.remove('hide'));paused=false;hud();
  if(!startGame.done){startGame.done=true;setTimeout(()=>{P.bub={txt:tr('MUUU! BORA?'),life:2.2};mooSnd()},350)}}
