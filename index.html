@@ -188,8 +188,8 @@ button:focus-visible,a:focus-visible,.li:focus-visible{outline:3px solid var(--c
 .verniz{display:none}.tickTop{background:var(--ink);color:var(--yel)}
 .star{position:fixed;pointer-events:none}
 .kick{position:relative;font-weight:700;font-size:clamp(14px,2.4vw,20px);letter-spacing:.35em!important;color:var(--yel)}
-.hello{position:relative;font-size:clamp(44px,9vw,92px);line-height:.95;margin-top:6px}.hello i{font-style:normal;color:var(--cya)}
-.masc{position:relative;height:min(36vh,330px);margin-top:10px;animation:bob 1.6s ease-in-out infinite alternate}
+.hello{position:relative;font-size:clamp(28px,5.5vw,52px);line-height:1;margin-top:6px}.lg{display:block;height:auto}.hello .lg{width:min(80vw,520px);margin:8px auto 0}
+.masc{position:relative;height:min(30vh,300px);margin-top:10px;animation:bob 1.6s ease-in-out infinite alternate}
 .tag{background:none;border:0;box-shadow:none;transform:none;color:var(--cream);font-size:clamp(18px,2.6vw,22px);line-height:1.3;margin-top:8px;padding:0 8px}
 .tag b{font-size:13px;letter-spacing:.3em!important;color:var(--yel)}.tag u{text-decoration:none;color:var(--cya)}
 .btns{z-index:1}
@@ -200,8 +200,8 @@ button:focus-visible,a:focus-visible,.li:focus-visible{outline:3px solid var(--c
 .ticker{font-size:14px;letter-spacing:.15em!important}
 
 /* painel do mapa */
-.logo{font-size:24px;border-radius:10px;transform:none}.chip,.hb{font-size:14px;border-radius:10px}
-html.mob .logo{font-size:16px}html.mob .chip,html.mob .hb{font-size:10.5px;padding:6px 7px}html.mob .hr{max-width:40vw}
+.logo{border-radius:10px;transform:none;background:var(--ink);padding:5px 8px}.logo .lg{width:84px}.chip,.hb{font-size:14px;border-radius:10px}
+html.mob .logo{padding:4px 6px}html.mob .logo .lg{width:62px}html.mob .chip,html.mob .hb{font-size:10.5px;padding:6px 7px}html.mob .hr{max-width:40vw}
 #mini,#hint,#toast{border-radius:10px}#hint{font-size:13px}#toast{font-size:15px}#toast small{font-size:15px;font-weight:500}
 #acts button,#acts a{font-size:16px;border-radius:12px}html.mob #acts button,html.mob #acts a{font-size:13px}
 
@@ -241,7 +241,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
 
 <div id="hud" class="hide">
   <div class="hl">
-    <button class="logo" id="bHome" aria-label="Voltar para o início">A<i>COW</i></button>
+    <button class="logo" id="bHome" aria-label="Voltar para o início"><img class="lg" src="assets/img/acow-logo.png" alt="ACOW" width="900" height="388"></button>
     <span class="chip" id="cDisc" title="Jogos descobertos">JOGOS 0/0</span>
     <span class="chip" id="cMilk" title="Garrafas de leite">LEITE 0/0</span>
     <span class="chip hide" id="cNext" title="Próximo jogo pra visitar"></span>
@@ -261,7 +261,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
 <div id="intro">
   <div class="verniz" aria-hidden="true"><i></i></div>
   <div class="ticker tickTop"><div id="tk1"></div></div>
-  <svg class="star" style="left:12%;top:30%;width:26px;height:26px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f6c744"/></svg><svg class="star" style="left:86%;top:44%;width:18px;height:18px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f3ead7"/></svg><svg class="star" style="left:92%;top:72%;width:24px;height:24px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f6c744"/></svg><svg class="star" style="left:5%;top:58%;width:16px;height:16px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f3ead7"/></svg><div class="kick">ACOW GAMES</div><h1 class="hello">Prazer,<br>somos a <i>ACOW</i></h1><svg class="masc" viewBox="-175 -140 350 420" aria-hidden="true">
+  <svg class="star" style="left:12%;top:30%;width:26px;height:26px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f6c744"/></svg><svg class="star" style="left:86%;top:44%;width:18px;height:18px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f3ead7"/></svg><svg class="star" style="left:92%;top:72%;width:24px;height:24px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f6c744"/></svg><svg class="star" style="left:5%;top:58%;width:16px;height:16px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f3ead7"/></svg><div class="kick">ACOW GAMES</div><h1 class="hello">Prazer, somos a<img class="lg" src="assets/img/acow-logo.png" alt="ACOW" width="900" height="388"></h1><svg class="masc" viewBox="-175 -140 350 420" aria-hidden="true">
 <rect x="-58" y="170" width="46" height="96" rx="23" fill="#e8364f" transform="rotate(14 -35 180)"/><rect x="14" y="170" width="46" height="96" rx="23" fill="#e8364f" transform="rotate(-22 37 180)"/>
 <rect x="-66" y="236" width="56" height="34" rx="17" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(14 -35 180)"/><rect x="8" y="236" width="56" height="34" rx="17" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(-22 37 180)"/>
 <rect x="-138" y="62" width="100" height="40" rx="20" fill="#e8364f" transform="rotate(-38 -60 82)"/><rect x="40" y="76" width="100" height="40" rx="20" fill="#e8364f" transform="rotate(28 60 96)"/>
@@ -712,7 +712,7 @@ function step(d){const i=(curIdx+d+GAMES.length)%GAMES.length;openPlace(GAMES[i]
 if(LANG==='en'){document.title=tr('ACOW — estúdio de jogos (você é a vaca)');
  [['#cDisc','GAMES 0/0'],['#cMilk','MILK 0/0'],['#bSound','SOUND'],['#bList','BORING MODE'],['#hint','ARROWS/WASD move · <b>E</b> enter<br><b>M</b> moo · click the ground to walk'],['#bAct','ENTER'],['#bMoo','MOO!'],
   ['#intro .tag','<b>INDIE STUDIO · BRAZIL</b>Play on our farm. <u>You are the cow.</u> Every building is one of our games: visit them all, collect the milk and try to find the secret code.'],
-  ['.hello','Hi,<br>we are <i>ACOW</i>'],['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
+  ['.hello','Hi, we are<img class="lg" src="assets/img/acow-logo.png" alt="ACOW" width="900" height="388">'],['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
   ['#lBack','BACK TO BEING A COW'],['#list h1','ACOW Games'],['#lTabs [data-cat=celular]','MOBILE'],['#lTabs [data-cat=fisico]','PHYSICAL'],['#list .sub','LIST MODE: ON!!!'],
   ['#list footer','ACOW · Brazilian indie studio · <a href="#" data-info="sobre">About ACOW</a> · <a href="#" data-info="contato">Contact</a> · <a href="#" data-lang>Português</a>']].forEach(([q,h])=>{const e=$(q);if(e)e.innerHTML=h})}
 document.querySelectorAll('[data-lang]').forEach(b=>{if(b.closest('#hud'))b.textContent=LANG==='en'?'PT':'EN';else if(b.closest('#intro'))b.textContent=LANG==='en'?'PORTUGUÊS':'ENGLISH'});
