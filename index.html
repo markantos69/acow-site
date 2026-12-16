@@ -334,7 +334,7 @@ const EN={'Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','OFICINA':'WORKSHOP','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
- 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','QUERO TESTAR':'I WANT TO TEST','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','BAIXAR NA APP STORE':'GET IT ON THE APP STORE','JOGAR AGORA':'PLAY NOW','FALAR SOBRE':'ASK ABOUT IT','E-MAIL COPIADO':'E-MAIL COPIED','ABRIR ':'OPEN ',
+ 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','QUERO TESTAR':'I WANT TO TEST','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','BAIXAR NA APP STORE':'GET IT ON THE APP STORE','BAIXAR NO GOOGLE PLAY':'GET IT ON GOOGLE PLAY','JOGAR AGORA':'PLAY NOW','FALAR SOBRE':'ASK ABOUT IT','E-MAIL COPIADO':'E-MAIL COPIED','ABRIR ':'OPEN ',
  'Quero testar o ':'I want to test ','Sobre o ':'About ','&lt; ANTERIOR':'&lt; PREVIOUS','PRÓXIMO &gt;':'NEXT &gt;',
  'PILHA CHEIA!':'STACK FULL!','TORRE COMPLETA!':'TOWER COMPLETE!','TOMBOU!':'IT FELL!','BLOCOS ':'BLOCKS ','RECORDE ':'BEST ',' BLOCOS':' BLOCKS','TOQUE PRA JOGAR DE NOVO':'TAP TO PLAY AGAIN','TOQUE (OU ESPAÇO) PRA SOLTAR':'TAP (OR SPACE) TO DROP',
  'MUUU  +  VOCÊ É A VACA  +  ':'MOOO  +  YOU ARE THE COW  +  ','volta aqui, muuu':'come back, mooo','ACOW — estúdio de jogos (você é a vaca)':'ACOW — game studio (you are the cow)'};
@@ -349,7 +349,7 @@ const GAMES = [
   pitch:'Derrape por uma estrada neon infinita. Arcade de reflexo com clima synthwave.',
   how:'Segure e solte.'},
  {id:'sky-stack',t:'Sky Stack',shape:'stack',c:['#ffd23f','#ff8c42','#3d5afe'],cx:940,by:420,
-  st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/sky-stack/id6836867023',tags:['Arcade','Física','Um toque'],
+  st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/sky-stack/id6836867023',play:'https://play.google.com/store/apps/details?id=com.marcosovernigo.skystack',tags:['Arcade','Física','Um toque'],
   pitch:'Empilhe blocos até o céu. Arcade de um toque com física de verdade.',
   how:'Um toque.',tester:true},
  {id:'galinha',t:'Galinha',shape:'barn',c:['#e63946','#6d1a1f','#ffd23f'],cx:1300,by:420,
@@ -695,8 +695,10 @@ function hud(){$('#cDisc').textContent=tr('JOGOS ')+save.disc.length+'/'+GAMES.l
 let curIdx=-1,lastFocus=null;const BEHIND=['#hud','#acts','#mini','#hint','#list','#intro','#world'];
 const demoUrl=g=>typeof g.demo==='string'?g.demo:`https://markantos69.github.io/acow-games/${g.id}/`;
 /* botão principal do jogo: demo no navegador ou a loja; [rótulo longo, url, rótulo curto do mapa] */
-const mainLink=g=>g.demo?[tr('JOGAR NO NAVEGADOR'),demoUrl(g),tr('JOGAR AGORA')]:g.store?[tr('BAIXAR NA APP STORE'),g.store,'APP STORE']:null;
-function playBtn(g){const m=mainLink(g);return m?`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`:''}
+const isAndroid=/android/i.test(navigator.userAgent);
+const playLink=g=>g.play?[tr('BAIXAR NO GOOGLE PLAY'),g.play,'GOOGLE PLAY']:null;
+const mainLink=g=>isAndroid&&g.play?playLink(g):g.demo?[tr('JOGAR NO NAVEGADOR'),demoUrl(g),tr('JOGAR AGORA')]:g.store?[tr('BAIXAR NA APP STORE'),g.store,'APP STORE']:null;
+function playBtn(g){return [mainLink(g),isAndroid?null:playLink(g)].filter(Boolean).map(m=>`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`).join(' ')}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.indexOf(b);P.target=null;P.pending=null;for(const k in keys)keys[k]=false;
  if(b.id==='acow')unlock('statue');else if(!save.disc.includes(b.id)){save.disc.push(b.id);persist();hud();const n=save.disc.length;if(n===1)unlock('first');if(n===5)unlock('five');if(n===GAMES.length)unlock('all')}
