@@ -215,7 +215,7 @@ html.mob .logo{padding:4px 6px}html.mob .logo .lg{width:62px}html.mob .chip,html
 #card{--c:#2bb5a8!important}
 .card{border-radius:20px;transform:none;outline:4px solid var(--cream);box-shadow:12px 12px 0 var(--pink)}
 .card .in{transform:none;border-radius:12px}.em{transform:none;border-radius:14px;box-shadow:5px 5px 0 var(--pink)}
-.x{border-radius:50%}
+.x{border-radius:50%}.em svg{width:100%;height:100%;display:block;background:var(--cya)}
 .card h2{font-size:clamp(24px,6vw,34px);line-height:1.05}
 .st{font-size:13px;border-radius:6px;transform:none;letter-spacing:.06em!important}
 .tags span{font-size:13px;border-radius:6px;transform:none!important}
@@ -274,13 +274,13 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
 <circle cx="140" cy="140" r="25" fill="#f6c744"/>
 <rect x="-74" y="56" width="148" height="150" rx="56" fill="#e8364f"/><rect x="-34" y="104" width="68" height="46" rx="10" fill="#f3ead7"/>
 <circle cx="-16" cy="127" r="8" fill="#2bb5a8"/><circle cx="14" cy="127" r="8" fill="#f6c744"/>
-<path d="M-62,-62 Q-100,-112 -64,-128 Q-66,-92 -34,-80Z" fill="#f6c744"/><path d="M62,-62 Q100,-112 64,-128 Q66,-92 34,-80Z" fill="#f6c744"/>
+<g class="cara"><path d="M-62,-62 Q-100,-112 -64,-128 Q-66,-92 -34,-80Z" fill="#f6c744"/><path d="M62,-62 Q100,-112 64,-128 Q66,-92 34,-80Z" fill="#f6c744"/>
 <ellipse cx="-92" cy="-28" rx="30" ry="18" fill="#f3ead7" transform="rotate(-24 -92 -28)"/><ellipse cx="92" cy="-28" rx="30" ry="18" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(24 92 -28)"/>
 <circle r="86" fill="#f3ead7"/>
 <path d="M18,-84 Q92,-70 84,-6 Q52,6 26,-22 Q4,-50 18,-84Z" fill="#101014"/>
 <circle cx="-30" cy="-22" r="10" fill="#101014"/><circle cx="44" cy="-26" r="13" fill="#f3ead7"/><circle cx="44" cy="-26" r="7" fill="#101014"/>
 <ellipse cx="4" cy="38" rx="52" ry="36" fill="#f6c744"/><circle cx="-14" cy="30" r="6" fill="#101014"/><circle cx="22" cy="30" r="6" fill="#101014"/>
-<path d="M-16,50 Q4,66 26,50" stroke="#101014" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+<path d="M-16,50 Q4,66 26,50" stroke="#101014" stroke-width="6" fill="none" stroke-linecap="round"/></g></svg>
   <div class="tag"><b>ESTÚDIO INDIE · BRASIL</b>Jogue na nossa fazenda. <u>Você é a vaca.</u> Cada prédio é um jogo nosso: entre em todos, junte o leite e tente descobrir o código secreto.</div>
   <div class="btns">
     <button class="play" id="bPlay">SER A VACA</button>
@@ -730,19 +730,21 @@ document.querySelectorAll('[data-lang]').forEach(b=>{if(b.closest('#hud'))b.text
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){e.preventDefault();try{localStorage.setItem('acow-lang',LANG==='en'?'pt':'en')}catch(x){}location.reload()}});
 
 /* Sobre e Contato: mesma ficha dos jogos, com conteúdo próprio */
+/* o rosto da vaquinha da entrada, reaproveitado nos cards */
+const CARA=`<svg viewBox="-140 -150 280 260" aria-hidden="true">${$('.masc .cara').innerHTML}</svg>`;
 function openInfo(kind){stopMini();curIdx=-1;
  const done=READY,en=LANG==='en';
- $('#mIn').innerHTML=en?(kind==='sobre'?`<div class="head"><div class="em"><img src="${ART.acow?ART.acow.src:''}" alt=""></div><div><h2 id="mTitle">About ACOW</h2><span class="st">Indie studio · Goiás, Brazil</span></div></div>
+ $('#mIn').innerHTML=en?(kind==='sobre'?`<div class="head"><div class="em">${CARA}</div><div><h2 id="mTitle">About ACOW</h2><span class="st">Indie studio · Goiás, Brazil</span></div></div>
  <p class="info-p">ACOW is an independent studio making games for the whole family, across multiple platforms. Simple rules, original art and everything tested with family.</p>
  <p class="info-p">Our games live on phones, PC, board games and cards. Some exist on screen and on the table at the same time, like MatchUP!, so families can play however they like.</p>
  <dl class="meta"><dt>GAMES</dt><dd>${GAMES.length} on this farm, ${done} ready</dd><dt>PHYSICAL</dt><dd>MatchUP!, Operação Fauna and Tomba</dd><dt>CREATOR</dt><dd>Marco A. Sovernigo</dd></dl>`
- :`<div class="head"><div class="em"><img src="${ART.acow?ART.acow.src:''}" alt=""></div><div><h2 id="mTitle">Contact</h2><span class="st">Talk to us</span></div></div>
+ :`<div class="head"><div class="em">${CARA}</div><div><h2 id="mTitle">Contact</h2><span class="st">Talk to us</span></div></div>
  <p class="info-p">Want to test a game, bring a board game to your school or store, or just say hi? Reach out.</p>
- <div class="ct"><a href="mailto:${EMAIL}"><b>E-MAIL</b>${EMAIL}</a><a href="https://instagram.com/${INSTAGRAM}" target="_blank" rel="noopener"><b>INSTAGRAM</b>@${INSTAGRAM}</a><a href="https://${SITE}" target="_blank" rel="noopener"><b>WEBSITE</b>${SITE}</a></div>`):kind==='sobre'?`<div class="head"><div class="em"><img src="${ART.acow?ART.acow.src:''}" alt=""></div><div><h2 id="mTitle">Sobre a ACOW</h2><span class="st">Estúdio indie · Goiás, Brasil</span></div></div>
+ <div class="ct"><a href="mailto:${EMAIL}"><b>E-MAIL</b>${EMAIL}</a><a href="https://instagram.com/${INSTAGRAM}" target="_blank" rel="noopener"><b>INSTAGRAM</b>@${INSTAGRAM}</a><a href="https://${SITE}" target="_blank" rel="noopener"><b>WEBSITE</b>${SITE}</a></div>`):kind==='sobre'?`<div class="head"><div class="em">${CARA}</div><div><h2 id="mTitle">Sobre a ACOW</h2><span class="st">Estúdio indie · Goiás, Brasil</span></div></div>
  <p class="info-p">A ACOW é um estúdio independente que faz jogos para a família inteira, em múltiplas plataformas. Regras simples, arte autoral e tudo testado em família.</p>
  <p class="info-p">Nossos jogos estão no celular, no PC, no tabuleiro e nas cartas. Alguns existem na tela e na mesa ao mesmo tempo, como o MatchUP!, pra família jogar do jeito que preferir.</p>
  <dl class="meta"><dt>JOGOS</dt><dd>${GAMES.length} nesta fazenda, ${done} prontos</dd><dt>FÍSICOS</dt><dd>MatchUP!, Operação Fauna e Tomba</dd><dt>CRIADOR</dt><dd>Marco A. Sovernigo</dd></dl>`
- :`<div class="head"><div class="em"><img src="${ART.acow?ART.acow.src:''}" alt=""></div><div><h2 id="mTitle">Contato</h2><span class="st">Fala com a gente</span></div></div>
+ :`<div class="head"><div class="em">${CARA}</div><div><h2 id="mTitle">Contato</h2><span class="st">Fala com a gente</span></div></div>
  <p class="info-p">Quer testar um jogo, levar um jogo de mesa pra sua escola ou loja, ou só dar um oi? Chama a gente.</p>
  <div class="ct"><a href="mailto:${EMAIL}"><b>E-MAIL</b>${EMAIL}</a><a href="https://instagram.com/${INSTAGRAM}" target="_blank" rel="noopener"><b>INSTAGRAM</b>@${INSTAGRAM}</a><a href="https://${SITE}" target="_blank" rel="noopener"><b>SITE</b>${SITE}</a></div>`;
  $('#card').style.setProperty('--c',kind==='sobre'?'#ffd23f':'#2bd9fe');
