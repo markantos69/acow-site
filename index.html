@@ -188,7 +188,7 @@ button:focus-visible,a:focus-visible,.li:focus-visible{outline:3px solid var(--c
 #intro:before,#intro:after{content:"";position:fixed;inset:auto;border-radius:50%;animation:none;pointer-events:none;z-index:-1}
 #intro:before{right:-18vmin;top:-22vmin;width:min(430px,52vmin);aspect-ratio:1;background:var(--half),#b3203a;box-shadow:inset min(150px,18vmin) max(-90px,-11vmin) 0 #e8364f}
 #intro:after{left:-17vmin;bottom:-18vmin;width:min(380px,46vmin);aspect-ratio:1;background:var(--half),#1c8379;box-shadow:inset max(-120px,-14vmin) min(110px,13vmin) 0 #2bb5a8}
-.verniz{display:none}.tickTop{background:var(--ink);color:var(--yel)}
+.verniz{display:none}.tickTop{background:var(--yel);color:var(--ink)}
 .star{position:fixed;pointer-events:none}
 .kick{position:relative;font-weight:700;font-size:clamp(14px,2.4vw,20px);letter-spacing:.35em!important;color:var(--yel)}
 .hello{position:relative;font-size:clamp(28px,5.5vw,52px);line-height:1;margin-top:6px}.lg{display:block;height:auto}.hello .lg{width:min(80vw,520px,60vh);margin:8px auto 0}
@@ -715,7 +715,8 @@ const mainLink=g=>allLinks(g)[0]||null;
 const rank=g=>mainLink(g)?0:/^(Pronto|Ready)$/.test(g.st)?1:/^(Em breve|Coming soon)$/.test(g.st)?2:3;
 function playBtn(g){return allLinks(g).map(m=>`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`).join(' ')}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.indexOf(b);P.target=null;P.pending=null;for(const k in keys)keys[k]=false;
+function setHash(id){try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}}
+function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.indexOf(b);setHash(curIdx>=0?b.id:'');P.target=null;P.pending=null;for(const k in keys)keys[k]=false;
  if(b.id==='acow')unlock('statue');else if(!save.disc.includes(b.id)){save.disc.push(b.id);persist();hud();const n=save.disc.length;if(n===1)unlock('first');if(n===5)unlock('five');if(n===GAMES.length)unlock('all')}
  const links=playBtn(g)+(g.links||[]).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tr('ABRIR ')}${esc(l)}</a>`).join('');
  const mail=g.id==='acow'?`<a href="mailto:${EMAIL}">${EMAIL}</a>`:`<a class="alt" href="mailto:${EMAIL}?subject=${encodeURIComponent(tr('Sobre o ')+g.t)}">${tr('FALAR SOBRE')}</a>`;
@@ -728,7 +729,7 @@ function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.inde
  <div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${BOX[g.id]?`<div class="tr"><b>${tr('A CAIXA')}</b><img class="boxp" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}"></div>`:''}${vid}<p class="pitch">${esc(g.pitch)}</p>
  <div class="how"><b>${tr(g.id==='acow'?'COMO FUNCIONA ESTE SITE':'COMO SE JOGA')}</b>${esc(g.how)}</div>${g.mini?`<button class="mgb" id="mgBtn">${tr('JOGAR MINI TOMBA')}</button><canvas id="mg" class="hide" width="360" height="300" tabindex="0" aria-label="${tr('Mini Tomba: toque ou aperte espaço para soltar o bloco')}"></canvas>`:''}${meta}<div class="links">${links}${mail}</div>
  ${curIdx>=0?`<div class="nav"><button id="mPrev">${tr('&lt; ANTERIOR')}</button><span>${curIdx+1}/${GAMES.length}</span><button id="mNext">${tr('PRÓXIMO &gt;')}</button></div>`:''}`;
- const card=$('#card');card.style.animation='none';void card.offsetWidth;card.style.animation='';
+ const card=$('#card');card.scrollTop=0;card.style.animation='none';void card.offsetWidth;card.style.animation='';
  if($('#modal').classList.contains('hide')){lastFocus=document.activeElement;BEHIND.forEach(q=>$(q).inert=true)}
  $('#modal').classList.remove('hide');paused=true;sfx.open();
  if(b.door)for(let i=0;i<14;i++)parts.push({x:b.door.x,y:b.door.y-20,vx:(Math.random()-.5)*160,vy:-Math.random()*160-40,life:1,max:1,heart:1,c:i%2?'#ff3d7f':'#ffd23f'});
@@ -749,7 +750,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){e.prev
 /* Sobre e Contato: mesma ficha dos jogos, com conteúdo próprio */
 /* o rosto da vaquinha da entrada, reaproveitado nos cards */
 const CARA=`<svg viewBox="-140 -150 280 260" aria-hidden="true">${$('.masc .cara').innerHTML}</svg>`;
-function openInfo(kind){stopMini();curIdx=-1;
+function openInfo(kind){stopMini();curIdx=-1;setHash('');
  const done=READY,en=LANG==='en';
  $('#mIn').innerHTML=en?(kind==='sobre'?`<div class="head"><div class="em">${CARA}</div><div><h2 id="mTitle">About ACOW</h2><span class="st">Indie studio · Goiás, Brazil</span></div></div>
  <p class="info-p">ACOW is an independent studio making games for the whole family, across multiple platforms. Simple rules, original art and everything tested with family.</p>
@@ -769,7 +770,7 @@ function openInfo(kind){stopMini();curIdx=-1;
  if($('#modal').classList.contains('hide')){lastFocus=document.activeElement;BEHIND.forEach(q=>$(q).inert=true)}
  $('#modal').classList.remove('hide');paused=true;sfx.open();$('#mX').focus({preventScroll:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(b){e.preventDefault();ac();openInfo(b.dataset.info)}});
-function closeModal(){stopMini();{const v=$('#mIn video');if(v)v.pause()}$('#modal').classList.add('hide');paused=!$('#list').classList.contains('hide')||!$('#intro').classList.contains('hide');
+function closeModal(){stopMini();setHash('');{const v=$('#mIn video');if(v)v.pause()}$('#modal').classList.add('hide');paused=!$('#list').classList.contains('hide')||!$('#intro').classList.contains('hide');
  BEHIND.forEach(q=>$(q).inert=false);if(lastFocus&&lastFocus.isConnected&&lastFocus!==document.body){try{lastFocus.focus({preventScroll:true})}catch(e){}}else if(document.activeElement)document.activeElement.blur();lastFocus=null}
 $('#mX').onclick=closeModal;$('#modal').addEventListener('pointerdown',e=>{if(e.target.id==='modal')closeModal()});
 
@@ -825,8 +826,11 @@ $('#lGrid').addEventListener('keydown',e=>{const el=!e.target.closest('a')&&e.ta
 setTab('celular');console.assert(GAMES.every(g=>catOf(g).length),'jogo sem aba');
 const UI=['#hud','#mini','#hint','#acts'];
 function stopWalk(){for(const k in keys)keys[k]=false;P.target=null;P.pending=null;P.stuck=0;P.moving=false}
-function showList(){stopWalk();$('#intro').classList.add('hide');UI.forEach(s=>$(s).classList.add('hide'));$('#list').classList.remove('hide');paused=true;unlock('chato')}
-$('#bList').onclick=showList;$('#bBore').onclick=()=>{ac();showList()};
+function showList(){stopWalk();$('#intro').classList.add('hide');UI.forEach(s=>$(s).classList.add('hide'));$('#list').classList.remove('hide');paused=true}
+$('#bList').onclick=()=>{showList();unlock('chato')};$('#bBore').onclick=()=>{ac();showList();unlock('chato')};
+/* link direto: .../#neon-drift abre a ficha do jogo por cima da lista; nome desconhecido não faz nada */
+function openHash(){const g=GAMES.find(g=>'#'+g.id===location.hash);if(g){showList();setTab(catOf(g)[0]);openPlace(g)}}
+addEventListener('hashchange',openHash);openHash();
 $('#lBack').onclick=()=>{$('#list').classList.add('hide');startGame()};
 
 /* ===== intro ===== */
