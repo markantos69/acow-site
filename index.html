@@ -21,12 +21,12 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "ACOW", "url": "https://markantos69.github.io/acow-site/", "logo": "https://markantos69.github.io/acow-site/assets/icon-180.png", "email": "contact@acowgames.com", "sameAs": ["https://www.instagram.com/acow.games/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{--cow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='200 120 624 680'%3E%3Cg fill='%23000'%3E%3Cpath d='M262 150C205 300 245 372 305 392L318 330C380 326 425 316 452 302C380 282 300 240 262 150Z'/%3E%3Cpath d='M762 150C819 300 779 372 719 392L706 330C644 326 599 316 572 302C644 282 724 240 762 150Z'/%3E%3C/g%3E%3Cpath fill-rule='evenodd' d='M330 296H694Q736 296 740 340L762 700Q766 768 698 768H326Q258 768 262 700L285 340Q289 296 330 296ZM348 360L332 604H692L678 360ZM330 636L326 702H392L350 636ZM438 636L400 702H628L586 636ZM674 636L636 702H698L694 636Z M418 417H478V542H418Z M546 417H606V542H546Z'/%3E%3C/svg%3E");
   --pink:#ff3d7f;--yel:#ffd23f;--cya:#2bd9fe;--pur:#9b5de5;--ink:#140b1f;--cream:#fff4e0}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ink);font-family:VT323,monospace;font-size:22px;
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ink);font-size:22px;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font-family:"Press Start 2P",monospace;cursor:pointer;color:var(--ink);touch-action:manipulation}
 #world{position:fixed;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
@@ -64,7 +64,7 @@ html.mob #acts button,html.mob #acts a{font-size:10px;padding:12px}
 
 /* toast */
 #toast{position:fixed;top:72px;left:50%;transform:translate(-50%,-180%);transition:transform .35s cubic-bezier(.3,1.6,.5,1);z-index:60;background:var(--ink);color:var(--yel);border:3px solid var(--yel);padding:12px 16px;font-family:"Press Start 2P";font-size:11px;line-height:1.6;max-width:92vw;box-shadow:6px 6px 0 var(--pink);text-align:center}
-#toast small{display:block;color:#fff;font-family:VT323;font-size:20px;margin-top:4px}
+#toast small{display:block;color:#fff;font-size:20px;margin-top:4px}
 #toast:empty,#toast:not(.on):not(.going){visibility:hidden}
 #toast.on{transform:translate(-50%,0)}
 
@@ -144,7 +144,7 @@ html.mob .x{width:36px;height:36px;top:4px;right:4px}
 html.mob .nav button{padding:9px 8px;font-size:9px}
 
 /* LISTA (modo chato) */
-#list{position:fixed;inset:0;z-index:45;background:var(--ink);overflow:auto;padding:28px 20px 60px;font-family:VT323,monospace;font-size:20px;color:var(--ink);cursor:auto;-webkit-user-select:text;user-select:text}
+#list{position:fixed;inset:0;z-index:45;background:var(--ink);overflow:auto;padding:28px 20px 60px;font-size:20px;color:var(--ink);cursor:auto;-webkit-user-select:text;user-select:text}
 #list .wrap{max-width:1040px;margin:0 auto}
 #list h1{font-family:"Press Start 2P";font-size:clamp(18px,4vw,28px);color:#fff;text-shadow:4px 4px 0 var(--pink);line-height:1.3}
 #list .sub{display:inline-block;background:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--pink);padding:6px 10px;margin:12px 0 22px;transform:rotate(-1deg)}
@@ -170,7 +170,6 @@ html.mob .li .e{width:66px;height:66px}
 #list footer{margin-top:32px;color:#fff;font-family:"Press Start 2P";font-size:9px;line-height:2}
 #list footer a{color:var(--yel)}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== estilo novo, igual ao do Instagram (escuro com pontinhos, 5 cores chapadas, Fredoka, vaquinha) ===== */
 :root{--pink:#e8364f;--yel:#f6c744;--cya:#2bb5a8;--ink:#101014;--cream:#f3ead7;
@@ -258,7 +257,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
 
 <div id="hud" class="hide">
   <div class="hl">
-    <button class="logo" id="bHome" aria-label="Voltar para o início"><img class="lg" src="assets/img/acow-logo.png" alt="ACOW" width="900" height="388"></button>
+    <button class="logo" id="bHome" aria-label="Voltar para o início"><img class="lg" src="assets/img/acow-logo.webp" alt="ACOW" width="900" height="388"></button>
     <span class="chip" id="cDisc" title="Jogos descobertos">JOGOS 0/0</span>
     <span class="chip" id="cMilk" title="Garrafas de leite">LEITE 0/0</span>
     <span class="chip hide" id="cNext" title="Próximo jogo pra visitar"></span>
@@ -278,7 +277,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
 <div id="intro">
   <div class="verniz" aria-hidden="true"><i></i></div>
   <div class="ticker tickTop"><div id="tk1"></div></div>
-  <svg class="star" style="left:12%;top:30%;width:26px;height:26px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f6c744"/></svg><svg class="star" style="left:86%;top:44%;width:18px;height:18px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f3ead7"/></svg><svg class="star" style="left:92%;top:72%;width:24px;height:24px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f6c744"/></svg><svg class="star" style="left:5%;top:58%;width:16px;height:16px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f3ead7"/></svg><div class="kick">ACOW GAMES</div><h1 class="hello">Prazer, somos a<img class="lg" src="assets/img/acow-logo.png" alt="ACOW" width="900" height="388"></h1><svg class="masc" viewBox="-175 -140 350 420" aria-hidden="true">
+  <svg class="star" style="left:12%;top:30%;width:26px;height:26px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f6c744"/></svg><svg class="star" style="left:86%;top:44%;width:18px;height:18px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f3ead7"/></svg><svg class="star" style="left:92%;top:72%;width:24px;height:24px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f6c744"/></svg><svg class="star" style="left:5%;top:58%;width:16px;height:16px" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-10 Q0,0 10,0 Q0,0 0,10 Q0,0 -10,0 Q0,0 0,-10Z" fill="#f3ead7"/></svg><div class="kick">ACOW GAMES</div><h1 class="hello">Prazer, somos a<img class="lg" src="assets/img/acow-logo.webp" alt="ACOW" width="900" height="388"></h1><svg class="masc" viewBox="-175 -140 350 420" aria-hidden="true">
 <g class="vq-perna" style="transform-origin:-35px 180px"><rect x="-58" y="170" width="46" height="96" rx="23" fill="#e8364f" transform="rotate(14 -35 180)"/><rect x="-66" y="236" width="56" height="34" rx="17" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(14 -35 180)"/></g>
 <g class="vq-perna" style="transform-origin:37px 180px"><rect x="14" y="170" width="46" height="96" rx="23" fill="#e8364f" transform="rotate(-22 37 180)"/><rect x="8" y="236" width="56" height="34" rx="17" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(-22 37 180)"/></g>
 <g class="vq-braco" style="transform-origin:-60px 82px"><rect x="-138" y="62" width="100" height="40" rx="20" fill="#e8364f" transform="rotate(38 -60 82)"/><circle cx="-128" cy="18" r="25" fill="#f6c744"/></g><rect x="40" y="76" width="100" height="40" rx="20" fill="#e8364f" transform="rotate(28 60 96)"/>
@@ -454,8 +453,8 @@ const READY=GAMES.filter(g=>g.st==='Pronto').length;
 if(LANG==='en'){[...GAMES,ABOUT].forEach(g=>{if(g.st==='Em desenvolvimento')g.st='In development';Object.assign(g,GAMES_EN[g.id])});
  for(const g of GAMES){if(g.plat==='Celular')g.plat='Mobile'}}
 
-/* arte: REAL = imagem real do jogo em assets/img/<id>.png · PIX = pixel art própria (16x16) · VIDEO = trailer em assets/video/<id>.mp4 */
-const BOX={matchup:'assets/img/matchup-caixa.jpg'},BOXIM={};
+/* arte: REAL = imagem real do jogo em assets/img/<id>.webp · PIX = pixel art própria (16x16) · VIDEO = trailer em assets/video/<id>.mp4 */
+const BOX={matchup:'assets/img/matchup-caixa.webp'},BOXIM={};
 const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','pongzord','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov','entre-nos','relogio-do-mundo'];
 const VIDEO={'neve-bruta':'','pongzord':'','acow':''};
 const PIX={
@@ -476,7 +475,7 @@ function loadArt(){
   x.fillStyle='#fff';x.beginPath();x.moveTo(-80,-43);x.lineTo(80,-43);x.ellipse(0,-43,80,43,0,0,Math.PI);x.closePath();x.fill();x.stroke();x.restore();
   ART.tomba={im:t,ok:true,src:t.toDataURL()}}
  for(const id in BOX){const im=new Image();im.onload=()=>{BOXIM[id]=im};im.src=BOX[id]}
- REAL.forEach(id=>{const a=ART[id]={ok:false,src:'assets/img/'+id+'.png?v=11'},im=new Image();im.onload=()=>{const t=document.createElement('canvas');t.width=t.height=128;const x=t.getContext('2d');x.imageSmoothingQuality='high';const M=Math.max(im.width,im.height);x.drawImage(im,0,0,1,1);const px=x.getImageData(0,0,1,1).data;x.fillStyle=px[3]>200?`rgb(${px[0]},${px[1]},${px[2]})`:'#fff';x.fillRect(0,0,128,128);x.drawImage(im,(128-im.width*128/M)/2,(128-im.height*128/M)/2,im.width*128/M,im.height*128/M);a.im=t;a.ok=true};im.src=a.src})}
+ REAL.forEach(id=>{const a=ART[id]={ok:false,src:'assets/img/'+id+'.webp?v=12'},im=new Image();im.onload=()=>{const t=document.createElement('canvas');t.width=t.height=128;const x=t.getContext('2d');x.imageSmoothingQuality='high';const M=Math.max(im.width,im.height);x.drawImage(im,0,0,1,1);const px=x.getImageData(0,0,1,1).data;x.fillStyle=px[3]>200?`rgb(${px[0]},${px[1]},${px[2]})`:'#fff';x.fillRect(0,0,128,128);x.drawImage(im,(128-im.width*128/M)/2,(128-im.height*128/M)/2,im.width*128/M,im.height*128/M);a.im=t;a.ok=true};im.src=a.src})}
 function art(b,x,y,s){const a=ART[b.id];if(!a||!a.ok)return;x=Math.round(x-s/2);y=Math.round(y-s/2);R(x-2,y-2,s+4,s+4,'#140b1f');C.imageSmoothingEnabled=!a.pix;C.drawImage(a.im,x,y,s,s);C.imageSmoothingEnabled=false}
 function pxStar(x,y,c){x=Math.round(x);y=Math.round(y);R(x-3,y-9,6,18,'#140b1f');R(x-9,y-3,18,6,'#140b1f');R(x-6,y-6,12,12,'#140b1f');R(x-1,y-7,2,14,c);R(x-7,y-1,14,2,c);R(x-4,y-4,8,8,c);R(x-1,y-1,2,2,'#fff')}
 
@@ -741,7 +740,7 @@ function step(d){const i=(curIdx+d+GAMES.length)%GAMES.length;openPlace(GAMES[i]
 if(LANG==='en'){document.title=tr('ACOW — estúdio de jogos (você é a vaca)');
  [['#cDisc','GAMES 0/0'],['#cMilk','MILK 0/0'],['#bSound','SOUND'],['#bList','BORING MODE'],['#hint','ARROWS/WASD move · <b>E</b> enter<br><b>M</b> moo · click the ground to walk'],['#bAct','ENTER'],['#bMoo','MOO!'],
   ['#intro .tag','<b>INDIE STUDIO · BRAZIL</b>Play on our farm. <u>You are the cow.</u><span class="mais"> Every building is one of our games: visit them all, collect the milk and try to find the secret code.</span>'],
-  ['.hello','Hi, we are<img class="lg" src="assets/img/acow-logo.png" alt="ACOW" width="900" height="388">'],['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
+  ['.hello','Hi, we are<img class="lg" src="assets/img/acow-logo.webp" alt="ACOW" width="900" height="388">'],['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
   ['#lBack','BACK TO BEING A COW'],['#list h1','ACOW Games'],['#lTabs [data-cat=celular]','MOBILE'],['#lTabs [data-cat=fisico]','PHYSICAL'],['#list .sub','LIST MODE: ON!!!'],
   ['#list footer','ACOW · Brazilian indie studio · <a href="#" data-info="sobre">About ACOW</a> · <a href="#" data-info="contato">Contact</a> · <a href="#" data-lang>Português</a>']].forEach(([q,h])=>{const e=$(q);if(e)e.innerHTML=h})}
 document.querySelectorAll('[data-lang]').forEach(b=>{if(b.closest('#hud'))b.textContent=LANG==='en'?'PT':'EN';else if(b.closest('#intro'))b.textContent=LANG==='en'?'PORTUGUÊS':'ENGLISH'});
@@ -949,9 +948,10 @@ function updUfo(dt){const u=ufo;u.t+=dt;
  else if(u.ph===3){P.lift=Math.max(0,P.lift-dt*300);if(P.lift<=0){ufo=null;unlock('ufo');P.bub={txt:tr('...ONDE EU TÔ?'),life:2}}}}
 
 /* ===== render ===== */
-function render(){
+function follow(){
  const tx=P.x-VW/2,ty=P.y-VH/2-30;
- cam.x+=((VW>WW?(WW-VW)/2:Math.max(0,Math.min(WW-VW,tx)))-cam.x)*.14;cam.y+=((VH>WH?(WH-VH)/2:Math.max(0,Math.min(WH-VH,ty)))-cam.y)*.14;
+ cam.x+=((VW>WW?(WW-VW)/2:Math.max(0,Math.min(WW-VW,tx)))-cam.x)*.14;cam.y+=((VH>WH?(WH-VH)/2:Math.max(0,Math.min(WH-VH,ty)))-cam.y)*.14;}
+function render(){
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#2a1a4a';ctx.fillRect(0,0,cv.width,cv.height);
  const cx=Math.round(cam.x*SC)/SC,cy=Math.round(cam.y*SC)/SC;
  ctx.setTransform(SC*DPR,0,0,SC*DPR,-cx*SC*DPR,-cy*SC*DPR);ctx.imageSmoothingEnabled=false;C=ctx;
@@ -995,10 +995,11 @@ function drawMini(){if(!MINI||$('#mini').classList.contains('hide'))return;mctx.
  mctx.strokeStyle='rgba(255,255,255,.8)';mctx.lineWidth=1;mctx.strokeRect(cam.x/WW*180+.5,cam.y/WH*128+.5,VW/WW*180,VH/WH*128);
  if(Math.floor(T*4)%2){mctx.fillStyle='#ff3d7f';mctx.fillRect(P.x/WW*180-3,P.y/WH*128-3,6,6)}}
 
-function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;update(dt);render();requestAnimationFrame(loop)}
+/* entrada e lista cobrem o mapa inteiro: não desenha atrás delas */
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;update(dt);follow();if($('#intro').classList.contains('hide')&&$('#list').classList.contains('hide'))render();requestAnimationFrame(loop)}
 
 /* boot: espera a fonte pixel (máx. 1,5 s) pra as placas saírem certas */
-Promise.race([Promise.all([document.fonts.load('8px "Press Start 2P"'),document.fonts.load('22px VT323')]),new Promise(r=>setTimeout(r,1500))])
+Promise.race([document.fonts.load('8px "Press Start 2P"'),new Promise(r=>setTimeout(r,1500))])
  .catch(()=>{}).then(()=>{cleanSave();buildBG();hud();
   try{const cc=document.createElement('canvas');cc.width=cc.height=32;C=cc.getContext('2d');drawCow(14,29,{s:.52,lift:.001});C=ctx;document.documentElement.style.cursor=document.body.style.cursor=`url(${cc.toDataURL()}) 4 4,auto`}catch(e){C=ctx}
   requestAnimationFrame(loop)});
