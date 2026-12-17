@@ -155,7 +155,7 @@ html.mob .nav button{padding:9px 8px;font-size:9px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;clear:both}
 .li{background:var(--c,#fff);border:4px solid var(--ink);box-shadow:8px 8px 0 #3a2a52;padding:9px;cursor:pointer;transform:rotate(-1deg);transition:transform .15s,box-shadow .15s}
 .li:nth-child(even){transform:rotate(1deg)}
-.li:hover,.li:focus-visible{transform:translate(-3px,-3px) rotate(0);box-shadow:11px 11px 0 var(--pink);outline:none}
+.li:hover{transform:translate(-3px,-3px) rotate(0);box-shadow:11px 11px 0 var(--pink);outline:none}
 .li .in{background:var(--cream);border:3px solid var(--ink);padding:12px;height:100%}
 .li .pics{display:flex;gap:10px;margin-bottom:8px}
 .li .e{width:84px;height:84px;object-fit:cover;display:block;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:#fff;transform:rotate(-4deg)}
@@ -179,7 +179,7 @@ html body,html body *{font-family:Fredoka,system-ui,sans-serif!important;letter-
 body{font-weight:500}
 button,.chip,.logo,.st,.tags span,.links a,.nav,.ct a,.ticker,h1,h2,h3,.tag b,.how b,.tr b,.meta dt,#toast,#hint,#acts a{font-weight:700!important}
 
-button:focus-visible,a:focus-visible,.li:focus-visible{outline:3px solid var(--cya)!important;outline-offset:3px!important}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cya)!important;outline-offset:3px!important}
 .how b,.tr b,.ct a b{color:#b3203a}.x,#bMoo,.mgb{color:var(--ink)!important}
 
 /* entrada */
@@ -246,7 +246,9 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
 #lTabs button[aria-pressed=true]{background:var(--yel);color:var(--ink);border-color:var(--ink);outline:3px solid var(--cream)}
 .li{border-radius:18px;transform:none!important;outline:3px solid var(--cream);box-shadow:none}
 .li:nth-child(3n+1){--c:#2bb5a8!important}.li:nth-child(3n+2){--c:#f6c744!important}.li:nth-child(3n){--c:#e8364f!important}
-.li:hover,.li:focus-visible{transform:translateY(-4px)!important;box-shadow:10px 10px 0 var(--pink)}
+/* o nome do jogo é o botão que abre a ficha (leitor de tela e teclado); o cartão inteiro continua clicável */
+.abre{all:unset;cursor:pointer}
+.li:hover,.li:has(.abre:focus-visible){transform:translateY(-4px)!important;box-shadow:10px 10px 0 var(--pink)}
 .li .in{border-radius:11px}.li .e{border-radius:12px;transform:none;box-shadow:none}
 .li h3{font-size:23px;line-height:1.05}.li .st{font-size:12px}.li .tags span{font-size:12px}.li p{font-size:17px;line-height:1.3}
 #list footer{font-size:13px;color:var(--cream)}
@@ -314,7 +316,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
     <h1>Jogos da ACOW</h1>
     <p class="sub">MODO LISTA: ATIVADO!!!</p>
     <div id="lTabs"><button data-cat="celular">CELULAR</button><button data-cat="pc">PC</button><button data-cat="fisico">FÍSICO</button></div>
-    <div class="grid" id="lGrid"></div>
+    <div class="grid" id="lGrid" role="list"></div>
     <footer>ACOW · estúdio indie brasileiro · <a href="#" data-info="sobre">Sobre a ACOW</a> · <a href="#" data-info="contato">Contato</a> · <a href="#" data-lang>English</a></footer>
   </div>
 </div>
@@ -819,9 +821,8 @@ const CAT_PC=['pombo','neve-bruta','pongzord','brain-bug','debate-na-porrada','r
 const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
-$('#lGrid').innerHTML=GAMES.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0])-rank(b[0])).map(([g,i])=>`<div class="li" data-i="${i}" data-cat="${catOf(g).join(' ')}" tabindex="0" role="button" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3>${esc(g.t)}</h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
-$('#lGrid').addEventListener('click',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el)openPlace(GAMES[+el.dataset.i])});
-$('#lGrid').addEventListener('keydown',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPlace(GAMES[+el.dataset.i])}});
+$('#lGrid').innerHTML=GAMES.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0])-rank(b[0])).map(([g,i])=>`<div class="li" data-i="${i}" data-cat="${catOf(g).join(' ')}" role="listitem" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3><button class="abre">${esc(g.t)}</button></h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
+$('#lGrid').addEventListener('click',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el){el.querySelector('.abre').focus({preventScroll:true});openPlace(GAMES[+el.dataset.i])}});
 setTab('celular');console.assert(GAMES.every(g=>catOf(g).length),'jogo sem aba');
 const UI=['#hud','#mini','#hint','#acts'];
 function stopWalk(){for(const k in keys)keys[k]=false;P.target=null;P.pending=null;P.stuck=0;P.moving=false}
