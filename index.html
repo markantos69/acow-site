@@ -188,8 +188,8 @@ button:focus-visible,a:focus-visible,.li:focus-visible{outline:3px solid var(--c
 .verniz{display:none}.tickTop{background:var(--ink);color:var(--yel)}
 .star{position:fixed;pointer-events:none}
 .kick{position:relative;font-weight:700;font-size:clamp(14px,2.4vw,20px);letter-spacing:.35em!important;color:var(--yel)}
-.hello{position:relative;font-size:clamp(28px,5.5vw,52px);line-height:1;margin-top:6px}.lg{display:block;height:auto}.hello .lg{width:min(80vw,520px);margin:8px auto 0}
-.masc{position:relative;height:min(30vh,300px);margin-top:10px;overflow:visible;animation:vq-flutua 4.6s ease-in-out infinite alternate}
+.hello{position:relative;font-size:clamp(28px,5.5vw,52px);line-height:1;margin-top:6px}.lg{display:block;height:auto}.hello .lg{width:min(80vw,520px,60vh);margin:8px auto 0}
+.masc{position:relative;height:min(22vh,300px);margin-top:10px;overflow:visible;animation:vq-flutua 4.6s ease-in-out infinite alternate}
 /* a vaquinha mexe como no Lumi: flutua, acena e balança as pernas */
 svg.masc.voa{position:fixed;left:0;top:0;margin:0;z-index:3;animation:none;cursor:pointer;touch-action:none}
 .brilho{position:fixed;width:12px;height:12px;margin:-6px;pointer-events:none;z-index:2;background:var(--yel);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
@@ -205,9 +205,17 @@ svg.masc.voa{position:fixed;left:0;top:0;margin:0;z-index:3;animation:none;curso
 .btns.info button{font-size:13px!important;outline-width:2px;border-width:3px}
 .ticker{font-size:14px;letter-spacing:.15em!important}
 
+@media (max-height:820px){#intro{padding:44px 20px}.hello .lg{width:min(80vw,46vh)}.masc{height:17vh}.btns{margin-top:16px}}
+/* celular: o botão principal aparece sem rolar, em pé ou deitado (conferir com tools/layout.js) */
+html.mob #intro{padding:44px 16px}html.mob .masc{height:min(20vh,300px)}html.mob .hello .lg{width:min(70vw,520px)}
+html.mob .btns{margin-top:18px;gap:12px}html.mob .btns button{font-size:17px;padding:13px 16px}html.mob .btns .bore{font-size:15px!important}html.mob .btns.info button{padding:10px 12px}
+@media (max-height:700px){html.mob .mais{display:none}}
+@media (orientation:landscape) and (max-height:560px){html.mob .kick,html.mob .masc,html.mob .tag{display:none}html.mob .hello .lg{width:auto;height:34vh}}
+
 /* painel do mapa */
 .logo{border-radius:10px;transform:none;background:var(--ink);padding:5px 8px}.logo .lg{width:84px}.chip,.hb{font-size:14px;border-radius:10px}
 html.mob .logo{padding:4px 6px}html.mob .logo .lg{width:62px}html.mob .chip,html.mob .hb{font-size:10.5px;padding:6px 7px}html.mob .hr{max-width:40vw}
+html.mob .hl{flex:1;min-width:0}html.mob #cNext{max-width:100%}html.mob .hb,html.mob .logo{min-width:40px;min-height:40px}
 #mini,#hint,#toast{border-radius:10px}#hint{font-size:13px}#toast{font-size:15px}#toast small{font-size:15px;font-weight:500}
 #acts button,#acts a{font-size:16px;border-radius:12px}html.mob #acts button,html.mob #acts a{font-size:13px}
 
@@ -281,7 +289,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
 <circle cx="-30" cy="-22" r="10" fill="#101014"/><circle cx="44" cy="-26" r="13" fill="#f3ead7"/><circle cx="44" cy="-26" r="7" fill="#101014"/>
 <ellipse cx="4" cy="38" rx="52" ry="36" fill="#f6c744"/><circle cx="-14" cy="30" r="6" fill="#101014"/><circle cx="22" cy="30" r="6" fill="#101014"/>
 <path d="M-16,50 Q4,66 26,50" stroke="#101014" stroke-width="6" fill="none" stroke-linecap="round"/></g></svg>
-  <div class="tag"><b>ESTÚDIO INDIE · BRASIL</b>Jogue na nossa fazenda. <u>Você é a vaca.</u> Cada prédio é um jogo nosso: entre em todos, junte o leite e tente descobrir o código secreto.</div>
+  <div class="tag"><b>ESTÚDIO INDIE · BRASIL</b>Jogue na nossa fazenda. <u>Você é a vaca.</u><span class="mais"> Cada prédio é um jogo nosso: entre em todos, junte o leite e tente descobrir o código secreto.</span></div>
   <div class="btns">
     <button class="play" id="bPlay">SER A VACA</button>
     <button class="bore" id="bBore">só quero a lista</button>
@@ -323,7 +331,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
    DADOS — edite aqui. Cada jogo é um prédio no mapa.
    shape: house | barn | arcade | stack | igloo | tomba
    c: [parede, telhado, destaque]   cx/by: centro x e base y no mundo
-   tester:true mostra o botão "QUERO TESTAR"; links: [[rótulo, url], ...]
+   links: [[rótulo, url], ...]
    ========================================================= */
 const EMAIL = 'contact@acowgames.com';
 const INSTAGRAM = 'acow.games', SITE = 'acowgames.com';
@@ -334,8 +342,8 @@ const EN={'Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','OFICINA':'WORKSHOP','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
- 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','QUERO TESTAR':'I WANT TO TEST','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','BAIXAR NA APP STORE':'GET IT ON THE APP STORE','BAIXAR NO GOOGLE PLAY':'GET IT ON GOOGLE PLAY','JOGAR AGORA':'PLAY NOW','FALAR SOBRE':'ASK ABOUT IT','E-MAIL COPIADO':'E-MAIL COPIED','ABRIR ':'OPEN ',
- 'Quero testar o ':'I want to test ','Sobre o ':'About ','&lt; ANTERIOR':'&lt; PREVIOUS','PRÓXIMO &gt;':'NEXT &gt;',
+ 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','BAIXAR NA APP STORE':'GET IT ON THE APP STORE','BAIXAR NO GOOGLE PLAY':'GET IT ON GOOGLE PLAY','JOGAR AGORA':'PLAY NOW','FALAR SOBRE':'ASK ABOUT IT','E-MAIL COPIADO':'E-MAIL COPIED','ABRIR ':'OPEN ',
+ 'Sobre o ':'About ','&lt; ANTERIOR':'&lt; PREVIOUS','PRÓXIMO &gt;':'NEXT &gt;',
  'PILHA CHEIA!':'STACK FULL!','TORRE COMPLETA!':'TOWER COMPLETE!','TOMBOU!':'IT FELL!','BLOCOS ':'BLOCKS ','RECORDE ':'BEST ',' BLOCOS':' BLOCKS','TOQUE PRA JOGAR DE NOVO':'TAP TO PLAY AGAIN','TOQUE (OU ESPAÇO) PRA SOLTAR':'TAP (OR SPACE) TO DROP',
  'MUUU  +  VOCÊ É A VACA  +  ':'MOOO  +  YOU ARE THE COW  +  ','volta aqui, muuu':'come back, mooo','ACOW — estúdio de jogos (você é a vaca)':'ACOW — game studio (you are the cow)'};
 const tr=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;
@@ -343,7 +351,7 @@ const GAMES = [
  {id:'orbit-hop',t:'Orbit Hop',shape:'arcade',c:['#2a1b5e','#ff3d7f','#2bd9fe'],cx:300,by:420,
   st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/orbit-hop/id6836866732',play:'https://play.google.com/store/apps/details?id=com.marcosovernigo.orbithop',tags:['Arcade','Um toque','Espaço'],
   pitch:'Salte de planeta em planeta girando em órbita. Arcade de um toque no espaço.',
-  how:'Um toque.',tester:true},
+  how:'Um toque.'},
  {id:'neon-drift',t:'Neon Drift',shape:'arcade',c:['#1a1033','#9b5de5','#ff2bd6'],cx:620,by:420,
   st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773',play:'https://play.google.com/store/apps/details?id=com.marcosovernigo.neondrift',tags:['Arcade','Segure','Synthwave'],
   pitch:'Derrape por uma estrada neon infinita. Arcade de reflexo com clima synthwave.',
@@ -351,7 +359,7 @@ const GAMES = [
  {id:'sky-stack',t:'Sky Stack',shape:'stack',c:['#ffd23f','#ff8c42','#3d5afe'],cx:940,by:420,
   st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/sky-stack/id6836867023',play:'https://play.google.com/store/apps/details?id=com.marcosovernigo.skystack',tags:['Arcade','Física','Um toque'],
   pitch:'Empilhe blocos até o céu. Arcade de um toque com física de verdade.',
-  how:'Um toque.',tester:true},
+  how:'Um toque.'},
  {id:'galinha',t:'Galinha',shape:'barn',c:['#e63946','#6d1a1f','#ffd23f'],cx:1300,by:420,
   st:'Em desenvolvimento',plat:'iPhone',tags:['Hybridcasual','Fazenda','Humor'],
   pitch:'Uma galinha faminta, uma fazenda cheia de perigo e ovos que valem ouro.',
@@ -362,8 +370,8 @@ const GAMES = [
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'neve-bruta',t:'Neve Bruta',shape:'igloo',c:['#e8f4ff','#9fd3ff','#ff3d7f'],cx:2300,by:430,
   st:'Em desenvolvimento',plat:'Web · teclado, toque e controle',tags:['3D','Batalha','PvP'],
-  pitch:'Batalha PvP de bola de neve em 3D, vista 3/4. Jogador contra jogador: mire, desvie e acerte antes de levar uma bola de neve na cara.',
-  how:'Ande, mire, arremesse. Funciona no teclado e mouse, no toque e no controle.'},
+  pitch:'Batalha de bola de neve em 3D, jogador contra jogador.',
+  how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'pongzord',t:'PONGZORD',shape:'arcade',c:['#0b0b1e','#00f5d4','#f15bb5'],cx:2250,by:780,
   st:'Em desenvolvimento',plat:'Celular · Web',tags:['Arcade','Neon','Multiplayer'],
   pitch:'Pong como você nunca viu: neon, chefões e batalhas online.',
@@ -425,7 +433,7 @@ const GAMES_EN={
  'sky-stack':{st:'Ready',tags:['Arcade','Physics','One tap'],pitch:'Stack blocks all the way to the sky. A one-tap arcade game with real physics.',how:'One tap.'},
  galinha:{tags:['Hybrid-casual','Farm','Humor'],pitch:'A hungry hen, a farm full of danger and eggs worth gold.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  pombo:{tags:['Arcade','Humor','Brazilian cities'],pitch:'You are the pigeon. The whole city is the target, across Brazil\'s most famous streets.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
- 'neve-bruta':{plat:'Web · keyboard, touch and gamepad',tags:['3D','Battle','PvP'],pitch:'A 3D PvP snowball battle with a 3/4 view. Player versus player: aim, dodge and land your shot before you take a snowball to the face.',how:'Move, aim, throw. Works with keyboard and mouse, touch and gamepad.'},
+ 'neve-bruta':{plat:'Web · keyboard, touch and gamepad',tags:['3D','Battle','PvP'],pitch:'A 3D snowball battle, player versus player.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  pongzord:{plat:'Mobile · Web',tags:['Arcade','Neon','Multiplayer'],pitch:'Pong like you have never seen it: neon, bosses and online battles.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'brain-bug':{tags:['Platformer','Puzzle','Multiplayer'],pitch:'A platformer that breaks everything other games taught you. Unlearn to win.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'cat-gravity':{tags:['Physics','Puzzle','Casual'],pitch:'Zombie cats, glowing brains and a world that will not stay still.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
@@ -445,10 +453,9 @@ if(LANG==='en'){[...GAMES,ABOUT].forEach(g=>{if(g.st==='Em desenvolvimento')g.st
 
 /* arte: REAL = imagem real do jogo em assets/img/<id>.png · PIX = pixel art própria (16x16) · VIDEO = trailer em assets/video/<id>.mp4 */
 const BOX={matchup:'assets/img/matchup-caixa.jpg'},BOXIM={};
-const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','pongzord','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov','entre-nos'];
+const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','pongzord','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov','entre-nos','relogio-do-mundo'];
 const VIDEO={'neve-bruta':'','pongzord':'','acow':''};
 const PIX={
- 'relogio-do-mundo':['#fff4e0',{k:'#140b1f',y:'#ffd23f',n:'#3d5afe'},['................', '.....kkkkkk.....', '...kkyyynnnkk...', '..kyyyyynnnnnk..', '..kyyyyknnnnnk..', '.kyyyyyknnnnnnk.', '.kyyyyyknnnnnnk.', '.kyyyyykkkknnnk.', '.kyyyyyynnnnnnk.', '.kyyyyyynnnnnnk.', '.kyyyyyynnnnnnk.', '..kyyyyynnnnnk..', '..kyyyyynnnnnk..', '...kkyyynnnkk...', '.....kkkkkk.....', '................']],
  'debate-na-porrada':['#ffd23f',{r:'#e2382f',d:'#a51e17',w:'#fff7e6',k:'#120a24'},['................','....kkkkkk......','...krrrrrrk.....','..krrrrrrrrkk...','.krrwrrrrrrrrk..','.krrwrrrrrrrrrk.','.krrrrrrrrrrrrk.','.krrrrrrrrrrrdk.','.krrrrrrrrrrddk.','..krrrrrrrrddk..','...krrrrrrddk...','...kwwwwwwwk....','...kwwwwwwwk....','...krrrrrrrk....','....kkkkkkk.....','................']],
 };
 const ART={};
@@ -466,7 +473,7 @@ function loadArt(){
   x.fillStyle='#fff';x.beginPath();x.moveTo(-80,-43);x.lineTo(80,-43);x.ellipse(0,-43,80,43,0,0,Math.PI);x.closePath();x.fill();x.stroke();x.restore();
   ART.tomba={im:t,ok:true,src:t.toDataURL()}}
  for(const id in BOX){const im=new Image();im.onload=()=>{BOXIM[id]=im};im.src=BOX[id]}
- REAL.forEach(id=>{const a=ART[id]={ok:false,src:'assets/img/'+id+'.png?v=10'},im=new Image();im.onload=()=>{const t=document.createElement('canvas');t.width=t.height=128;const x=t.getContext('2d');x.imageSmoothingQuality='high';const M=Math.max(im.width,im.height);x.drawImage(im,0,0,1,1);const px=x.getImageData(0,0,1,1).data;x.fillStyle=px[3]>200?`rgb(${px[0]},${px[1]},${px[2]})`:'#fff';x.fillRect(0,0,128,128);x.drawImage(im,(128-im.width*128/M)/2,(128-im.height*128/M)/2,im.width*128/M,im.height*128/M);a.im=t;a.ok=true};im.src=a.src})}
+ REAL.forEach(id=>{const a=ART[id]={ok:false,src:'assets/img/'+id+'.png?v=11'},im=new Image();im.onload=()=>{const t=document.createElement('canvas');t.width=t.height=128;const x=t.getContext('2d');x.imageSmoothingQuality='high';const M=Math.max(im.width,im.height);x.drawImage(im,0,0,1,1);const px=x.getImageData(0,0,1,1).data;x.fillStyle=px[3]>200?`rgb(${px[0]},${px[1]},${px[2]})`:'#fff';x.fillRect(0,0,128,128);x.drawImage(im,(128-im.width*128/M)/2,(128-im.height*128/M)/2,im.width*128/M,im.height*128/M);a.im=t;a.ok=true};im.src=a.src})}
 function art(b,x,y,s){const a=ART[b.id];if(!a||!a.ok)return;x=Math.round(x-s/2);y=Math.round(y-s/2);R(x-2,y-2,s+4,s+4,'#140b1f');C.imageSmoothingEnabled=!a.pix;C.drawImage(a.im,x,y,s,s);C.imageSmoothingEnabled=false}
 function pxStar(x,y,c){x=Math.round(x);y=Math.round(y);R(x-3,y-9,6,18,'#140b1f');R(x-9,y-3,18,6,'#140b1f');R(x-6,y-6,12,12,'#140b1f');R(x-1,y-7,2,14,c);R(x-7,y-1,14,2,c);R(x-4,y-4,8,8,c);R(x-1,y-1,2,2,'#fff')}
 
@@ -620,7 +627,7 @@ function drawPlace(b,t,lit){
  }
  const sy=top-(b.shape==='stack'?80:b.shape==='tomba'?-8:14)+(reduce?0:Math.sin(t*3+b.cx)*2);
  if(save.disc.includes(b.id))pxStar(cx,sy,'#ffd23f');
- if(b.st==='Pronto'){const tx=tr('JOGUE JÁ!'),yy=sy-(save.disc.includes(b.id)?34:20);C.font='9px '+FONT;const w=C.measureText(tx).width+14;
+ if(mainLink(b)){const tx=tr('JOGUE JÁ!'),yy=sy-(save.disc.includes(b.id)?34:20);C.font='9px '+FONT;const w=C.measureText(tx).width+14;
   R(cx-w/2+3,yy+3,w,19,'#140b1f');R(cx-w/2,yy,w,19,'#ffd23f');R(cx-w/2,yy,w,2,'#fff4e0');C.fillStyle='#140b1f';C.textAlign='center';C.textBaseline='top';C.fillText(tx,Math.round(cx),Math.round(yy+5))}
 }
 function drawStatue(b,t){const {cx,by}=b;C.fillStyle='rgba(0,0,0,.18)';C.fillRect(cx-50,by-4,108,10);
@@ -701,12 +708,14 @@ const webLink=g=>g.demo?[tr('JOGAR NO NAVEGADOR'),demoUrl(g),tr('JOGAR AGORA')]:
 /* as duas lojas sempre aparecem; a do aparelho vem primeiro */
 const allLinks=g=>{const l=[webLink(g),playLink(g)].filter(Boolean);return isAndroid?l.reverse():l};
 const mainLink=g=>allLinks(g)[0]||null;
+/* ordem da lista: dá pra jogar já, pronto sem link, em breve, em desenvolvimento */
+const rank=g=>mainLink(g)?0:/^(Pronto|Ready)$/.test(g.st)?1:/^(Em breve|Coming soon)$/.test(g.st)?2:3;
 function playBtn(g){return allLinks(g).map(m=>`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`).join(' ')}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.indexOf(b);P.target=null;P.pending=null;for(const k in keys)keys[k]=false;
  if(b.id==='acow')unlock('statue');else if(!save.disc.includes(b.id)){save.disc.push(b.id);persist();hud();const n=save.disc.length;if(n===1)unlock('first');if(n===5)unlock('five');if(n===GAMES.length)unlock('all')}
  const links=playBtn(g)+(g.links||[]).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tr('ABRIR ')}${esc(l)}</a>`).join('');
- const mail=g.id==='acow'?`<a href="mailto:${EMAIL}">${EMAIL}</a>`:g.tester?`<a class="alt" href="mailto:${EMAIL}?subject=${encodeURIComponent(tr('Quero testar o ')+g.t)}">${tr('QUERO TESTAR')}</a>`:`<a class="alt" href="mailto:${EMAIL}?subject=${encodeURIComponent(tr('Sobre o ')+g.t)}">${tr('FALAR SOBRE')}</a>`;
+ const mail=g.id==='acow'?`<a href="mailto:${EMAIL}">${EMAIL}</a>`:`<a class="alt" href="mailto:${EMAIL}?subject=${encodeURIComponent(tr('Sobre o ')+g.t)}">${tr('FALAR SOBRE')}</a>`;
  const meta=g.id==='acow'?`<dl class="meta"><dt>${tr('JOGOS')}</dt><dd>${GAMES.length} ${tr('prédios nesta fazenda')}</dd><dt>${tr('CONTATO')}</dt><dd>${EMAIL}</dd></dl>`:
   `<dl class="meta"><dt>${tr('PLATAFORMA')}</dt><dd>${esc(g.plat)}</dd>${g.box?`<dt>${tr('NA CAIXA')}</dt><dd>${esc(g.box)}</dd>`:''}</dl>`;
  const A=ART[g.id],pic=A?`<img src="${A.src}" alt="" class="${A.pix?'px':''}">`:'';
@@ -727,7 +736,7 @@ function step(d){const i=(curIdx+d+GAMES.length)%GAMES.length;openPlace(GAMES[i]
 /* HTML fixo em inglês e botões de idioma */
 if(LANG==='en'){document.title=tr('ACOW — estúdio de jogos (você é a vaca)');
  [['#cDisc','GAMES 0/0'],['#cMilk','MILK 0/0'],['#bSound','SOUND'],['#bList','BORING MODE'],['#hint','ARROWS/WASD move · <b>E</b> enter<br><b>M</b> moo · click the ground to walk'],['#bAct','ENTER'],['#bMoo','MOO!'],
-  ['#intro .tag','<b>INDIE STUDIO · BRAZIL</b>Play on our farm. <u>You are the cow.</u> Every building is one of our games: visit them all, collect the milk and try to find the secret code.'],
+  ['#intro .tag','<b>INDIE STUDIO · BRAZIL</b>Play on our farm. <u>You are the cow.</u><span class="mais"> Every building is one of our games: visit them all, collect the milk and try to find the secret code.</span>'],
   ['.hello','Hi, we are<img class="lg" src="assets/img/acow-logo.png" alt="ACOW" width="900" height="388">'],['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
   ['#lBack','BACK TO BEING A COW'],['#list h1','ACOW Games'],['#lTabs [data-cat=celular]','MOBILE'],['#lTabs [data-cat=fisico]','PHYSICAL'],['#list .sub','LIST MODE: ON!!!'],
   ['#list footer','ACOW · Brazilian indie studio · <a href="#" data-info="sobre">About ACOW</a> · <a href="#" data-info="contato">Contact</a> · <a href="#" data-lang>Português</a>']].forEach(([q,h])=>{const e=$(q);if(e)e.innerHTML=h})}
@@ -807,7 +816,7 @@ const CAT_PC=['pombo','neve-bruta','pongzord','brain-bug','debate-na-porrada','r
 const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
-$('#lGrid').innerHTML=GAMES.map((g,i)=>`<div class="li" data-i="${i}" data-cat="${catOf(g).join(' ')}" tabindex="0" role="button" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3>${esc(g.t)}</h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
+$('#lGrid').innerHTML=GAMES.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0])-rank(b[0])).map(([g,i])=>`<div class="li" data-i="${i}" data-cat="${catOf(g).join(' ')}" tabindex="0" role="button" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3>${esc(g.t)}</h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
 $('#lGrid').addEventListener('click',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el)openPlace(GAMES[+el.dataset.i])});
 $('#lGrid').addEventListener('keydown',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPlace(GAMES[+el.dataset.i])}});
 setTab('celular');console.assert(GAMES.every(g=>catOf(g).length),'jogo sem aba');
@@ -911,7 +920,7 @@ function update(dt){T+=dt;
   if(P.target){if(Math.hypot(P.x-ox,P.y-oy)<sp*.25){P.stuck+=dt;if(P.stuck>.45){P.target=null;P.pending=null;P.stuck=0}}else P.stuck=0}
   P.dust-=dt;if(P.dust<0){P.dust=.11;parts.push({x:P.x-P.dir*18,y:P.y-2,vx:-P.dir*20,vy:-10,life:.4,max:.4,c:inRect(P.x,P.y,SNOW)?'#fff':'#d9c08a'})}}
  near=null;let nd=66;for(const b of PLACES){const d=Math.hypot(b.door.x-P.x,b.door.y-P.y);if(d<nd){nd=d;near=b}}
- nextG=null;{let td=1e9;for(const g of GAMES){if(save.disc.includes(g.id))continue;const d=Math.hypot(g.door.x-P.x,g.door.y-P.y)-(g.st==='Pronto'?1e5:0);if(d<td){td=d;nextG=g}}
+ nextG=null;{let td=1e9;for(const g of GAMES){if(save.disc.includes(g.id))continue;const d=Math.hypot(g.door.x-P.x,g.door.y-P.y)-(mainLink(g)?1e5:0);if(d<td){td=d;nextG=g}}
   const cn=$('#cNext'),tx=nextG?tr('PRÓXIMO: ')+nextG.t:'';if(cn.textContent!==tx){cn.textContent=tx;cn.classList.toggle('hide',!nextG)}}
  const ba=$('#bAct');if(near){ba.classList.remove('hide');const nm=tr('ENTRAR: ')+(near.t.length>14?near.t.slice(0,13)+'…':near.t);if(ba.textContent!==nm)ba.textContent=nm}else ba.classList.add('hide');
  const bp=$('#bDemo'),ml=near&&mainLink(near);bp.classList.toggle('hide',!ml);if(ml&&bp.dataset.id!==near.id){bp.dataset.id=near.id;bp.href=ml[1];bp.textContent=ml[2];bp.style.background=near.c[2]}
