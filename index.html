@@ -697,8 +697,11 @@ const demoUrl=g=>typeof g.demo==='string'?g.demo:`https://markantos69.github.io/
 /* botão principal do jogo: demo no navegador ou a loja; [rótulo longo, url, rótulo curto do mapa] */
 const isAndroid=/android/i.test(navigator.userAgent);
 const playLink=g=>g.play?[tr('BAIXAR NO GOOGLE PLAY'),g.play,'GOOGLE PLAY']:null;
-const mainLink=g=>isAndroid&&g.play?playLink(g):g.demo?[tr('JOGAR NO NAVEGADOR'),demoUrl(g),tr('JOGAR AGORA')]:g.store?[tr('BAIXAR NA APP STORE'),g.store,'APP STORE']:null;
-function playBtn(g){return [mainLink(g),isAndroid?null:playLink(g)].filter(Boolean).map(m=>`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`).join(' ')}
+const webLink=g=>g.demo?[tr('JOGAR NO NAVEGADOR'),demoUrl(g),tr('JOGAR AGORA')]:g.store?[tr('BAIXAR NA APP STORE'),g.store,'APP STORE']:null;
+/* as duas lojas sempre aparecem; a do aparelho vem primeiro */
+const allLinks=g=>{const l=[webLink(g),playLink(g)].filter(Boolean);return isAndroid?l.reverse():l};
+const mainLink=g=>allLinks(g)[0]||null;
+function playBtn(g){return allLinks(g).map(m=>`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`).join(' ')}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.indexOf(b);P.target=null;P.pending=null;for(const k in keys)keys[k]=false;
  if(b.id==='acow')unlock('statue');else if(!save.disc.includes(b.id)){save.disc.push(b.id);persist();hud();const n=save.disc.length;if(n===1)unlock('first');if(n===5)unlock('five');if(n===GAMES.length)unlock('all')}
