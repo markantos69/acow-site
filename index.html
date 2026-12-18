@@ -232,6 +232,7 @@ html.mob .hl{flex:1;min-width:0}html.mob #cNext{max-width:100%}html.mob .hb,html
 .pitch{font-size:21px;line-height:1.25}.how{font-size:18px;line-height:1.3}.how b,.tr b{font-size:12px;letter-spacing:.25em!important}
 .meta{font-size:17px}.meta dt{font-size:12px;letter-spacing:.2em!important;padding-top:4px}
 .links a{font-size:14px;border-radius:10px;box-shadow:none}.links a.alt{background:var(--cream)}
+.soon{flex-basis:100%;text-align:center;font-size:15px;font-weight:700}
 .links a.play{font-size:18px;background:var(--yel);color:var(--ink);text-shadow:none;outline:3px solid var(--cream);outline-offset:-7px;border-width:4px}
 .nav{font-size:14px}.nav button{font-size:13px;border-radius:8px;background:var(--cream)}
 .ct a{font-size:15px;border-radius:10px}.ct a b{font-size:11px;letter-spacing:.25em!important}.info-p{font-size:19px;line-height:1.3}
@@ -346,7 +347,7 @@ const EN={'Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','OFICINA':'WORKSHOP','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
- 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','BAIXAR NA APP STORE':'GET IT ON THE APP STORE','BAIXAR NO GOOGLE PLAY':'GET IT ON GOOGLE PLAY','JOGAR AGORA':'PLAY NOW','FALAR SOBRE':'ASK ABOUT IT','E-MAIL COPIADO':'E-MAIL COPIED','ABRIR ':'OPEN ',
+ 'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','BAIXAR NA APP STORE':'GET IT ON THE APP STORE','BAIXAR NO GOOGLE PLAY':'GET IT ON GOOGLE PLAY','Android: em breve no Google Play':'Android: coming soon to Google Play','JOGAR AGORA':'PLAY NOW','FALAR SOBRE':'ASK ABOUT IT','E-MAIL COPIADO':'E-MAIL COPIED','ABRIR ':'OPEN ',
  'Sobre o ':'About ','&lt; ANTERIOR':'&lt; PREVIOUS','PRÓXIMO &gt;':'NEXT &gt;',
  'PILHA CHEIA!':'STACK FULL!','TORRE COMPLETA!':'TOWER COMPLETE!','TOMBOU!':'IT FELL!','BLOCOS ':'BLOCKS ','RECORDE ':'BEST ',' BLOCOS':' BLOCKS','TOQUE PRA JOGAR DE NOVO':'TAP TO PLAY AGAIN','TOQUE (OU ESPAÇO) PRA SOLTAR':'TAP (OR SPACE) TO DROP',
  'MUUU  +  VOCÊ É A VACA  +  ':'MOOO  +  YOU ARE THE COW  +  ','volta aqui, muuu':'come back, mooo','ACOW — estúdio de jogos (você é a vaca)':'ACOW — game studio (you are the cow)'};
@@ -417,7 +418,7 @@ const GAMES = [
   pitch:'Duas linhas, um nó. Um puzzle delicado sobre o que existe entre nós.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'lumi',t:'Lumi: Livros Animados + Jogos',shape:'house',c:['#ffe5ec','#ffb703','#8338ec'],cx:1700,by:1680,
-  st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/lumi-livros-animados/id6845125053',tags:['Infantil','Histórias','Jogos'],
+  st:'Pronto',plat:'iPhone',playSoon:true,store:'https://apps.apple.com/br/app/lumi-livros-animados/id6845125053',tags:['Infantil','Histórias','Jogos'],
   pitch:'Livros animados e jogos pra crianças, em português e inglês.',
   how:'Toque e vire a página.'},
  {id:'fecalbov',t:'FecalBov',shape:'barn',c:['#d62828','#3d0c0c','#fff4e0'],cx:2250,by:1700,
@@ -714,7 +715,7 @@ const allLinks=g=>{const l=[webLink(g),playLink(g)].filter(Boolean);return isAnd
 const mainLink=g=>allLinks(g)[0]||null;
 /* ordem da lista: dá pra jogar já, pronto sem link, em breve, em desenvolvimento */
 const rank=g=>mainLink(g)?0:/^(Pronto|Ready)$/.test(g.st)?1:/^(Em breve|Coming soon)$/.test(g.st)?2:3;
-function playBtn(g){return allLinks(g).map(m=>`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`).join(' ')}
+function playBtn(g){return allLinks(g).map(m=>`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`).join(' ')+(g.playSoon?`<span class="soon">${tr('Android: em breve no Google Play')}</span>`:'')}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function setHash(id){try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}}
 function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.indexOf(b);setHash(curIdx>=0?b.id:'');P.target=null;P.pending=null;for(const k in keys)keys[k]=false;
