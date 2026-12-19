@@ -232,12 +232,11 @@ html.mob .hl{flex:1;min-width:0}html.mob #cNext{max-width:100%}html.mob .hb,html
 .pitch{font-size:21px;line-height:1.25}.how{font-size:18px;line-height:1.3}.how b,.tr b{font-size:12px;letter-spacing:.25em!important}
 .meta{font-size:17px}.meta dt{font-size:12px;letter-spacing:.2em!important;padding-top:4px}
 .links a{font-size:14px;border-radius:10px;box-shadow:none}.links a.alt{background:var(--cream)}
-/* símbolo da loja: máscara na cor do texto, escolhida pelo link */
-.links a[href*="apps.apple.com"]{--loja:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f3ead7' d='M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701'/%3E%3C/svg%3E")}
-.links a[href*="play.google.com"]{--loja:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fbbc04' d='M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z'/%3E%3Cpath fill='%234285f4' d='M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z'/%3E%3Cpath fill='%23ea4335' d='M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z'/%3E%3Cpath fill='%2334a853' d='M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z'/%3E%3C/svg%3E")}
-.links a:is([href*="apps.apple.com"],[href*="play.google.com"])::before{content:"";display:inline-block;width:1.2em;height:1.2em;margin-right:.45em;vertical-align:-.22em;background:currentColor;-webkit-mask:var(--loja) center/contain no-repeat;mask:var(--loja) center/contain no-repeat}
+/* selos oficiais da Apple e do Google: não mudar cor, ordem (Apple primeiro) nem diminuir de 40px */
+.links{justify-content:center}.links a.selo{background:none;border:0;padding:0;border-radius:0;line-height:0;margin:1px}.selo img{height:40px;width:auto}
+.links:has(.selo){gap:10px}
 .soon{flex-basis:100%;text-align:center;font-size:15px;font-weight:700}
-.links a.play{font-size:16px;padding:15px 8px;background:var(--yel);color:var(--ink);text-shadow:none;outline:3px solid var(--cream);outline-offset:-7px;border-width:4px}
+.links a.play{font-size:18px;background:var(--yel);color:var(--ink);text-shadow:none;outline:3px solid var(--cream);outline-offset:-7px;border-width:4px}
 .nav{font-size:14px}.nav button{font-size:13px;border-radius:8px;background:var(--cream)}
 .ct a{font-size:15px;border-radius:10px}.ct a b{font-size:11px;letter-spacing:.25em!important}.info-p{font-size:19px;line-height:1.3}
 html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button{font-size:12px}
@@ -322,7 +321,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
     <p class="sub">MODO LISTA: ATIVADO!!!</p>
     <div id="lTabs"><button data-cat="celular">CELULAR</button><button data-cat="pc">PC</button><button data-cat="fisico">FÍSICO</button></div>
     <div class="grid" id="lGrid" role="list"></div>
-    <footer>ACOW · estúdio indie brasileiro · <a href="#" data-info="sobre">Sobre a ACOW</a> · <a href="#" data-info="contato">Contato</a> · <a href="#" data-lang>English</a></footer>
+    <footer>ACOW · estúdio indie brasileiro · <a href="#" data-info="sobre">Sobre a ACOW</a> · <a href="#" data-info="contato">Contato</a> · <a href="#" data-lang>English</a><br><small>Apple, o logo da Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros países. Google Play e o logo do Google Play são marcas da Google LLC.</small></footer>
   </div>
 </div>
 
@@ -711,12 +710,13 @@ const demoUrl=g=>typeof g.demo==='string'?g.demo:`https://markantos69.github.io/
 const isAndroid=/android/i.test(navigator.userAgent);
 const playLink=g=>g.play?[tr('BAIXAR NO GOOGLE PLAY'),g.play,'GOOGLE PLAY']:null;
 const webLink=g=>g.demo?[tr('JOGAR NO NAVEGADOR'),demoUrl(g),tr('JOGAR AGORA')]:g.store?[tr('BAIXAR NA APP STORE'),g.store,'APP STORE']:null;
-/* as duas lojas sempre aparecem; a do aparelho vem primeiro */
+/* a loja do aparelho vem primeiro (atalho do mapa); nos selos a Apple vem sempre antes, regra dela */
 const allLinks=g=>{const l=[webLink(g),playLink(g)].filter(Boolean);return isAndroid?l.reverse():l};
 const mainLink=g=>allLinks(g)[0]||null;
 /* ordem da lista: dá pra jogar já, pronto sem link, em breve, em desenvolvimento */
 const rank=g=>mainLink(g)?0:/^(Pronto|Ready)$/.test(g.st)?1:/^(Em breve|Coming soon)$/.test(g.st)?2:3;
-function playBtn(g){return allLinks(g).map(m=>`<a class="play" href="${m[1]}" target="_blank" rel="noopener">${m[0]}</a>`).join(' ')+(g.playSoon?`<span class="soon">${tr('Android: em breve no Google Play')}</span>`:'')}
+const seloDe=u=>/apps\.apple\.com/.test(u)?'app-store':/play\.google\.com/.test(u)?'google-play':'';
+function playBtn(g){return [webLink(g),playLink(g)].filter(Boolean).map(([l,u])=>{const s=seloDe(u);return `<a class="${s?'selo':'play'}" href="${u}" target="_blank" rel="noopener">${s?`<img src="assets/selos/${s}-${LANG}.${s==='app-store'?'svg':'png'}" alt="${l}" height="40">`:l}</a>`}).join(' ')+(g.playSoon?`<span class="soon">${tr('Android: em breve no Google Play')}</span>`:'')}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function setHash(id){try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}}
 function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.indexOf(b);setHash(curIdx>=0?b.id:'');P.target=null;P.pending=null;for(const k in keys)keys[k]=false;
@@ -746,7 +746,7 @@ if(LANG==='en'){document.title=tr('ACOW — estúdio de jogos (você é a vaca)'
   ['#intro .tag','<b>INDIE STUDIO · BRAZIL</b>Play on our farm. <u>You are the cow.</u><span class="mais"> Every building is one of our games: visit them all, collect the milk and try to find the secret code.</span>'],
   ['.hello','Hi, we are<img class="lg" src="assets/img/acow-logo.webp" alt="ACOW" width="900" height="388">'],['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
   ['#lBack','BACK TO BEING A COW'],['#list h1','ACOW Games'],['#lTabs [data-cat=celular]','MOBILE'],['#lTabs [data-cat=fisico]','PHYSICAL'],['#list .sub','LIST MODE: ON!!!'],
-  ['#list footer','ACOW · Brazilian indie studio · <a href="#" data-info="sobre">About ACOW</a> · <a href="#" data-info="contato">Contact</a> · <a href="#" data-lang>Português</a>']].forEach(([q,h])=>{const e=$(q);if(e)e.innerHTML=h})}
+  ['#list footer','ACOW · Brazilian indie studio · <a href="#" data-info="sobre">About ACOW</a> · <a href="#" data-info="contato">Contact</a> · <a href="#" data-lang>Português</a><br><small>Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</small>']].forEach(([q,h])=>{const e=$(q);if(e)e.innerHTML=h})}
 document.querySelectorAll('[data-lang]').forEach(b=>{if(b.closest('#hud'))b.textContent=LANG==='en'?'PT':'EN';else if(b.closest('#intro'))b.textContent=LANG==='en'?'PORTUGUÊS':'ENGLISH'});
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){e.preventDefault();try{localStorage.setItem('acow-lang',LANG==='en'?'pt':'en')}catch(x){}location.reload()}});
 
