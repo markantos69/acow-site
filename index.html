@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ACOW — estúdio de jogos (você é a vaca)</title>
-<meta name="description" content="ACOW é um estúdio indie brasileiro de jogos. Este site é um jogo: você é a vaca e cada prédio é um jogo nosso. Orbit Hop, Neon Drift, Sky Stack, Debate na Porrada e Lumi já disponíveis, e mais 12 jogos a caminho: Galinha, Pombo, Neve Bruta, Demonigma, MatchUP!, Tomba e outros.">
+<meta name="description" content="ACOW é um estúdio indie brasileiro de jogos. Este site é um jogo: você é a vaca e cada prédio é um jogo nosso. Orbit Hop, Neon Drift, Sky Stack, Debate na Porrada e Lumi já disponíveis, e mais 11 jogos a caminho: Galinha, Pombo, Neve Bruta, Demonigma, MatchUP!, Tomba e outros.">
 <meta name="theme-color" content="#101014">
 <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=2">
@@ -325,7 +325,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
 <noscript>
   <div style="background:#fff;padding:20px;font-family:Arial">
     <h1>ACOW — jogos</h1>
-    <p>Orbit Hop · Neon Drift · Sky Stack · Galinha · Pombo: Caos na Cidade · Neve Bruta · PONGZORD · Brain Bug · Zombie Cat Gravity · Demonigma · MatchUP! · Tomba · Operação Fauna · Debate na Porrada · Relógio do Mundo · Entre Nós · Lumi: Livros Animados + Jogos · FecalBov</p>
+    <p>Orbit Hop · Neon Drift · Sky Stack · Galinha · Pombo: Caos na Cidade · Neve Bruta · Brain Bug · Zombie Cat Gravity · Demonigma · MatchUP! · Tomba · Operação Fauna · Debate na Porrada · Relógio do Mundo · Entre Nós · Lumi: Livros Animados + Jogos · FecalBov</p>
     <p>Contato: contact@acowgames.com</p>
   </div>
 </noscript>
@@ -345,7 +345,7 @@ const LANG=(()=>{try{const l=localStorage.getItem('acow-lang');if(l==='pt'||l===
 document.documentElement.lang=LANG==='en'?'en':'pt-BR';
 const EN={'Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
- 'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','OFICINA':'WORKSHOP','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
+ 'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
  'JOGAR MINI TOMBA':'PLAY MINI TOMBA','Mini Tomba: toque ou aperte espaço para soltar o bloco':'Mini Tomba: tap or press space to drop the block','JOGAR NO NAVEGADOR':'PLAY IN BROWSER','BAIXAR NA APP STORE':'GET IT ON THE APP STORE','BAIXAR NO GOOGLE PLAY':'GET IT ON GOOGLE PLAY','Android: em breve no Google Play':'Android: coming soon to Google Play','JOGAR AGORA':'PLAY NOW','FALAR SOBRE':'ASK ABOUT IT','E-MAIL COPIADO':'E-MAIL COPIED','ABRIR ':'OPEN ',
  'Sobre o ':'About ','&lt; ANTERIOR':'&lt; PREVIOUS','PRÓXIMO &gt;':'NEXT &gt;',
@@ -376,10 +376,6 @@ const GAMES = [
  {id:'neve-bruta',t:'Neve Bruta',shape:'igloo',c:['#e8f4ff','#9fd3ff','#ff3d7f'],cx:2300,by:430,
   st:'Em desenvolvimento',plat:'Web · teclado, toque e controle',tags:['3D','Batalha','PvP'],
   pitch:'Batalha de bola de neve em 3D, jogador contra jogador.',
-  how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
- {id:'pongzord',t:'PONGZORD',shape:'arcade',c:['#0b0b1e','#00f5d4','#f15bb5'],cx:2250,by:780,
-  st:'Em desenvolvimento',plat:'Celular · Web',tags:['Arcade','Neon','Multiplayer'],
-  pitch:'Pong como você nunca viu: neon, chefões e batalhas online.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'brain-bug',t:'Brain Bug',shape:'house',c:['#ff7eb6','#7a1f5c','#c6ff00'],cx:280,by:760,
   st:'Em desenvolvimento',plat:'PC',tags:['Plataforma','Puzzle','Multiplayer'],
@@ -439,7 +435,6 @@ const GAMES_EN={
  galinha:{tags:['Hybrid-casual','Farm','Humor'],pitch:'A hungry hen, a farm full of danger and eggs worth gold.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  pombo:{tags:['Arcade','Humor','Brazilian cities'],pitch:'You are the pigeon. The whole city is the target, across Brazil\'s most famous streets.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'neve-bruta':{plat:'Web · keyboard, touch and gamepad',tags:['3D','Battle','PvP'],pitch:'A 3D snowball battle, player versus player.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
- pongzord:{plat:'Mobile · Web',tags:['Arcade','Neon','Multiplayer'],pitch:'Pong like you have never seen it: neon, bosses and online battles.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'brain-bug':{tags:['Platformer','Puzzle','Multiplayer'],pitch:'A platformer that breaks everything other games taught you. Unlearn to win.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'cat-gravity':{tags:['Physics','Puzzle','Casual'],pitch:'Zombie cats, glowing brains and a world that will not stay still.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  demonigma:{plat:'Mobile',tags:['Puzzle','Strategy','Dark'],pitch:'A dark puzzle on the road to the gate of hell. Every step counts.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
@@ -458,8 +453,8 @@ if(LANG==='en'){[...GAMES,ABOUT].forEach(g=>{if(g.st==='Em desenvolvimento')g.st
 
 /* arte: REAL = imagem real do jogo em assets/img/<id>.webp · PIX = pixel art própria (16x16) · VIDEO = trailer em assets/video/<id>.mp4 */
 const BOX={matchup:'assets/img/matchup-caixa.webp'},BOXIM={};
-const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','pongzord','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov','entre-nos','relogio-do-mundo'];
-const VIDEO={'neve-bruta':'','pongzord':'','acow':''};
+const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov','entre-nos','relogio-do-mundo'];
+const VIDEO={'neve-bruta':'','acow':''};
 const PIX={
  'debate-na-porrada':['#ffd23f',{r:'#e2382f',d:'#a51e17',w:'#fff7e6',k:'#120a24'},['................','....kkkkkk......','...krrrrrrk.....','..krrrrrrrrkk...','.krrwrrrrrrrrk..','.krrwrrrrrrrrrk.','.krrrrrrrrrrrrk.','.krrrrrrrrrrrdk.','.krrrrrrrrrrddk.','..krrrrrrrrddk..','...krrrrrrddk...','...kwwwwwwwk....','...kwwwwwwwk....','...krrrrrrrk....','....kkkkkkk.....','................']],
 };
@@ -478,7 +473,7 @@ function loadArt(){
   x.fillStyle='#fff';x.beginPath();x.moveTo(-80,-43);x.lineTo(80,-43);x.ellipse(0,-43,80,43,0,0,Math.PI);x.closePath();x.fill();x.stroke();x.restore();
   ART.tomba={im:t,ok:true,src:t.toDataURL()}}
  for(const id in BOX){const im=new Image();im.onload=()=>{BOXIM[id]=im};im.src=BOX[id]}
- REAL.forEach(id=>{const a=ART[id]={ok:false,src:'assets/img/'+id+'.webp?v=14'},im=new Image();im.onload=()=>{const t=document.createElement('canvas');t.width=t.height=128;const x=t.getContext('2d');x.imageSmoothingQuality='high';const M=Math.max(im.width,im.height);x.drawImage(im,0,0,1,1);const px=x.getImageData(0,0,1,1).data;x.fillStyle=px[3]>200?`rgb(${px[0]},${px[1]},${px[2]})`:'#fff';x.fillRect(0,0,128,128);x.drawImage(im,(128-im.width*128/M)/2,(128-im.height*128/M)/2,im.width*128/M,im.height*128/M);a.im=t;a.ok=true};im.src=a.src})}
+ REAL.forEach(id=>{const a=ART[id]={ok:false,src:'assets/img/'+id+'.webp?v=15'},im=new Image();im.onload=()=>{const t=document.createElement('canvas');t.width=t.height=128;const x=t.getContext('2d');x.imageSmoothingQuality='high';const M=Math.max(im.width,im.height);x.drawImage(im,0,0,1,1);const px=x.getImageData(0,0,1,1).data;x.fillStyle=px[3]>200?`rgb(${px[0]},${px[1]},${px[2]})`:'#fff';x.fillRect(0,0,128,128);x.drawImage(im,(128-im.width*128/M)/2,(128-im.height*128/M)/2,im.width*128/M,im.height*128/M);a.im=t;a.ok=true};im.src=a.src})}
 function art(b,x,y,s){const a=ART[b.id];if(!a||!a.ok)return;x=Math.round(x-s/2);y=Math.round(y-s/2);R(x-2,y-2,s+4,s+4,'#140b1f');C.imageSmoothingEnabled=!a.pix;C.drawImage(a.im,x,y,s,s);C.imageSmoothingEnabled=false}
 function pxStar(x,y,c){x=Math.round(x);y=Math.round(y);R(x-3,y-9,6,18,'#140b1f');R(x-9,y-3,18,6,'#140b1f');R(x-6,y-6,12,12,'#140b1f');R(x-1,y-7,2,14,c);R(x-7,y-1,14,2,c);R(x-4,y-4,8,8,c);R(x-1,y-1,2,2,'#fff')}
 
@@ -580,7 +575,7 @@ function buildBG(){
  R(F.x,F.y-10,4,270,'#a8743f');R(F.x,F.y+350,4,F.h-350,'#a8743f');R(F.x+F.w,F.y-10,4,F.h,'#a8743f');
  // district names on the ground
  C.textAlign='center';C.textBaseline='middle';
- [['AVENIDA UM TOQUE',980,505,16],['LAB. DE PUZZLES',450,590,14],['OFICINA',2060,650,12],['LAGO',330,1330,14],['BIBLIOTECA',1700,1790,12],['PASTO',2280,1440,12],['PICO NEVADO',2290,250,14],['PRAÇA DA VACA',1300,1080,12],['MESA DE JOGOS',1700,1170,12]]
+ [['AVENIDA UM TOQUE',980,505,16],['LAB. DE PUZZLES',450,590,14],['LAGO',330,1330,14],['BIBLIOTECA',1700,1790,12],['PASTO',2280,1440,12],['PICO NEVADO',2290,250,14],['PRAÇA DA VACA',1300,1080,12],['MESA DE JOGOS',1700,1170,12]]
   .forEach(([t,x,y,s])=>{t=tr(t);C.font=s+'px '+FONT;C.fillStyle='rgba(20,11,31,.25)';C.fillText(t,x+2,y+2);C.fillStyle='rgba(255,255,255,.6)';C.fillText(t,x,y)});
  // minimap base
  MINI=document.createElement('canvas');MINI.width=180;MINI.height=128;const m=MINI.getContext('2d');m.imageSmoothingEnabled=true;m.drawImage(BG,0,0,180,128);
@@ -699,7 +694,9 @@ function nextToast(){const el=$('#toast');if(!tq.length){tOn=false;return}tOn=tr
 function unlock(id){if(save.ach.includes(id))return;save.ach.push(id);persist();toast(ACH[id][0],ACH[id][1]);sfx.ach()}
 function cleanSave(){const arr=a=>Array.isArray(a)?[...new Set(a)]:[];
  save.disc=arr(save.disc).filter(id=>GAMES.some(g=>g.id===id));save.milk=arr(save.milk).filter(i=>Number.isInteger(i)&&i>=0&&i<BOTTLES.length);save.moo=Number.isFinite(+save.moo)?+save.moo:0;
- save.ach=arr(save.ach).filter(a=>a in ACH&&!(a==='all'&&save.disc.length<GAMES.length)&&!(a==='milkall'&&save.milk.length<BOTTLES.length));persist()}
+ save.ach=arr(save.ach).filter(a=>a in ACH&&!(a==='all'&&save.disc.length<GAMES.length)&&!(a==='milkall'&&save.milk.length<BOTTLES.length));
+ if(save.disc.length===GAMES.length&&!save.ach.includes('all'))save.ach.push('all'); /* jogo removido do site: quem já viu os outros ganha a coroa */
+ persist()}
 cleanSave();
 function hud(){$('#cDisc').textContent=tr('JOGOS ')+save.disc.length+'/'+GAMES.length;$('#cMilk').textContent=tr('LEITE ')+save.milk.length+'/'+BOTTLES.length}
 
@@ -818,7 +815,7 @@ let nextG=null;
 /* ===== list mode ===== */
 loadArt();
 /* abas da lista: jogo de navegador aparece em Celular e em PC */
-const CAT_PC=['pombo','neve-bruta','pongzord','brain-bug','debate-na-porrada','relogio-do-mundo'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_NOCEL=['brain-bug','relogio-do-mundo','tomba','operacao-fauna'];
+const CAT_PC=['pombo','neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_NOCEL=['brain-bug','relogio-do-mundo','tomba','operacao-fauna'];
 const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
