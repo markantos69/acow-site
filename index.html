@@ -373,7 +373,7 @@ const GAMES = [
   pitch:'Uma galinha faminta, uma fazenda cheia de perigo e ovos que valem ouro.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'pombo',t:'Pombo: Caos na Cidade',shape:'house',c:['#b8c0cc','#5c6b7a','#ff9f1c'],cx:1660,by:420,
-  st:'Em desenvolvimento',plat:'iPhone · Web',tags:['Arcade','Humor','Cidades do Brasil'],
+  st:'Em desenvolvimento',plat:'Celular e tablet',tags:['Arcade','Humor','Cidades do Brasil'],
   pitch:'Você é o pombo. A cidade inteira é o alvo, pelas ruas mais famosas do Brasil.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'neve-bruta',t:'Neve Bruta',shape:'igloo',c:['#e8f4ff','#9fd3ff','#ff3d7f'],cx:2300,by:430,
@@ -409,11 +409,11 @@ const GAMES = [
   pitch:'Paródia de luta com personagens fictícios. Escolha seu lado e parta pra porrada.',
   how:'Teclado ou toque.'},
  {id:'costura',t:'Costura',shape:'house',c:['#3a6ea5','#e8364f','#f2b632'],cx:2250,by:780,
-  st:'Em desenvolvimento',plat:'PC e tablet',tags:['Plataforma','Puzzle','PC e tablet'],
+  st:'Em desenvolvimento',plat:'Celular e tablet',tags:['Plataforma','Puzzle','Celular e tablet'],
   pitch:'Um boneco de retalhos atravessando um mundo inteiro feito de pano.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'relogio-do-mundo',t:'Relógio do Mundo',shape:'house',c:['#ffd23f','#1d2b53','#ff8c42'],cx:2250,by:1140,
-  st:'Em breve',plat:'PC e Mac',tags:['Plataforma','Puzzle','PC e Mac'],
+  st:'Em breve',plat:'PC, Mac e tablet',tags:['Plataforma','Puzzle','PC, Mac e tablet'],
   pitch:'Plataforma e quebra-cabeça num mundo que muda com as horas.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'entre-nos',t:'Entre Nós',shape:'house',c:['#fcfaf4','#211f1d','#df5745'],cx:960,by:1240,
@@ -440,7 +440,7 @@ const GAMES_EN={
  'neon-drift':{st:'Ready',tags:['Arcade','Hold','Synthwave'],pitch:'Drift down an endless neon road. A reflex arcade game with a synthwave mood.',how:'Hold and release.'},
  'sky-stack':{st:'Ready',tags:['Arcade','Physics','One tap'],pitch:'Stack blocks all the way to the sky. A one-tap arcade game with real physics.',how:'One tap.'},
  galinha:{tags:['Hybrid-casual','Farm','Humor'],pitch:'A hungry hen, a farm full of danger and eggs worth gold.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
- pombo:{tags:['Arcade','Humor','Brazilian cities'],pitch:'You are the pigeon. The whole city is the target, across Brazil\'s most famous streets.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
+ pombo:{plat:'Phone and tablet',tags:['Arcade','Humor','Brazilian cities'],pitch:'You are the pigeon. The whole city is the target, across Brazil\'s most famous streets.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'neve-bruta':{plat:'Web · keyboard, touch and gamepad',tags:['3D','Battle','PvP'],pitch:'A 3D snowball battle, player versus player.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'brain-bug':{tags:['Platformer','Puzzle','Multiplayer'],pitch:'A platformer that breaks everything other games taught you. Unlearn to win.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'cat-gravity':{tags:['Physics','Puzzle','Casual'],pitch:'Zombie cats, glowing brains and a world that will not stay still.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
@@ -450,8 +450,8 @@ const GAMES_EN={
  'operacao-fauna':{plat:'Board game · 2 to 4 players, 4+',tags:['Physical','Co-op','Family'],pitch:'A co-op board game: the family teams up to save the animals of the Brazilian Cerrado.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'debate-na-porrada':{st:'Ready',plat:'Web · phone in landscape',tags:['Fighting','Parody','Humor'],pitch:'A fighting-game parody with fictional characters. Pick your side and throw down.',how:'Keyboard or touch.'},
  'entre-nos':{plat:'Mobile',tags:['Puzzle','Casual','Minimalist'],pitch:'Two threads, one knot. A gentle puzzle about what lies between us.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
- costura:{plat:'PC and tablet',tags:['Platformer','Puzzle','PC and tablet'],pitch:'A patchwork hero crossing a whole world made of cloth.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
- 'relogio-do-mundo':{st:'Coming soon',plat:'PC and Mac',tags:['Platformer','Puzzle','PC and Mac'],pitch:'A puzzle platformer in a world that changes with the hours.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
+ costura:{plat:'Phone and tablet',tags:['Platformer','Puzzle','Phone and tablet'],pitch:'A patchwork hero crossing a whole world made of cloth.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
+ 'relogio-do-mundo':{st:'Coming soon',plat:'PC, Mac and tablet',tags:['Platformer','Puzzle','PC, Mac and tablet'],pitch:'A puzzle platformer in a world that changes with the hours.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  lumi:{st:'Ready',tags:['Kids','Stories','Games'],pitch:'Animated books and games for kids, in Portuguese and English.',how:'Tap and turn the page.'},
  fecalbov:{st:'Ready',tags:['AgriTech','AI','Not a game'],pitch:'Not a game. It is AI that checks cattle health from fecal samples, for ranchers and vets. Yes: ACOW has a real cow in its portfolio.',how:'Log the sample, the AI analyzes it, the rancher decides.'},
  acow:{st:'Indie studio · Brazil',tags:['Games','One tap','Weird puzzles','Cows'],pitch:'ACOW makes fun for the whole family, on phones and on the table: one-tap games, weird puzzles, board game boxes, cards, a tower that topples and even a real cow app. This site is a game because a normal site would be a waste of a cow.',how:'Walk around the farm and enter the buildings: the yellow arrow points to the next one you have not visited. Collect the 20 milk bottles, play Mini Tomba and stay until nightfall. There is a secret code (hint: it is old).'}};
@@ -824,7 +824,7 @@ let nextG=null;
 /* ===== list mode ===== */
 loadArt();
 /* abas da lista: jogo de navegador aparece em Celular e em PC */
-const CAT_PC=['pombo','neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo','costura'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_NOCEL=['brain-bug','relogio-do-mundo','costura','tomba','operacao-fauna'];
+const CAT_PC=['neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_NOCEL=['brain-bug','relogio-do-mundo','tomba','operacao-fauna'];
 const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
