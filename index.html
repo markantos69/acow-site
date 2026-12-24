@@ -421,7 +421,7 @@ const GAMES = [
   pitch:'Duas linhas, um nó. Um puzzle delicado sobre o que existe entre nós.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'artes-passadas',t:'Artes Passadas',shape:'house',c:['#e9dcc0','#8b1e2d','#d9a93f'],cx:960,by:1580,
-  st:'Em desenvolvimento',plat:'Web · celular e PC',tags:['Puzzle','Arte','História'],
+  st:'Em desenvolvimento',plat:'Celular e tablet',tags:['Puzzle','Arte','História'],
   pitch:'Um museu inteiro para restaurar, da pintura das cavernas à arte moderna.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'lumi',t:'Lumi: Livros Animados + Jogos',shape:'house',c:['#ffe5ec','#ffb703','#8338ec'],cx:1700,by:1680,
@@ -454,7 +454,7 @@ const GAMES_EN={
  'operacao-fauna':{plat:'Board game · 2 to 4 players, 4+',tags:['Physical','Co-op','Family'],pitch:'A co-op board game: the family teams up to save the animals of the Brazilian Cerrado.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'debate-na-porrada':{st:'Ready',plat:'Web · phone in landscape',tags:['Fighting','Parody','Humor'],pitch:'A fighting-game parody with fictional characters. Pick your side and throw down.',how:'Keyboard or touch.'},
  'entre-nos':{plat:'Mobile',tags:['Puzzle','Casual','Minimalist'],pitch:'Two threads, one knot. A gentle puzzle about what lies between us.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
- 'artes-passadas':{plat:'Web · phone and PC',tags:['Puzzle','Art','History'],pitch:'A whole museum to restore, from cave paintings to modern art.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
+ 'artes-passadas':{plat:'Phone and tablet',tags:['Puzzle','Art','History'],pitch:'A whole museum to restore, from cave paintings to modern art.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  costura:{plat:'Phone and tablet',tags:['Platformer','Puzzle','Phone and tablet'],pitch:'A patchwork hero crossing a whole world made of cloth.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'relogio-do-mundo':{st:'Coming soon',plat:'PC, Mac and tablet',tags:['Platformer','Puzzle','PC, Mac and tablet'],pitch:'A puzzle platformer in a world that changes with the hours.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  lumi:{st:'Ready',tags:['Kids','Stories','Games'],pitch:'Animated books and games for kids, in Portuguese and English.',how:'Tap and turn the page.'},
@@ -829,7 +829,7 @@ let nextG=null;
 /* ===== list mode ===== */
 loadArt();
 /* abas da lista: jogo de navegador aparece em Celular e em PC */
-const CAT_PC=['neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo','artes-passadas'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_NOCEL=['brain-bug','relogio-do-mundo','tomba','operacao-fauna'];
+const CAT_PC=['neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_NOCEL=['brain-bug','relogio-do-mundo','tomba','operacao-fauna'];
 const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
