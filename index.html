@@ -765,7 +765,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){e.prev
 /* o rosto da vaquinha da entrada, reaproveitado nos cards */
 const CARA=`<svg viewBox="-140 -150 280 260" aria-hidden="true">${$('.masc .cara').innerHTML}</svg>`;
 // Dedicatória: para trocar ou somar fotos, mexa só em FOTOS_FAMILIA.
-const FOTOS_FAMILIA=[['familia-1',1200,800],['familia-2',1200,800],['familia-3',1200,900],['familia-4',1200,900],['familia-5',1200,900],['familia-6',576,960],['familia-7',900,1200]];
+const FOTOS_FAMILIA=[['familia-1',1200,800],['familia-2',1200,800],['familia-3',1200,900],['familia-4',1200,900],['familia-5',1200,900],['familia-6',576,960],['familia-7',900,1200],['familia-8',1200,675]];
 const FAMILIA=en=>`<div class="head"><div class="em">${CARA}</div><div><h2 id="mTitle">${en?'For my family':'Para a minha família'}</h2><span class="st">${en?'This studio is dedicated to them':'Esta empresa é dedicada a vocês'}</span></div></div>
  ${FOTOS_FAMILIA.map(([f,w,h],i)=>`<img class="fam-foto" src="assets/img/${f}.webp" alt="${en?`Marco's family, photo ${i+1}`:`Família do Marco, foto ${i+1}`}" width="${w}" height="${h}" loading="lazy">`).join('')}
  <p class="info-p">${en?'Everything ACOW makes starts at home. Every game is tested with the people who matter most to me, and it is for them that I keep making more.':'Tudo o que a ACOW faz começa em casa. Cada jogo é testado com as pessoas mais importantes pra mim, e é por elas que eu continuo fazendo mais.'}</p>
