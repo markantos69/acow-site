@@ -85,7 +85,7 @@ html.mob #acts button,html.mob #acts a{font-size:10px;padding:12px}
 .play{background:var(--yel)}
 .btns.info{margin-top:14px;gap:10px}.btns.info button{font-size:10px!important;padding:10px 14px;box-shadow:4px 4px 0 var(--ink)}
 .info-p{font-size:22px;line-height:1.15;margin-bottom:12px}
-.fam-foto{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:10px;margin:4px 0 14px}
+.fam-foto{display:block;width:auto;max-width:100%;max-height:70vh;height:auto;border:3px solid var(--ink);border-radius:10px;margin:4px auto 14px}
 .ct{display:grid;gap:10px}.ct a{font-family:"Press Start 2P";font-size:11px;color:var(--ink);text-decoration:none;background:#fff;border:3px solid var(--ink);padding:12px;box-shadow:4px 4px 0 var(--ink);display:block;word-break:break-all;-webkit-user-select:text;user-select:text}.ct a b{display:block;font-size:9px;color:var(--pink);margin-bottom:6px}.bore{background:#fff;font-size:11px!important}
 .ticker{position:fixed;left:0;right:0;bottom:0;z-index:1;background:var(--ink);color:var(--yel);font-family:"Press Start 2P";font-size:12px;padding:10px 0;white-space:nowrap;overflow:hidden}
 .ticker div{display:inline-block;animation:tick 40s linear infinite;padding-left:100%}
@@ -765,9 +765,9 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){e.prev
 /* o rosto da vaquinha da entrada, reaproveitado nos cards */
 const CARA=`<svg viewBox="-140 -150 280 260" aria-hidden="true">${$('.masc .cara').innerHTML}</svg>`;
 // Dedicatória: para trocar ou somar fotos, mexa só em FOTOS_FAMILIA.
-const FOTOS_FAMILIA=['assets/img/familia-1.webp','assets/img/familia-2.webp'];
+const FOTOS_FAMILIA=[['familia-1',1200,800],['familia-2',1200,800],['familia-3',1200,900],['familia-4',1200,900],['familia-5',1200,900],['familia-6',576,960]];
 const FAMILIA=en=>`<div class="head"><div class="em">${CARA}</div><div><h2 id="mTitle">${en?'For my family':'Para a minha família'}</h2><span class="st">${en?'This studio is dedicated to them':'Esta empresa é dedicada a vocês'}</span></div></div>
- ${FOTOS_FAMILIA.map(f=>`<img class="fam-foto" src="${f}" alt="${en?'Marco\'s family together at a party':'A família do Marco reunida numa festa'}" width="1200" height="800" loading="lazy">`).join('')}
+ ${FOTOS_FAMILIA.map(([f,w,h],i)=>`<img class="fam-foto" src="assets/img/${f}.webp" alt="${en?`Marco's family, photo ${i+1}`:`Família do Marco, foto ${i+1}`}" width="${w}" height="${h}" loading="lazy">`).join('')}
  <p class="info-p">${en?'Everything ACOW makes starts at home. Every game is tested with the people who matter most to me, and it is for them that I keep making more.':'Tudo o que a ACOW faz começa em casa. Cada jogo é testado com as pessoas mais importantes pra mim, e é por elas que eu continuo fazendo mais.'}</p>
  <p class="info-p">${en?'Sadly there is no photo with the whole family, but I dedicate all of this to my beloved family.':'Infelizmente não tem foto com a família toda, mas dedico isso à minha amada família.'}</p>
  <p class="info-p">${en?'Thank you for being with me. This studio is yours.':'Obrigado por estarem comigo. Esta empresa é de vocês.'}</p>
