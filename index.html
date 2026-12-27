@@ -192,6 +192,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cya)!important;outl
 .star{position:fixed;pointer-events:none}
 .kick{position:relative;font-weight:700;font-size:clamp(14px,2.4vw,20px);letter-spacing:.35em!important;color:var(--yel)}
 .hello{position:relative;font-size:clamp(28px,5.5vw,52px);line-height:1;margin-top:6px}.lg{display:block;height:auto}.hello .lg{width:min(80vw,520px,60vh);margin:8px auto 0}
+#zulo{position:fixed;left:0;top:0;width:60px;height:60px;z-index:50;pointer-events:none}#zulo .az{transform-box:fill-box;transform-origin:50% 100%;animation:zbat .06s linear infinite alternate}#zulo.pousado .az{animation:none}@keyframes zbat{to{transform:scaleY(.3)}}
 .masc{position:relative;height:min(22vh,300px);margin-top:10px;overflow:visible;animation:vq-flutua 4.6s ease-in-out infinite alternate}
 /* a vaquinha mexe como no Lumi: flutua, acena e balança as pernas */
 svg.masc.voa{position:fixed;left:0;top:0;margin:0;z-index:3;animation:none;cursor:pointer;touch-action:none}
@@ -942,12 +943,13 @@ function updZulo(dt){const z=ZULO;if(Math.hypot(z.x-P.x,z.y-P.y)>300){z.x=P.x;z.
  z.x+=(ax-z.x)*k;z.y+=(ay-z.y)*k;
  if(z.t<=0&&!P.moving&&!P.lift){z.pouso=ZPOUSOS[Math.floor(Math.random()*ZPOUSOS.length)];z.t=1.5+Math.random()*2.5;z.x=P.x+z.pouso[0]*(P.dir||1);z.y=P.y+z.pouso[1];
   parts.push({x:z.x,y:z.y-14,vx:0,vy:-30,life:.9,max:.9,txt:z.n++?'bzz':'ZULO',c:'#fff'})}}
-function drawZulo(z=ZULO){const x=Math.round(z.x),y=Math.round(z.y),bate=!z.pouso&&Math.floor(T*30)%2,q=(a,b,w,h,c)=>R(x+a*3,y+b*3,w*3,h*3,c),asa='rgba(220,235,255,.75)';
- if(z.borda){q(-5,-4,10,8,z.borda);q(2,-3,5,6,z.borda)}q(-4,-3,8,6,'#111');q(3,-2,3,4,'#111');q(4,-2,1,1,'#e8364f');q(4,1,1,1,'#e8364f');q(-3,3,1,2,'#111');q(1,3,1,2,'#111');q(-2,-2,2,1,'#3a3a3a');
+function drawZulo(){const z=ZULO,x=Math.round(z.x),y=Math.round(z.y),bate=!z.pouso&&Math.floor(T*30)%2,q=(a,b,w,h,c)=>R(x+a*3,y+b*3,w*3,h*3,c),asa='rgba(220,235,255,.75)';
+ q(-4,-3,8,6,'#111');q(3,-2,3,4,'#111');q(4,-2,1,1,'#e8364f');q(4,1,1,1,'#e8364f');q(-3,3,1,2,'#111');q(1,3,1,2,'#111');q(-2,-2,2,1,'#3a3a3a');
  if(bate){q(-4,-8,5,4,asa);q(0,-9,4,5,asa)}else{q(-6,-5,6,3,asa);q(-2,-6,5,3,asa)}}
 // Zulo fora do mapa (tela inicial e lista): voa por cima da página e pousa na cara da vaca ou no botão "voltar a ser vaca".
-const zcv=document.createElement('canvas');zcv.width=zcv.height=60;zcv.setAttribute('aria-hidden','true');zcv.style.cssText='position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:none';document.body.appendChild(zcv);
-const zc=zcv.getContext('2d'),ZD={x:innerWidth/2,y:innerHeight/3,pouso:null,t:3};
+// fora do mapa ele é desenho (estilo da vaca mascote), não pixel art
+document.body.insertAdjacentHTML('beforeend',`<svg id="zulo" viewBox="-30 -30 60 60" aria-hidden="true" style="display:none"><g stroke="#101014" stroke-width="2"><g class="az"><ellipse cx="-6" cy="-14" rx="8" ry="13" fill="rgba(220,240,255,.7)" transform="rotate(-25 -6 -14)"/></g><g class="az"><ellipse cx="6" cy="-15" rx="8" ry="13" fill="rgba(220,240,255,.7)" transform="rotate(20 6 -15)"/></g></g><path d="M-8,10 L-12,19 M0,12 L-1,21 M8,10 L11,19" stroke="#101014" stroke-width="2.5" stroke-linecap="round"/><g stroke="#f3ead7" stroke-width="2.5"><ellipse cx="-3" cy="2" rx="15" ry="11" fill="#101014"/><circle cx="13" cy="0" r="9" fill="#101014"/></g><ellipse cx="-7" cy="-3" rx="6" ry="3" fill="#3a3a48"/><circle cx="15" cy="-5" r="5" fill="#e8364f"/><circle cx="19" cy="3" r="4.5" fill="#e8364f"/><circle cx="16.5" cy="-6.5" r="1.6" fill="#fff"/><circle cx="20.3" cy="1.6" r="1.4" fill="#fff"/></svg>`);
+const zcv=$('#zulo'),ZD={x:innerWidth/2,y:innerHeight/3,pouso:null,t:3};
 function updZuloDom(dt){const alvo=reduce?null:!$('#intro').classList.contains('hide')?[...document.querySelectorAll('.masc .cara')].reverse().find(e=>e.getBoundingClientRect().width):!$('#list').classList.contains('hide')?$('#lBack'):null;
  if(!alvo){zcv.style.display='none';return}
  const r=alvo.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,z=ZD;z.t-=dt;
@@ -955,7 +957,7 @@ function updZuloDom(dt){const alvo=reduce?null:!$('#intro').classList.contains('
  else{const a=T*2.3,ax=cx+Math.cos(a)*(r.width/2+60)+Math.sin(T*7.3)*20,ay=cy+Math.sin(a*1.6)*(r.height/2+40),k=Math.min(1,dt*3);z.x+=(ax-z.x)*k;z.y+=(ay-z.y)*k;
   if(z.t<=0){z.pouso=[Math.random()*.6-.3,Math.random()*.5-.4];z.t=1.5+Math.random()*2.5}}
  zcv.style.display='';zcv.style.transform=`translate(${Math.round(z.x-30)}px,${Math.round(z.y-34)}px)`;
- zc.clearRect(0,0,60,60);C=zc;drawZulo({x:30,y:34,pouso:z.pouso,borda:'#f3ead7'});C=ctx}
+ zcv.classList.toggle('pousado',!!z.pouso)}
 function update(dt){T+=dt;
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.heart)p.vy+=200*dt;if(p.life<=0)parts.splice(i,1)}
  if(paused)return;
