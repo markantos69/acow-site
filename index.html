@@ -303,7 +303,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
     <button class="play" id="bPlay">SER A VACA</button>
     <button class="bore" id="bBore">só quero a lista</button>
   </div>
-  <div class="btns info"><button class="bore" data-info="sobre">SOBRE A ACOW</button><button class="bore" data-info="contato">CONTATO</button><button class="bore" data-info="familia">FAMÍLIA</button><button class="bore" data-lang>ENGLISH</button></div>
+  <div class="btns info"><button class="bore" data-info="sobre">SOBRE A ACOW</button><button class="bore" data-info="contato">CONTATO</button><button class="bore" data-lang>ENGLISH</button></div>
   <div class="ticker"><div id="tk2"></div></div>
 </div>
 
@@ -322,7 +322,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
     <p class="sub">MODO LISTA: ATIVADO!!!</p>
     <div id="lTabs"><button data-cat="celular">CELULAR</button><button data-cat="pc">PC</button><button data-cat="fisico">FÍSICO</button></div>
     <div class="grid" id="lGrid" role="list"></div>
-    <footer>ACOW · estúdio indie brasileiro · <a href="#" data-info="sobre">Sobre a ACOW</a> · <a href="#" data-info="contato">Contato</a> · <a href="#" data-info="familia">Família</a> · <a href="#" data-lang>English</a></footer>
+    <footer>ACOW · estúdio indie brasileiro · <a href="#" data-info="sobre">Sobre a ACOW</a> · <a href="#" data-info="contato">Contato</a> · <a href="#" data-lang>English</a></footer>
   </div>
 </div>
 
@@ -755,16 +755,16 @@ function step(d){const i=(curIdx+d+GAMES.length)%GAMES.length;openPlace(GAMES[i]
 if(LANG==='en'){document.title=tr('ACOW — estúdio de jogos (você é a vaca)');
  [['#cDisc','GAMES 0/0'],['#cMilk','MILK 0/0'],['#bSound','SOUND'],['#bList','BORING MODE'],['#hint','ARROWS/WASD move · <b>E</b> enter<br><b>M</b> moo · click the ground to walk'],['#bAct','ENTER'],['#bMoo','MOO!'],
   ['#intro .tag','<b>INDIE STUDIO · BRAZIL</b>Play on our farm. <u>You are the cow.</u><span class="mais"> Every building is one of our games: visit them all, collect the milk and try to find the secret code.</span>'],
-  ['.hello','Hi, we are<img class="lg" src="assets/img/acow-logo.webp?v=4" alt="ACOW" width="900" height="291">'],['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],['#intro [data-info=familia]','FAMILY'],
+  ['.hello','Hi, we are<img class="lg" src="assets/img/acow-logo.webp?v=4" alt="ACOW" width="900" height="291">'],['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
   ['#lBack','BACK TO BEING A COW'],['#list h1','ACOW Games'],['#lTabs [data-cat=celular]','MOBILE'],['#lTabs [data-cat=fisico]','PHYSICAL'],['#list .sub','LIST MODE: ON!!!'],
-  ['#list footer','ACOW · Brazilian indie studio · <a href="#" data-info="sobre">About ACOW</a> · <a href="#" data-info="contato">Contact</a> · <a href="#" data-info="familia">Family</a> · <a href="#" data-lang>Português</a>']].forEach(([q,h])=>{const e=$(q);if(e)e.innerHTML=h})}
+  ['#list footer','ACOW · Brazilian indie studio · <a href="#" data-info="sobre">About ACOW</a> · <a href="#" data-info="contato">Contact</a> · <a href="#" data-lang>Português</a>']].forEach(([q,h])=>{const e=$(q);if(e)e.innerHTML=h})}
 document.querySelectorAll('[data-lang]').forEach(b=>{if(b.closest('#hud'))b.textContent=LANG==='en'?'PT':'EN';else if(b.closest('#intro'))b.textContent=LANG==='en'?'PORTUGUÊS':'ENGLISH'});
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){e.preventDefault();try{localStorage.setItem('acow-lang',LANG==='en'?'pt':'en')}catch(x){}location.reload()}});
 
 /* Sobre e Contato: mesma ficha dos jogos, com conteúdo próprio */
 /* o rosto da vaquinha da entrada, reaproveitado nos cards */
 const CARA=`<svg viewBox="-140 -150 280 260" aria-hidden="true">${$('.masc .cara').innerHTML}</svg>`;
-// Dedicatória: para trocar ou somar fotos, mexa só em FOTOS_FAMILIA.
+// Dedicatória (sem botão por enquanto, a pedido do usuário; para voltar, recoloque data-info="familia" na tela inicial e no rodapé).
 const FOTOS_FAMILIA=[['familia-1',1200,800],['familia-2',1200,800],['familia-3',1200,900],['familia-4',1200,900],['familia-5',1200,900],['familia-6',576,960],['familia-7',900,1200],['familia-8',1200,675],['familia-9',853,1280],['familia-10',900,1200],['familia-11',900,1200]];
 const FAMILIA=en=>`<div class="head"><div class="em">${CARA}</div><div><h2 id="mTitle">${en?'For my family':'Para a minha família'}</h2><span class="st">${en?'This studio is dedicated to them':'Esta empresa é dedicada a vocês'}</span></div></div>
  ${FOTOS_FAMILIA.map(([f,w,h],i)=>`<img class="fam-foto" src="assets/img/${f}.webp" alt="${en?`Marco's family, photo ${i+1}`:`Família do Marco, foto ${i+1}`}" width="${w}" height="${h}" loading="lazy">`).join('')}
@@ -901,7 +901,7 @@ $('#bMoo').onclick=()=>moo();
 $('#bAct').onclick=()=>{if(near)openPlace(near)};
 
 /* ===== actions ===== */
-function moo(){if(paused||ufo)return;mooSnd(.95+Math.random()*.15);P.bub={txt:(LANG==='en'?['MOOO!','MOOOOO!','MOO.','MOO?']:['MUUU!','MUUUUU!','MU.','MOOO!'])[save.moo%4],life:1.4};save.moo++;persist();if(save.moo>=10)unlock('moo10');
+function moo(){if(paused||ufo)return;mooSnd(.95+Math.random()*.15);zuloVoa();P.bub={txt:(LANG==='en'?['MOOO!','MOOOOO!','MOO.','MOO?']:['MUUU!','MUUUUU!','MU.','MOOO!'])[save.moo%4],life:1.4};save.moo++;persist();if(save.moo>=10)unlock('moo10');
  COWS.forEach((c,i)=>{const d=Math.hypot(c.x-P.x,c.y-P.y);if(d<420)setTimeout(()=>{if(paused)return;c.bub={txt:tr(Math.random()<.6?'muu?':'MUU!'),life:1.3};mooSnd(1.25+Math.random()*.3,.08)},400+i*180+d)})}
 function startUfo(){if(ufo||paused)return;$('#bDemo').classList.add('hide');P.target=null;P.pending=null;ufo={ph:0,t:0,x:P.x-300,y:P.y-420};sfx.ufo()}
 const KON=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];let kpos=0;
@@ -932,10 +932,24 @@ $('#mini').addEventListener('pointerdown',e=>{if(paused||ufo)return;const r=e.ta
 document.addEventListener('visibilitychange',()=>{document.title=tr(document.hidden?'volta aqui, muuu':'ACOW — estúdio de jogos (você é a vaca)')});
 
 /* ===== update ===== */
+/* Zulo: moscão preto que vive incomodando a vaca. Voa em volta, pousa nela e foge quando ela anda ou muge. */
+const ZULO={x:0,y:0,pouso:null,t:3,n:0};
+const ZPOUSOS=[[-18,-45],[0,-46],[15,-45],[33,-57],[-30,-30]]; // lombo, costas, cabeça e anca, em px da vaca olhando pra direita
+function zuloVoa(){ZULO.pouso=null;ZULO.t=2.5+Math.random()*3}
+function updZulo(dt){const z=ZULO;if(Math.hypot(z.x-P.x,z.y-P.y)>300){z.x=P.x;z.y=P.y-60}z.t-=dt;
+ if(z.pouso){z.x=P.x+z.pouso[0]*(P.dir||1);z.y=P.y-(P.lift||0)+z.pouso[1];if(z.t<=0||P.moving&&Math.random()<dt*2)zuloVoa();return}
+ const a=T*3.1,ax=P.x+Math.cos(a)*42+Math.sin(T*7.3)*14,ay=P.y-(P.lift||0)-52+Math.sin(a*1.6)*22,k=Math.min(1,dt*4);
+ z.x+=(ax-z.x)*k;z.y+=(ay-z.y)*k;
+ if(z.t<=0&&!P.moving&&!P.lift){z.pouso=ZPOUSOS[Math.floor(Math.random()*ZPOUSOS.length)];z.t=1.5+Math.random()*2.5;z.x=P.x+z.pouso[0]*(P.dir||1);z.y=P.y+z.pouso[1];
+  parts.push({x:z.x,y:z.y-14,vx:0,vy:-30,life:.9,max:.9,txt:z.n++?'bzz':'ZULO',c:'#fff'})}}
+function drawZulo(){const z=ZULO,x=Math.round(z.x),y=Math.round(z.y),bate=!z.pouso&&Math.floor(T*30)%2,q=(a,b,w,h,c)=>R(x+a*2,y+b*2,w*2,h*2,c),asa='rgba(220,235,255,.75)';
+ q(-4,-3,8,6,'#111');q(3,-2,3,4,'#111');q(4,-2,1,1,'#e8364f');q(4,1,1,1,'#e8364f');q(-3,3,1,2,'#111');q(1,3,1,2,'#111');q(-2,-2,2,1,'#3a3a3a');
+ if(bate){q(-4,-8,5,4,asa);q(0,-9,4,5,asa)}else{q(-6,-5,6,3,asa);q(-2,-6,5,3,asa)}}
 function update(dt){T+=dt;
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.heart)p.vy+=200*dt;if(p.life<=0)parts.splice(i,1)}
  if(paused)return;
  P.t+=dt;
+ if(!P.hidden)updZulo(dt);
  if(ufo){updUfo(dt);return}
  let vx=0,vy=0;
  if(keys.arrowleft||keys.a)vx-=1;if(keys.arrowright||keys.d)vx+=1;if(keys.arrowup||keys.w)vy-=1;if(keys.arrowdown||keys.s)vy+=1;
@@ -985,7 +999,7 @@ function render(){
  TREES.forEach(t=>{if(t.x>cx-60&&t.x<cx+VW+60&&t.y>cy-20&&t.y<cy+VH+80)dr.push([t.y,()=>drawTree(t)])});
  BOTTLES.forEach(b=>{if(!save.milk.includes(b.i))dr.push([b.y,()=>drawBottle(b,T)])});
  COWS.forEach(c=>dr.push([c.y,()=>{drawCow(c.x,c.y,{dir:c.dir,t:c.t,moving:c.moving,spot:c.spot,s:.85});if(c.bub)bubble(c.bub.txt,c.x,c.y-52)}]));
- if(!P.hidden){const rb=save.ach.includes('milkall');dr.push([P.y+.5,()=>drawCow(P.x,P.y,{dir:P.dir,t:P.t,moving:P.moving,lift:P.lift,body:rb?`hsl(${(T*120)%360},90%,72%)`:'#fff',crown:save.ach.includes('all'),antenna:save.ach.includes('ufo')})])}
+ if(!P.hidden){const rb=save.ach.includes('milkall');dr.push([P.y+.5,()=>{drawCow(P.x,P.y,{dir:P.dir,t:P.t,moving:P.moving,lift:P.lift,body:rb?`hsl(${(T*120)%360},90%,72%)`:'#fff',crown:save.ach.includes('all'),antenna:save.ach.includes('ufo')});drawZulo()}])}
  dr.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
  for(const p of parts){const a=Math.max(0,p.life/p.max);ctx.globalAlpha=a;
   if(p.ring){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.y,18*(1.2-a),8*(1.2-a),0,0,7);ctx.stroke()}
