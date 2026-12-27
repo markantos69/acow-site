@@ -167,7 +167,7 @@ html.mob .li .e{width:66px;height:66px}
 .li .tags{margin:8px 0}.li .tags span{font-size:7px;padding:4px 5px}
 .li p{font-size:19px;line-height:1.15}
 .li .links{margin-top:10px}
-.boxp{display:block;width:100%;border:3px solid var(--ink);margin-top:6px}
+.boxp{display:block;width:100%;margin-top:6px}
 #list footer{margin-top:32px;color:#fff;font-family:"Press Start 2P";font-size:9px;line-height:2}
 #list footer a{color:var(--yel)}
 </style>
@@ -468,7 +468,7 @@ if(LANG==='en'){[...GAMES,ABOUT].forEach(g=>{if(g.st==='Em desenvolvimento')g.st
  for(const g of GAMES){if(g.plat==='Celular')g.plat='Mobile'}}
 
 /* arte: REAL = imagem real do jogo em assets/img/<id>.webp · PIX = pixel art própria (16x16) · VIDEO = trailer em assets/video/<id>.mp4 */
-const BOX={matchup:'assets/img/matchup-caixa.webp'},BOXIM={};
+const BOX={matchup:'assets/img/matchup-caixa.webp?v=2'},BOXIM={};
 const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov','entre-nos','relogio-do-mundo','costura','artes-passadas'];
 const VIDEO={'neve-bruta':'','acow':''};
 const PIX={
@@ -602,7 +602,8 @@ function buildBG(){
 /* ===== sprites ===== */
 function label(txt,x,y,max){C.font='8px '+FONT;let w=C.measureText(txt).width,f=8;if(max&&w>max){f=Math.max(6,Math.floor(8*max/w));C.font=f+'px '+FONT;w=C.measureText(txt).width}
  R(x-w/2-5,y,w+10,f+7,'#1b1020');R(x-w/2-5,y+f+7,w+10,2,'rgba(0,0,0,.3)');C.fillStyle='#fff';C.textAlign='center';C.textBaseline='top';C.fillText(txt,Math.round(x),Math.round(y+4))}
-function gameBox(im,x,by){const w=60,h=45,d=8,y=by-h-2;R(x+4,by-3,w+d,5,'rgba(0,0,0,.25)');R(x+w,y-d+2,d,h,'#1d3f8f');R(x+d-2,y-d,w,d,'#5b8fe0');R(x-2,y-2,w+4,h+4,'#140b1f');C.imageSmoothingEnabled=true;C.drawImage(im,x,y,w,h);C.imageSmoothingEnabled=false}
+// a imagem já é a caixa em 3D (fundo transparente): só a sombra e a foto
+function gameBox(im,x,by){const w=68,h=Math.round(w*im.height/im.width),y=by-h;R(x+4,by-3,w-6,5,'rgba(0,0,0,.25)');C.imageSmoothingEnabled=true;C.drawImage(im,x,y,w,h);C.imageSmoothingEnabled=false}
 function door(x,y,w,h,c,lit){R(x-w/2,y-h,w,h,c);R(x-w/2+3,y-h+3,w-6,h-3,lit?'#ffe27a':'#2a1608');R(x+w/2-9,y-h/2,3,3,'#ffd23f')}
 function win(x,y,w,h,c){R(x,y,w,h,'#2a1608');R(x+3,y+3,w-6,h-6,c);R(x+w/2-1,y,2,h,'#2a1608');R(x,y+h/2-1,w,2,'#2a1608')}
 function stepRoof(cx,top,bot,w,c){const n=6,rh=(bot-top)/n;for(let i=0;i<n;i++){const rw=w*(i+1)/n;R(cx-rw/2,top+i*rh,rw,rh+1,i%2?c:shade(c,14))}R(cx-w/2,bot-3,w,3,shade(c,-30))}
