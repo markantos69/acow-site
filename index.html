@@ -319,7 +319,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
 <div id="list" class="hide">
   <div class="verniz" aria-hidden="true"><i></i></div>
   <div class="wrap">
-    <button class="back" id="lBack">VOLTAR A SER VACA</button>
+    <button class="back" id="lBack">VOLTAR AO MENU</button>
     <h1>Jogos da ACOW</h1>
     <p class="sub">MODO LISTA: ATIVADO!!!</p>
     <div id="lTabs"><button data-cat="celular">CELULAR</button><button data-cat="pc">PC</button><button data-cat="fisico">FÍSICO</button></div>
@@ -759,7 +759,7 @@ if(LANG==='en'){document.title=tr('ACOW — estúdio de jogos (você é a vaca)'
  [['#cDisc','GAMES 0/0'],['#cMilk','MILK 0/0'],['#bSound','SOUND'],['#bList','BORING MODE'],['#hint','ARROWS/WASD move · <b>E</b> enter<br><b>M</b> moo · click the ground to walk'],['#bAct','ENTER'],['#bMoo','MOO!'],
   ['#intro .tag','<b>INDIE STUDIO · BRAZIL</b>Play on our farm. <u>You are the cow.</u><span class="mais"> Every building is one of our games: visit them all, collect the milk and try to find the secret code.</span>'],
   ['.hello','Hi, we are<img class="lg" src="assets/img/acow-logo.webp?v=4" alt="ACOW" width="900" height="291">'],['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
-  ['#lBack','BACK TO BEING A COW'],['#list h1','ACOW Games'],['#lTabs [data-cat=celular]','MOBILE'],['#lTabs [data-cat=fisico]','PHYSICAL'],['#list .sub','LIST MODE: ON!!!'],
+  ['#lBack','BACK TO MENU'],['#list h1','ACOW Games'],['#lTabs [data-cat=celular]','MOBILE'],['#lTabs [data-cat=fisico]','PHYSICAL'],['#list .sub','LIST MODE: ON!!!'],
   ['#list footer','ACOW · Brazilian indie studio · <a href="#" data-info="sobre">About ACOW</a> · <a href="#" data-info="contato">Contact</a> · <a href="#" data-lang>Português</a>']].forEach(([q,h])=>{const e=$(q);if(e)e.innerHTML=h})}
 document.querySelectorAll('[data-lang]').forEach(b=>{if(b.closest('#hud'))b.textContent=LANG==='en'?'PT':'EN';else if(b.closest('#intro'))b.textContent=LANG==='en'?'PORTUGUÊS':'ENGLISH'});
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){e.preventDefault();try{localStorage.setItem('acow-lang',LANG==='en'?'pt':'en')}catch(x){}location.reload()}});
@@ -856,7 +856,7 @@ $('#bList').onclick=()=>{showList();unlock('chato')};$('#bBore').onclick=()=>{ac
 /* link direto: .../#neon-drift abre a ficha do jogo por cima da lista; nome desconhecido não faz nada */
 function openHash(){const g=GAMES.find(g=>'#'+g.id===location.hash);if(g){showList();setTab(catOf(g)[0]);openPlace(g)}}
 addEventListener('hashchange',openHash);openHash();
-$('#lBack').onclick=()=>{$('#list').classList.add('hide');startGame()};
+$('#lBack').onclick=()=>{$('#list').classList.add('hide');$('#intro').classList.remove('hide')};
 
 /* ===== intro ===== */
 const tick=GAMES.map(g=>g.t.toUpperCase()).join('  +  ')+'  +  ';
@@ -948,7 +948,7 @@ function updZulo(dt){const z=ZULO;if(Math.hypot(z.x-P.x,z.y-P.y)>300){z.x=P.x;z.
 function drawZulo(){const z=ZULO,x=Math.round(z.x),y=Math.round(z.y),bate=!z.pouso&&Math.floor(T*30)%2,q=(a,b,w,h,c)=>R(x+a*3,y+b*3,w*3,h*3,c),asa='rgba(220,235,255,.75)';
  q(-4,-3,8,6,'#111');q(3,-2,3,4,'#111');q(4,-2,1,1,'#e8364f');q(4,1,1,1,'#e8364f');q(-3,3,1,2,'#111');q(1,3,1,2,'#111');q(-2,-2,2,1,'#3a3a3a');
  if(bate){q(-4,-8,5,4,asa);q(0,-9,4,5,asa)}else{q(-6,-5,6,3,asa);q(-2,-6,5,3,asa)}}
-// Zulo fora do mapa (tela inicial e lista): voa por cima da página e pousa na cara da vaca ou no botão "voltar a ser vaca".
+// Zulo fora do mapa (tela inicial e lista): voa por cima da página e pousa na cara da vaca ou no botão "voltar ao menu".
 // fora do mapa ele é desenho (estilo da vaca mascote), não pixel art
 document.body.insertAdjacentHTML('beforeend',`<svg id="zulo" viewBox="-30 -30 60 60" aria-hidden="true" style="display:none"><g stroke="#101014" stroke-width="2"><g class="az"><ellipse cx="-6" cy="-14" rx="8" ry="13" fill="rgba(220,240,255,.7)" transform="rotate(-25 -6 -14)"/></g><g class="az"><ellipse cx="6" cy="-15" rx="8" ry="13" fill="rgba(220,240,255,.7)" transform="rotate(20 6 -15)"/></g></g><path d="M-8,10 L-12,19 M0,12 L-1,21 M8,10 L11,19" stroke="#101014" stroke-width="2.5" stroke-linecap="round"/><g stroke="#f3ead7" stroke-width="2.5"><ellipse cx="-3" cy="2" rx="15" ry="11" fill="#101014"/><circle cx="13" cy="0" r="9" fill="#101014"/></g><ellipse cx="-7" cy="-3" rx="6" ry="3" fill="#3a3a48"/><circle cx="15" cy="-5" r="5" fill="#e8364f"/><circle cx="19" cy="3" r="4.5" fill="#e8364f"/><circle cx="16.5" cy="-6.5" r="1.6" fill="#fff"/><circle cx="20.3" cy="1.6" r="1.4" fill="#fff"/></svg>`);
 const zcv=$('#zulo'),ZD={x:innerWidth/2,y:innerHeight/3,pouso:null,t:3};
