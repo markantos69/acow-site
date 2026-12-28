@@ -424,6 +424,10 @@ const GAMES = [
   st:'Em breve',plat:'PC, Mac e tablet',tags:['Plataforma','Puzzle','PC, Mac e tablet'],
   pitch:'Plataforma e quebra-cabeça num mundo que muda com as horas.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
+ {id:'rei-do-morro',t:'Rei do Morro',shape:'house',c:['#f3ead7','#e8364f','#f6c744'],cx:2250,by:1420,
+  st:'Em desenvolvimento',plat:'PC e tablet',tags:['Ação','Multiplayer','PC e tablet'],
+  pitch:'Uma guerra de tinta pela coroa do morro.',
+  how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
  {id:'entre-nos',t:'Entre Nós',shape:'house',c:['#fcfaf4','#211f1d','#df5745'],cx:960,by:1240,
   st:'Em desenvolvimento',plat:'Celular',tags:['Puzzle','Casual','Minimalista'],
   pitch:'Duas linhas, um nó. Um puzzle delicado sobre o que existe entre nós.',
@@ -465,6 +469,7 @@ const GAMES_EN={
  tomba:{plat:'Physical game · Giant (floor) and Tabletop',tags:['Physical','Balance','2 to 4 players','6+'],pitch:'Stack without knocking it over. A colorful tower that sways and lots of family laughs.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'operacao-fauna':{plat:'Board game · 2 to 4 players, 4+',tags:['Physical','Co-op','Family'],pitch:'A co-op board game: the family teams up to save the animals of the Brazilian Cerrado.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'debate-na-porrada':{st:'Ready',plat:'Web · phone in landscape',tags:['Fighting','Parody','Humor'],pitch:'A fighting-game parody with fictional characters. Pick your side and throw down.',how:'Keyboard or touch.'},
+ 'rei-do-morro':{plat:'PC and tablet',tags:['Action','Multiplayer','PC and tablet'],pitch:'A paint war for the crown of the hill.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'entre-nos':{plat:'Mobile',tags:['Puzzle','Casual','Minimalist'],pitch:'Two threads, one knot. A gentle puzzle about what lies between us.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'artes-passadas':{plat:'Phone and tablet',tags:['Puzzle','Art','History'],pitch:'A whole museum to restore, from cave paintings to modern art.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  costura:{plat:'Phone and tablet',tags:['Platformer','Puzzle','Phone and tablet'],pitch:'A patchwork hero crossing a whole world made of cloth.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
@@ -479,7 +484,7 @@ if(LANG==='en'){[...GAMES,ABOUT].forEach(g=>{if(g.st==='Em desenvolvimento')g.st
 
 /* arte: REAL = imagem real do jogo em assets/img/<id>.webp · PIX = pixel art própria (16x16) · VIDEO = trailer em assets/video/<id>.mp4 */
 const BOX={matchup:'assets/img/matchup-caixa.webp?v=2'},BOXIM={};
-const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov','entre-nos','relogio-do-mundo','costura','artes-passadas','mare'];
+const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov','entre-nos','relogio-do-mundo','costura','artes-passadas','mare','rei-do-morro'];
 const VIDEO={'neve-bruta':'','acow':''};
 const PIX={
  'debate-na-porrada':['#ffd23f',{r:'#e2382f',d:'#a51e17',w:'#fff7e6',k:'#120a24'},['................','....kkkkkk......','...krrrrrrk.....','..krrrrrrrrkk...','.krrwrrrrrrrrk..','.krrwrrrrrrrrrk.','.krrrrrrrrrrrrk.','.krrrrrrrrrrrdk.','.krrrrrrrrrrddk.','..krrrrrrrrddk..','...krrrrrrddk...','...kwwwwwwwk....','...kwwwwwwwk....','...krrrrrrrk....','....kkkkkkk.....','................']],
@@ -858,7 +863,7 @@ let nextG=null;
 /* ===== list mode ===== */
 loadArt();
 /* abas da lista: jogo de navegador aparece em Celular e em PC */
-const CAT_PC=['neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_NOCEL=['brain-bug','relogio-do-mundo','tomba','operacao-fauna'];
+const CAT_PC=['neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo','rei-do-morro'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_NOCEL=['brain-bug','relogio-do-mundo','rei-do-morro','tomba','operacao-fauna'];
 const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
