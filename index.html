@@ -354,7 +354,7 @@ const INSTAGRAM = 'acow.games', SITE = 'acowgames.com';
 /* idioma: português pra quem está com o aparelho em português, inglês pro resto; o botão PT/EN salva a escolha */
 const LANG=(()=>{try{const l=localStorage.getItem('acow-lang');if(l==='pt'||l==='en')return l}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'en'})();
 document.documentElement.lang=LANG==='en'?'en':'pt-BR';
-const EN={'Celular':'Mobile','Navegador':'Browser','Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
+const EN={'A IA AJUDOU EM':'AI HELPED WITH','A IA ajudou em:':'AI helped with:','Celular':'Mobile','Navegador':'Browser','Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
@@ -372,7 +372,7 @@ const GAMES = [
   st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773',play:'https://play.google.com/store/apps/details?id=com.marcosovernigo.neondrift',tags:['Arcade','Segure','Synthwave'],
   pitch:'Derrape por uma estrada neon infinita. Arcade de reflexo com clima synthwave.',
   how:'Segure e solte.'},
- {id:'sky-stack',t:'Sky Stack',shape:'stack',c:['#ffd23f','#ff8c42','#3d5afe'],cx:940,by:420,
+ {id:'sky-stack',t:'Sky Stack',ia:'programação, lógica e brainstorm',shape:'stack',c:['#ffd23f','#ff8c42','#3d5afe'],cx:940,by:420,
   st:'Pronto',plat:'iPhone · Android',store:'https://apps.apple.com/br/app/sky-stack/id6836867023',play:'https://play.google.com/store/apps/details?id=com.marcosovernigo.skystack',tags:['Arcade','Física','Um toque'],
   pitch:'Empilhe blocos até o céu. Arcade de um toque com física de verdade.',
   how:'Um toque.'},
@@ -412,7 +412,7 @@ const GAMES = [
   st:'Em desenvolvimento',plat:'Tabuleiro · 2 a 4 jogadores, 4+',tags:['Físico','Cooperativo','Família'],
   pitch:'Um jogo de tabuleiro cooperativo: a família se une pra salvar os animais do Cerrado.',
   how:'Em breve. Siga @acow.games no Instagram pra ver primeiro.'},
- {id:'debate-na-porrada',demo:'https://amazing-travesseiro-f30efc.netlify.app',t:'Debate na Porrada',shape:'arcade',c:['#3a2f63','#e2382f','#1f9d55'],cx:960,by:900,
+ {id:'debate-na-porrada',ia:'programação, arte e efeitos',demo:'https://amazing-travesseiro-f30efc.netlify.app',t:'Debate na Porrada',shape:'arcade',c:['#3a2f63','#e2382f','#1f9d55'],cx:960,by:900,
   st:'Pronto',plat:'Web · celular na horizontal',tags:['Luta','Paródia','Humor'],
   pitch:'Paródia de luta com personagens fictícios. Escolha seu lado e parta pra porrada.',
   how:'Teclado ou toque.'},
@@ -458,7 +458,7 @@ const ABOUT = {id:'acow',t:'ACOW',c:['#f2c14e','#c8902a','#ff3d7f'],
 const GAMES_EN={
  'orbit-hop':{st:'Ready',tags:['Arcade','One tap','Space'],pitch:'Hop from planet to planet as you spin in orbit. A one-tap arcade game in space.',how:'One tap.'},
  'neon-drift':{st:'Ready',tags:['Arcade','Hold','Synthwave'],pitch:'Drift down an endless neon road. A reflex arcade game with a synthwave mood.',how:'Hold and release.'},
- 'sky-stack':{st:'Ready',tags:['Arcade','Physics','One tap'],pitch:'Stack blocks all the way to the sky. A one-tap arcade game with real physics.',how:'One tap.'},
+ 'sky-stack':{ia:'coding, logic and brainstorming',st:'Ready',tags:['Arcade','Physics','One tap'],pitch:'Stack blocks all the way to the sky. A one-tap arcade game with real physics.',how:'One tap.'},
  galinha:{tags:['Hybrid-casual','Farm','Humor'],pitch:'A hungry hen, a farm full of danger and eggs worth gold.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  pombo:{plat:'Phone and tablet',tags:['Arcade','Humor','Brazilian cities'],pitch:'You are the pigeon. The whole city is the target, across Brazil\'s most famous streets.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'neve-bruta':{plat:'Web · keyboard, touch and gamepad',tags:['3D','Battle','PvP'],pitch:'A 3D snowball battle, player versus player.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
@@ -468,7 +468,7 @@ const GAMES_EN={
  matchup:{plat:'Physical cards (Kids Edition) + mobile',tags:['Cards','Mobile','Family'],pitch:'A family card game that trains your brain, on the table and on your phone.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  tomba:{plat:'Physical game · Giant (floor) and Tabletop',tags:['Physical','Balance','2 to 4 players','6+'],pitch:'Stack without knocking it over. A colorful tower that sways and lots of family laughs.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'operacao-fauna':{plat:'Board game · 2 to 4 players, 4+',tags:['Physical','Co-op','Family'],pitch:'A co-op board game: the family teams up to save the animals of the Brazilian Cerrado.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
- 'debate-na-porrada':{st:'Ready',plat:'Web · phone in landscape',tags:['Fighting','Parody','Humor'],pitch:'A fighting-game parody with fictional characters. Pick your side and throw down.',how:'Keyboard or touch.'},
+ 'debate-na-porrada':{ia:'coding, art and effects',st:'Ready',plat:'Web · phone in landscape',tags:['Fighting','Parody','Humor'],pitch:'A fighting-game parody with fictional characters. Pick your side and throw down.',how:'Keyboard or touch.'},
  'rei-do-morro':{plat:'PC and tablet',tags:['Action','Multiplayer','PC and tablet'],pitch:'A paint war for the crown of the hill.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'entre-nos':{plat:'Mobile',tags:['Puzzle','Casual','Minimalist'],pitch:'Two threads, one knot. A gentle puzzle about what lies between us.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
  'artes-passadas':{plat:'Phone and tablet',tags:['Puzzle','Art','History'],pitch:'A whole museum to restore, from cave paintings to modern art.',how:'Coming soon. Follow @acow.games on Instagram to see it first.'},
@@ -759,7 +759,7 @@ function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.inde
  const links=playBtn(g)+(g.links||[]).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${tr('ABRIR ')}${esc(l)}</a>`).join('');
  const mail=g.id==='acow'?`<a href="mailto:${EMAIL}">${EMAIL}</a>`:`<a class="alt" href="mailto:${EMAIL}?subject=${encodeURIComponent(tr('Sobre o ')+g.t)}">${tr('FALAR SOBRE')}</a>`;
  const meta=g.id==='acow'?`<dl class="meta"><dt>${tr('JOGOS')}</dt><dd>${GAMES.length} ${tr('prédios nesta fazenda')}</dd><dt>${tr('CONTATO')}</dt><dd>${EMAIL}</dd></dl>`:
-  `<dl class="meta"><dt>${tr('PLATAFORMA')}</dt><dd>${esc(g.plat)}</dd>${g.box?`<dt>${tr('NA CAIXA')}</dt><dd>${esc(g.box)}</dd>`:''}</dl>`;
+  `<dl class="meta"><dt>${tr('PLATAFORMA')}</dt><dd>${esc(g.plat)}</dd>${g.ia?`<dt>${tr('A IA AJUDOU EM')}</dt><dd>${esc(g.ia)}</dd>`:''}${g.box?`<dt>${tr('NA CAIXA')}</dt><dd>${esc(g.box)}</dd>`:''}</dl>`;
  const A=ART[g.id],pic=A?`<img src="${A.src}" alt="" class="${A.pix?'px':''}">`:'';
  const vid=g.id in VIDEO?`<div class="tr"><b>${g.id==='acow'?tr('VINHETA'):'TRAILER'}</b><video controls playsinline preload="metadata" src="assets/video/${g.id==='acow'?'acow-intro':g.id}.mp4"${VIDEO[g.id]?` poster="${VIDEO[g.id]}"`:''}></video></div>`:'';
  $('#card').style.setProperty('--c',g.c[2]);confete();
@@ -867,7 +867,7 @@ const CAT_PC=['neve-bruta','brain-bug','relogio-do-mundo','rei-do-morro'],CAT_FI
 const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico',CAT_IA.includes(g.id)&&'ia'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
-$('#lGrid').innerHTML=GAMES.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0])-rank(b[0])).map(([g,i])=>`<div class="li" data-i="${i}" data-cat="${catOf(g).join(' ')}" role="listitem" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3><button class="abre">${esc(g.t)}</button></h3><span class="st">${esc(g.st)}</span><div class="tags">${IA_TAG[g.id]?`<span>${tr(IA_TAG[g.id])}</span>`:''}${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
+$('#lGrid').innerHTML=GAMES.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0])-rank(b[0])).map(([g,i])=>`<div class="li" data-i="${i}" data-cat="${catOf(g).join(' ')}" role="listitem" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3><button class="abre">${esc(g.t)}</button></h3><span class="st">${esc(g.st)}</span><div class="tags">${IA_TAG[g.id]?`<span>${tr(IA_TAG[g.id])}</span>`:''}${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${g.ia?`<p><b>${tr('A IA ajudou em:')}</b> ${esc(g.ia)}</p>`:''}${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
 $('#lGrid').addEventListener('click',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el){el.querySelector('.abre').focus({preventScroll:true});openPlace(GAMES[+el.dataset.i])}});
 setTab('celular');console.assert(GAMES.every(g=>catOf(g).length),'jogo sem aba');
 const UI=['#hud','#mini','#hint','#acts'];
