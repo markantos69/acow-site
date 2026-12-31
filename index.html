@@ -205,6 +205,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cya)!important;outl
 .grupo{grid-column:1/-1;font-size:26px;color:var(--yel)}.grupo:not(:first-child){margin-top:14px}
 .li.vem .in{padding:10px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:start;justify-items:start}.li.vem .pics{grid-row:1/span 9;flex-direction:column;margin:0}.li.vem .e,html.mob .li.vem .e{width:56px;height:56px}.li.vem .e.box{height:auto}
 .li.vem h3{font-size:19px;margin-top:0}.li.vem .tags{display:none}.li.vem p{font-size:15px;margin-top:4px}
+.clipe{float:left;width:min(42%,26vh);height:auto;cursor:pointer;margin:0 16px 12px 0;border:4px solid var(--ink);border-radius:14px;background:#101014}.clipe~.how{display:flow-root}.clipe~.meta{clear:both}
 #zulo{position:fixed;left:0;top:0;width:60px;height:60px;z-index:50;pointer-events:none}#zulo .az{transform-box:fill-box;transform-origin:50% 100%;animation:zbat .06s linear infinite alternate}#zulo.pousado .az{animation:none}@keyframes zbat{to{transform:scaleY(.3)}}
 .masc{position:relative;height:min(22vh,300px);margin-top:10px;overflow:visible;animation:vq-flutua 4.6s ease-in-out infinite alternate}
 /* a vaquinha mexe como no Lumi: flutua, acena e balança as pernas */
@@ -363,7 +364,7 @@ const INSTAGRAM = 'acow.games', SITE = 'acowgames.com';
 /* idioma: português pra quem está com o aparelho em português, inglês pro resto; o botão PT/EN salva a escolha */
 const LANG=(()=>{try{const l=localStorage.getItem('acow-lang');if(l==='pt'||l==='en')return l}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'en'})();
 document.documentElement.lang=LANG==='en'?'en':'pt-BR';
-const EN={'Jogue agora':'Play now','Vem aí':'Coming up','A IA AJUDOU EM':'AI HELPED WITH','A IA ajudou em:':'AI helped with:','Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
+const EN={'Vídeo do jogo':'Gameplay video:','Jogue agora':'Play now','Vem aí':'Coming up','A IA AJUDOU EM':'AI HELPED WITH','A IA ajudou em:':'AI helped with:','Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
@@ -495,6 +496,8 @@ if(LANG==='en'){[...GAMES,ABOUT].forEach(g=>{if(g.st==='Em desenvolvimento')g.st
 const BOX={matchup:'assets/img/matchup-caixa.webp?v=2'},BOXIM={};
 const REAL=['pombo','operacao-fauna','orbit-hop','neon-drift','sky-stack','galinha','neve-bruta','brain-bug','cat-gravity','demonigma','matchup','lumi','fecalbov','entre-nos','relogio-do-mundo','costura','artes-passadas','mare','rei-do-morro'];
 const VIDEO={'neve-bruta':'','acow':''};
+/* CLIPE = trecho curto do jogo, em pé, sem som, que roda sozinho na ficha (assets/video/<id>.mp4) */
+const CLIPE=['orbit-hop','neon-drift','sky-stack','lumi'];
 const PIX={
  'debate-na-porrada':['#ffd23f',{r:'#e2382f',d:'#a51e17',w:'#fff7e6',k:'#120a24'},['................','....kkkkkk......','...krrrrrrk.....','..krrrrrrrrkk...','.krrwrrrrrrrrk..','.krrwrrrrrrrrrk.','.krrrrrrrrrrrrk.','.krrrrrrrrrrrdk.','.krrrrrrrrrrddk.','..krrrrrrrrddk..','...krrrrrrddk...','...kwwwwwwwk....','...kwwwwwwwk....','...krrrrrrrk....','....kkkkkkk.....','................']],
 };
@@ -770,7 +773,7 @@ function openPlace(b){stopMini();const g=b.id==='acow'?ABOUT:b;curIdx=GAMES.inde
  const meta=g.id==='acow'?`<dl class="meta"><dt>${tr('JOGOS')}</dt><dd>${GAMES.length} ${tr('prédios nesta fazenda')}</dd><dt>${tr('CONTATO')}</dt><dd>${EMAIL}</dd></dl>`:
   `<dl class="meta"><dt>${tr('PLATAFORMA')}</dt><dd>${esc(g.plat)}</dd>${g.ia?`<dt>${tr('A IA AJUDOU EM')}</dt><dd>${esc(g.ia)}</dd>`:''}${g.box?`<dt>${tr('NA CAIXA')}</dt><dd>${esc(g.box)}</dd>`:''}</dl>`;
  const A=ART[g.id],pic=A?`<img src="${A.src}" alt="" class="${A.pix?'px':''}">`:'';
- const vid=g.id in VIDEO?`<div class="tr"><b>${g.id==='acow'?tr('VINHETA'):'TRAILER'}</b><video controls playsinline preload="metadata" src="assets/video/${g.id==='acow'?'acow-intro':g.id}.mp4"${VIDEO[g.id]?` poster="${VIDEO[g.id]}"`:''}></video></div>`:'';
+ const vid=g.id in VIDEO?`<div class="tr"><b>${g.id==='acow'?tr('VINHETA'):'TRAILER'}</b><video controls playsinline preload="metadata" src="assets/video/${g.id==='acow'?'acow-intro':g.id}.mp4"${VIDEO[g.id]?` poster="${VIDEO[g.id]}"`:''}></video></div>`:CLIPE.includes(g.id)?`<video class="clipe" ${reduce?'controls':'autoplay tabindex="0" onclick="this.paused?this.play():this.pause()" onkeydown="if(event.key===\' \'||event.key===\'Enter\'){event.preventDefault();event.stopPropagation();this.click()}"'} muted loop playsinline preload="metadata" src="assets/video/${g.id}.mp4" width="480" height="854" aria-label="${tr('Vídeo do jogo')} ${esc(g.t)}"></video>`:'';
  $('#card').style.setProperty('--c',g.c[2]);confete();
  $('#mIn').innerHTML=`<div class="head"><div class="em">${pic}</div><div><h2 id="mTitle">${esc(g.t)}</h2><span class="st">${esc(g.st)}</span></div></div>
  <div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${BOX[g.id]?`<div class="tr"><b>${tr('A CAIXA')}</b><img class="boxp" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}"></div>`:''}${vid}<p class="pitch">${esc(g.pitch)}</p>
