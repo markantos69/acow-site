@@ -327,7 +327,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
     <button class="back" id="lBack">VOLTAR AO MENU</button>
     <h1>Jogos da ACOW</h1>
     <p class="sub">MODO LISTA: ATIVADO!!!</p>
-    <div id="lTabs"><button data-cat="celular">CELULAR</button><button data-cat="pc">PC</button><button data-cat="fisico">FÍSICO</button></div>
+    <div id="lTabs"><button data-cat="celular">CELULAR</button><button data-cat="pc">PC</button><button data-cat="fisico">FÍSICO</button><button data-cat="ia">JOGUINHOS DE IA</button></div>
     <div class="grid" id="lGrid" role="list"></div>
     <footer>ACOW · estúdio indie brasileiro · <a href="#" data-info="sobre">Sobre a ACOW</a> · <a href="#" data-info="contato">Contato</a> · <a href="#" data-lang>English</a></footer>
   </div>
@@ -354,7 +354,7 @@ const INSTAGRAM = 'acow.games', SITE = 'acowgames.com';
 /* idioma: português pra quem está com o aparelho em português, inglês pro resto; o botão PT/EN salva a escolha */
 const LANG=(()=>{try{const l=localStorage.getItem('acow-lang');if(l==='pt'||l==='en')return l}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'en'})();
 document.documentElement.lang=LANG==='en'?'en':'pt-BR';
-const EN={'Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
+const EN={'Celular':'Mobile','Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
@@ -780,7 +780,7 @@ if(LANG==='en'){document.title=tr('ACOW — estúdio de jogos (você é a vaca)'
  [['#cDisc','GAMES 0/0'],['#cMilk','MILK 0/0'],['#bSound','SOUND'],['#bList','BORING MODE'],['#hint','ARROWS/WASD move · <b>E</b> enter<br><b>M</b> moo · click the ground to walk'],['#bAct','ENTER'],['#bMoo','MOO!'],
   ['#intro .tag','<b>INDIE STUDIO · BRAZIL</b>Play on our farm. <u>You are the cow.</u><span class="mais"> Every building is one of our games: visit them all, collect the milk and try to find the secret code.</span>'],
   ['.hello','Hi, we are<img class="lg" src="assets/img/acow-logo.webp?v=5" alt="ACOW" width="900" height="291">'],['#bPlay','BE THE COW'],['#bBore','just show me the list'],['#intro [data-info=sobre]','ABOUT ACOW'],['#intro [data-info=contato]','CONTACT'],
-  ['#lBack','BACK TO MENU'],['#list h1','ACOW Games'],['#lTabs [data-cat=celular]','MOBILE'],['#lTabs [data-cat=fisico]','PHYSICAL'],['#list .sub','LIST MODE: ON!!!'],
+  ['#lBack','BACK TO MENU'],['#list h1','ACOW Games'],['#lTabs [data-cat=celular]','MOBILE'],['#lTabs [data-cat=fisico]','PHYSICAL'],['#lTabs [data-cat=ia]','AI MINI GAMES'],['#list .sub','LIST MODE: ON!!!'],
   ['#list footer','ACOW · Brazilian indie studio · <a href="#" data-info="sobre">About ACOW</a> · <a href="#" data-info="contato">Contact</a> · <a href="#" data-lang>Português</a>']].forEach(([q,h])=>{const e=$(q);if(e)e.innerHTML=h})}
 document.querySelectorAll('[data-lang]').forEach(b=>{if(b.closest('#hud'))b.textContent=LANG==='en'?'PT':'EN';else if(b.closest('#intro'))b.textContent=LANG==='en'?'PORTUGUÊS':'ENGLISH'});
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){e.preventDefault();try{localStorage.setItem('acow-lang',LANG==='en'?'pt':'en')}catch(x){}location.reload()}});
@@ -863,11 +863,11 @@ let nextG=null;
 /* ===== list mode ===== */
 loadArt();
 /* abas da lista: jogo de navegador aparece em Celular e em PC */
-const CAT_PC=['neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo','rei-do-morro'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_NOCEL=['brain-bug','relogio-do-mundo','rei-do-morro','tomba','operacao-fauna'];
-const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico'].filter(Boolean);
+const CAT_PC=['neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo','rei-do-morro'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_IA=['sky-stack','orbit-hop'],CAT_NOCEL=['sky-stack','orbit-hop','brain-bug','relogio-do-mundo','rei-do-morro','tomba','operacao-fauna'];
+const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico',CAT_IA.includes(g.id)&&'ia'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
-$('#lGrid').innerHTML=GAMES.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0])-rank(b[0])).map(([g,i])=>`<div class="li" data-i="${i}" data-cat="${catOf(g).join(' ')}" role="listitem" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3><button class="abre">${esc(g.t)}</button></h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
+$('#lGrid').innerHTML=GAMES.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0])-rank(b[0])).map(([g,i])=>`<div class="li" data-i="${i}" data-cat="${catOf(g).join(' ')}" role="listitem" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3><button class="abre">${esc(g.t)}</button></h3><span class="st">${esc(g.st)}</span><div class="tags">${CAT_IA.includes(g.id)?`<span>${tr('Celular')}</span>`:''}${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
 $('#lGrid').addEventListener('click',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el){el.querySelector('.abre').focus({preventScroll:true});openPlace(GAMES[+el.dataset.i])}});
 setTab('celular');console.assert(GAMES.every(g=>catOf(g).length),'jogo sem aba');
 const UI=['#hud','#mini','#hint','#acts'];
