@@ -863,7 +863,7 @@ let nextG=null;
 /* ===== list mode ===== */
 loadArt();
 /* abas da lista: jogo de navegador aparece em Celular e em PC */
-const CAT_PC=['neve-bruta','brain-bug','relogio-do-mundo','rei-do-morro'],CAT_FIS=['matchup','tomba','operacao-fauna'],IA_TAG={'sky-stack':'Celular','orbit-hop':'Celular','debate-na-porrada':'Navegador'},CAT_IA=Object.keys(IA_TAG),CAT_NOCEL=[...CAT_IA,'brain-bug','relogio-do-mundo','rei-do-morro','tomba','operacao-fauna'];
+const CAT_PC=['neve-bruta','brain-bug','relogio-do-mundo','rei-do-morro'],CAT_FIS=['matchup','tomba','operacao-fauna'],IA_TAG={'sky-stack':'Celular','orbit-hop':'Celular','neon-drift':'Celular','debate-na-porrada':'Navegador'},CAT_IA=Object.keys(IA_TAG),CAT_NOCEL=[...CAT_IA,'brain-bug','relogio-do-mundo','rei-do-morro','tomba','operacao-fauna'];
 const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico',CAT_IA.includes(g.id)&&'ia'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
