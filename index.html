@@ -197,6 +197,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cya)!important;outl
 #bPlay{filter:drop-shadow(0 0 12px rgba(246,199,68,.7))}#bPlay:hover{filter:drop-shadow(0 0 20px rgba(246,199,68,.95))}
 .boing{animation:boing .38s ease-out!important}@keyframes boing{0%{scale:1}25%{scale:1.14 .84}55%{scale:.94 1.08}80%{scale:1.03 .97}100%{scale:1}}
 .conf{position:fixed;left:50%;top:40%;width:8px;height:12px;z-index:55;pointer-events:none}
+#agora{position:relative;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin-top:20px}
+#agora b{flex:1 0 100%;font-size:13px;letter-spacing:.3em;color:var(--yel);text-transform:uppercase}
+#agora a{width:74px;color:var(--cream);font-size:13px;font-weight:700;line-height:1.15;text-decoration:none}
+#agora img{display:block;width:60px;height:60px;margin:0 auto 5px;border-radius:14px;border:3px solid var(--cream);transition:transform .15s}
+#agora a:hover img,#agora a:focus-visible img{transform:translateY(-4px) scale(1.06);border-color:var(--yel)}
+.grupo{grid-column:1/-1;font-size:26px;color:var(--yel)}.grupo:not(:first-child){margin-top:14px}
+.li.vem .in{padding:10px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:start;justify-items:start}.li.vem .pics{grid-row:1/span 9;flex-direction:column;margin:0}.li.vem .e,html.mob .li.vem .e{width:56px;height:56px}.li.vem .e.box{height:auto}
+.li.vem h3{font-size:19px;margin-top:0}.li.vem .tags{display:none}.li.vem p{font-size:15px;margin-top:4px}
 #zulo{position:fixed;left:0;top:0;width:60px;height:60px;z-index:50;pointer-events:none}#zulo .az{transform-box:fill-box;transform-origin:50% 100%;animation:zbat .06s linear infinite alternate}#zulo.pousado .az{animation:none}@keyframes zbat{to{transform:scaleY(.3)}}
 .masc{position:relative;height:min(22vh,300px);margin-top:10px;overflow:visible;animation:vq-flutua 4.6s ease-in-out infinite alternate}
 /* a vaquinha mexe como no Lumi: flutua, acena e balança as pernas */
@@ -310,6 +318,7 @@ html.mob .pitch{font-size:19px}html.mob .how{font-size:17px}html.mob .nav button
     <button class="play" id="bPlay">SER A VACA</button>
     <button class="bore" id="bBore">só quero a lista</button>
   </div>
+  <div id="agora"></div>
   <div class="btns info"><button class="bore" data-info="sobre">SOBRE A ACOW</button><button class="bore" data-info="contato">CONTATO</button><button class="bore" data-lang>ENGLISH</button></div>
   <div class="ticker"><div id="tk2"></div></div>
 </div>
@@ -354,7 +363,7 @@ const INSTAGRAM = 'acow.games', SITE = 'acowgames.com';
 /* idioma: português pra quem está com o aparelho em português, inglês pro resto; o botão PT/EN salva a escolha */
 const LANG=(()=>{try{const l=localStorage.getItem('acow-lang');if(l==='pt'||l==='en')return l}catch(e){}return /^pt/i.test(navigator.language||'')?'pt':'en'})();
 document.documentElement.lang=LANG==='en'?'en':'pt-BR';
-const EN={'A IA AJUDOU EM':'AI HELPED WITH','A IA ajudou em:':'AI helped with:','Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
+const EN={'Jogue agora':'Play now','Vem aí':'Coming up','A IA AJUDOU EM':'AI HELPED WITH','A IA ajudou em:':'AI helped with:','Voltar para o início':'Back to home','A CAIXA':'THE BOX','Caixa de':'Box of','JOGUE JÁ!':'PLAY NOW!','JOGOS':'GAMES','JOGOS ':'GAMES ','LEITE ':'MILK ','PRÓXIMO: ':'NEXT: ','ENTRAR: ':'ENTER: ','SOM':'SOUND','MUDO':'MUTED',' ENTRAR':' ENTER','TOQUE':'TAP',
  'MUUU! BORA?':"MOOO! LET'S GO?",'...ONDE EU TÔ?':'...WHERE AM I?','+1 LEITE':'+1 MILK','muu?':'moo?','MUU!':'MOO!','muu':'moo',
  'AVENIDA UM TOQUE':'ONE-TAP AVENUE','LAB. DE PUZZLES':'PUZZLE LAB','LAGO':'LAKE','BIBLIOTECA':'LIBRARY','PASTO':'PASTURE','PICO NEVADO':'SNOWY PEAK','PRAÇA DA VACA':'COW SQUARE','MESA DE JOGOS':'GAME TABLE',
  'prédios nesta fazenda':'buildings on this farm','CONTATO':'CONTACT','PLATAFORMA':'PLATFORM','NA CAIXA':'IN THE BOX','VINHETA':'INTRO','COMO FUNCIONA ESTE SITE':'HOW THIS SITE WORKS','COMO SE JOGA':'HOW TO PLAY',
@@ -867,7 +876,14 @@ const CAT_PC=['neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo','r
 const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
-$('#lGrid').innerHTML=GAMES.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0])-rank(b[0])).map(([g,i])=>`<div class="li" data-i="${i}" data-cat="${catOf(g).join(' ')}" role="listitem" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3><button class="abre">${esc(g.t)}</button></h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${g.ia?`<p><b>${tr('A IA ajudou em:')}</b> ${esc(g.ia)}</p>`:''}${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`).join('');
+const cartao=([g,i])=>`<div class="li${mainLink(g)?'':' vem'}" data-i="${i}" data-cat="${catOf(g).join(' ')}" role="listitem" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3><button class="abre">${esc(g.t)}</button></h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${g.ia?`<p><b>${tr('A IA ajudou em:')}</b> ${esc(g.ia)}</p>`:''}${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`;
+/* dois grupos em cada aba; o título leva as abas em que o grupo tem jogo, e o setTab esconde nas outras */
+const grupo=(t,l)=>`<h2 class="grupo" data-cat="${[...new Set(l.flatMap(([g])=>catOf(g)))].join(' ')}">${tr(t)}</h2>`+l.map(cartao).join('');
+const naLista=GAMES.map((g,i)=>[g,i]).sort((a,b)=>rank(a[0])-rank(b[0]));
+$('#lGrid').innerHTML=grupo('Jogue agora',naLista.filter(([g])=>mainLink(g)))+grupo('Vem aí',naLista.filter(([g])=>!mainLink(g)));
+/* entrada: jogos com as duas lojas; no celular o toque vai direto à loja do aparelho, no resto abre a ficha com os dois selos */
+$('#agora').innerHTML=`<b>${tr('Jogue agora')}</b>`+GAMES.filter(g=>g.store&&g.play).map(g=>`<a href="${isAndroid?g.play:g.store}" data-i="${GAMES.indexOf(g)}" target="_blank" rel="noopener"><img src="${ART[g.id].src}" alt="">${esc(g.t.split(':')[0])}</a>`).join('');
+$('#agora').onclick=e=>{const a=e.target.closest('a');if(a&&!isAndroid&&!/iPhone|iPod/.test(UA)){e.preventDefault();openPlace(GAMES[+a.dataset.i])}};
 $('#lGrid').addEventListener('click',e=>{const el=!e.target.closest('a')&&e.target.closest('.li');if(el){el.querySelector('.abre').focus({preventScroll:true});openPlace(GAMES[+el.dataset.i])}});
 setTab('celular');console.assert(GAMES.every(g=>catOf(g).length),'jogo sem aba');
 const UI=['#hud','#mini','#hint','#acts'];
