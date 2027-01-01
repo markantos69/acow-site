@@ -35,7 +35,7 @@ P['caixa-logo'] = [2503, 999, marca(1251, 494, 1.79, TEAL2)];
 P['logo-largo'] = [2450, 792, marca(1225, 479, 1.728)];
 P['caixa-vaca'] = [1048, 1315, `<g transform="translate(75,125) scale(1.4)">${vaca({ acena: 115 })}</g>`];
 P['caixa-rosto'] = [1003, 897, `<g transform="translate(501,510) scale(3.3)">${cabeca({})}</g>`];
-P['youtube-capa-2560x1440'] = [2560, 1440, preto + planeta(1, 2380, 260, 420, TEAL, TEAL2) + planeta(2, 130, 1330, 330, RED, '#b3203a') + marca(1060, 690, .68, TEAL) + `<g transform="translate(1600,520) scale(.45)">${vaca({ acena: 115 })}</g>`];
+P['youtube-capa-2560x1440'] = [2560, 1440, preto + planeta(1, 2380, 260, 420, TEAL, TEAL2) + planeta(2, 130, 1330, 330, RED, '#b3203a') + marca(1075, 695, .6, TEAL) + `<g transform="translate(1560,540) scale(.41)">${vaca({ acena: 115 })}</g>`];
 const b = await chromium.launch(), p = await b.newPage();
 for (const [n, [w, h, svg]] of Object.entries(P)) { if (so.length && !so.includes(n)) continue;
   await p.setViewportSize({ width: w, height: h });
