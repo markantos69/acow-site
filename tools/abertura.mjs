@@ -78,7 +78,7 @@ try {
     if (pasta) { for (const t of tempos) fs.writeFileSync(`${pasta}/${nome}_${(+t).toFixed(2)}.png`, await foto(+t, { type: 'png' })); continue; }
     const f = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', `${FPS}`, '-c:v', 'mjpeg', '-i', '-', '-i', `${FONTE}/acow_muu.wav`, '-filter_complex', `[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];[1:a]adelay=${Math.round(atraso * 1000)}:all=1,apad,atrim=0:${dur},afade=t=out:st=${(dur - 0.12).toFixed(2)}:d=0.12[a]`,
       '-map', '[v]', '-map', '[a]', '-t', `${dur}`, '-c:v', 'libx264', '-profile:v', 'high', '-crf', '21', '-preset', 'slow', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', `${OUT}/${nome}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
-    const fim = new Promise((ok, erro) => f.on('close', (c) => (c ? erro(Error(`ffmpeg ${c}`)) : ok())));
+    const fim = new Promise((ok, erro) => f.on('close', (c) => (c === 0 ? ok() : erro(Error(`ffmpeg ${c}`)))));
     for (let i = 0; i < Math.round(dur * FPS); i++) if (!f.stdin.write(await foto(i / FPS, { type: 'jpeg', quality: 96 }))) await new Promise((r) => f.stdin.once('drain', r));
     f.stdin.end(); await fim; console.log(nome);
   }
