@@ -886,9 +886,9 @@ let nextG=null;
 
 /* ===== list mode ===== */
 loadArt();
-/* abas da lista: jogo de navegador aparece em Celular e em PC */
-const CAT_PC=['neve-bruta','brain-bug','debate-na-porrada','relogio-do-mundo','rei-do-morro'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_IA=['orbit-hop','neon-drift','sky-stack'],CAT_NOCEL=['brain-bug','relogio-do-mundo','rei-do-morro','tomba','operacao-fauna'];
-const catOf=g=>[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico',CAT_IA.includes(g.id)&&'ia'].filter(Boolean);
+/* abas da lista: jogo de navegador aparece em Celular e em PC; jogo feito com IA, só na aba dele */
+const CAT_PC=['neve-bruta','brain-bug','relogio-do-mundo','rei-do-morro'],CAT_FIS=['matchup','tomba','operacao-fauna'],CAT_IA=['orbit-hop','neon-drift','sky-stack','debate-na-porrada'],CAT_NOCEL=['brain-bug','relogio-do-mundo','rei-do-morro','tomba','operacao-fauna'];
+const catOf=g=>CAT_IA.includes(g.id)?['ia']:[!CAT_NOCEL.includes(g.id)&&'celular',CAT_PC.includes(g.id)&&'pc',CAT_FIS.includes(g.id)&&'fisico'].filter(Boolean);
 function setTab(c){for(const b of $('#lTabs').children)b.setAttribute('aria-pressed',b.dataset.cat===c);for(const el of $('#lGrid').children)el.classList.toggle('hide',!el.dataset.cat.split(' ').includes(c))}
 $('#lTabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.cat)};
 const cartao=([g,i])=>`<div class="li${mainLink(g)?'':' vem'}" data-i="${i}" data-cat="${catOf(g).join(' ')}" role="listitem" style="--c:${g.c[2]}"><div class="in"><div class="pics"><img class="e ${ART[g.id]&&ART[g.id].pix?'px':''}" src="${ART[g.id]?ART[g.id].src:''}" alt="" loading="lazy">${BOX[g.id]?`<img class="e box" src="${BOX[g.id]}" alt="${tr('Caixa de')} ${esc(g.t)}" loading="lazy">`:''}</div><h3><button class="abre">${esc(g.t)}</button></h3><span class="st">${esc(g.st)}</span><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p>${esc(g.pitch)}</p>${mainLink(g)?`<div class="links">${playBtn(g)}</div>`:''}</div></div>`;
